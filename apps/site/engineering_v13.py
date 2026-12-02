@@ -172,14 +172,16 @@ def render_engineering(guide: dict, *, research_sources=()) -> str:
     slug = guide.get("slug", "")
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise ValueError("guide.slug must be a nonempty lowercase URL slug")
-    if slug not in TASKS:
+    scenario = guide.get("engineering", {}).get("scenario")
+    if slug not in TASKS and not scenario:
         raise ValueError(f"No reviewed engineering scenario for {slug!r}")
-    task = TASKS[slug]
+    task = scenario or TASKS[slug]
+    date = guide.get("published_at", DATE)
     engineering = guide.get("engineering", {})
     title = guide.get("title", slug)
     lines = [
         "::ILANG::v5.0",
-        f"[TYPE:engineering_book][PROJECT:fanqiang_guide][VERSION:{VERSION}][DATE:{DATE}][LANG:zh]",
+        f"[TYPE:engineering_book][PROJECT:fanqiang_guide][VERSION:{VERSION}][DATE:{date}][LANG:zh]",
         "[GRAMMAR:SPEC-v5.0-PATCH-2][PROFILE:registered_declarations_no_custom_extensions]",
         "",
         "::MODULE{DOCUMENT}",

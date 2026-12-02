@@ -20,7 +20,7 @@ TOOL_KINDS = frozenset({"client", "core", "router_plugin", "vpn", "mesh", "brows
 PLATFORMS = {
     "android": "Android", "windows": "Windows", "macos": "macOS", "linux": "Linux",
     "ios": "iOS", "ipados": "iPadOS", "tvos": "tvOS", "visionos": "visionOS",
-    "harmonyos": "HarmonyOS", "openwrt": "OpenWrt", "router": "Router",
+    "steamos": "SteamOS", "harmonyos": "HarmonyOS", "openwrt": "OpenWrt", "router": "Router",
     "freebsd": "FreeBSD", "openbsd": "OpenBSD", "chrome": "Chrome",
     "edge": "Edge", "firefox": "Firefox",
 }
@@ -127,6 +127,8 @@ def _normalize_library_query(params):
         value = params.get(field)
         if value is not None:
             result[field] = _key(value, field)
+    if result["platform"] == "steam-deck":
+        result["platform"] = "steamos"
     if result["platform"] is not None and result["platform"] not in PLATFORMS:
         raise QueryValidationError("platform", "unknown_platform_use_os_version_separately")
     required_features = []

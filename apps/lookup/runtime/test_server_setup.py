@@ -210,7 +210,7 @@ class ServerSetupTests(unittest.TestCase):
                 self.assertEqual(rpc, http)
                 self.assertEqual(rpc["server_setup"], setup_book.book_manifest("server"))
                 self.assertEqual(rpc["returned"], len(rpc["items"]))
-                self.assertEqual(rpc["snapshot"]["record_count"], 310)
+                self.assertEqual(rpc["snapshot"]["record_count"], 314)
         for query in ("Linux 客户端", "v2rayN", "Android", "手机热点", "fancyss", "路由器安装", "server"):
             with self.subTest(query=query):
                 result = self.rpc("tools/call", {"name": "search", "arguments": {"query": query}})["structuredContent"]

@@ -216,13 +216,13 @@ class FullCatalogTests(unittest.TestCase):
         cls.manifest = catalog.read_json(ROOT / catalog.MANIFEST_PATH)
         cls.empty_state = {"schema_version": 1, "last_run": None, "repositories": {}}
 
-    def test_all_310_cards_and_known_exclusions(self):
+    def test_all_cards_and_known_exclusions(self):
         catalog.validate_manifest(self.library, self.manifest)
-        self.assertEqual(len(self.library), 310)
-        self.assertEqual(len(self.manifest["repositories"]), 212)
+        self.assertEqual(len(self.library), 314)
+        self.assertEqual(len(self.manifest["repositories"]), 216)
         self.assertEqual(len(self.manifest["excluded"]), 98)
         first, second = catalog.render(self.library, self.manifest, self.empty_state)
-        self.assertEqual(first.count("](export/cards/"), 310)
+        self.assertEqual(first.count("](export/cards/"), len(self.library))
         for item in self.library:
             path = "export/cards/" + item["id"] + catalog.CARD_SUFFIX
             self.assertTrue((ROOT / path).is_file())

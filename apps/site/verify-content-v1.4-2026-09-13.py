@@ -18,7 +18,8 @@ def schemas(raw):
     return [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',raw,re.S)]
 def faq_from_html(raw):
     return [x for d in schemas(raw) for x in d.get('@graph',[]) if x.get('@type')=='FAQPage'][0]['mainEntity']
-check('thirteen_topics',len(guides)==13)
+editorial_slugs = {g["slug"] for source in (B/"content/guide-answers-v1.4-2026-09-13.json", B.parent/"lookup/runtime/field-guides.json") for g in json.loads(source.read_text(encoding="utf-8"))["guides"]}
+check('all_editorial_topics',len(guides)==len(editorial_slugs) and {g['slug'] for g in guides}==editorial_slugs)
 seen=[]
 for g in guides:
     stem='guides/'+g['slug'];raw=(P/(stem+'.html')).read_text(encoding='utf-8');md=(P/(stem+'.md')).read_text(encoding='utf-8');book=(P/(stem+'.ilang')).read_text(encoding='utf-8')

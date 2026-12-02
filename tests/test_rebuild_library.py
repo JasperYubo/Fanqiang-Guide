@@ -95,8 +95,8 @@ class RebuildTests(unittest.TestCase):
         original_time = database.stat().st_mtime_ns
         state_before = self.state.read_bytes()
         report = self.rebuild()
-        self.assertEqual(report["entity_count"], 310)
-        self.assertEqual(report["repository_count"], 212)
+        self.assertEqual(report["entity_count"], 314)
+        self.assertEqual(report["repository_count"], 216)
         self.assertEqual(report["excluded_count"], 98)
         self.assertEqual(report["changed"], [])
         self.assertEqual(report["removed_cards"], [])
@@ -112,7 +112,7 @@ class RebuildTests(unittest.TestCase):
         original = self.source_rows()
         self.write_source_rows(original + [fake_entity()])
         added = self.rebuild()
-        self.assertEqual((added["entity_count"], added["repository_count"]), (311, 213))
+        self.assertEqual((added["entity_count"], added["repository_count"]), (315, 217))
         export = self.output / "export"
         library = read_json(export / ("library-" + STAMP + ".json"))
         self.assertIn(FAKE_ID, {row["id"] for row in library})
@@ -140,7 +140,7 @@ class RebuildTests(unittest.TestCase):
         self.assertNotIn(FAKE_ID, {row["entity_id"] for row in builder.jsonl(export / ("rag-reviewed-" + STAMP + ".jsonl"))})
         self.write_source_rows(original)
         removed = self.rebuild()
-        self.assertEqual(removed["entity_count"], 310)
+        self.assertEqual(removed["entity_count"], 314)
         self.assertEqual(removed["removed_cards"], [card.name])
         after = file_hashes(self.output)
         db_name = "export/library-" + STAMP + ".sqlite"
@@ -220,7 +220,7 @@ class RebuildTests(unittest.TestCase):
                                  "--output-dir", str(self.output), "--state", str(self.state)],
                                 cwd=self.base, capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(json.loads(result.stdout)["entity_count"], 310)
+        self.assertEqual(json.loads(result.stdout)["entity_count"], 314)
         for name, content in protected.items():
             self.assertEqual((self.output / name).read_bytes(), content)
 

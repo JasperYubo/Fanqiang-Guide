@@ -23,11 +23,18 @@ from setup_book import (BOOK_RESOURCE_URI, BOOK_TITLE, NO_ARGUMENTS_SCHEMA,
     RULES_RESOURCE_URI, answer_rules_text, answer_rules_manifest, book_catalog, book_payload,
     SERVER_SETUP_DESCRIPTION, SERVER_PROMPT_DESCRIPTION, SERVER_TITLE, server_setup_prompt_intro, TROUBLESHOOTING_DESCRIPTION)
 
+from field_guides import GUIDES, guide_index, guide_payload
 from library_query import normalize_query, QueryValidationError, QUERY_INPUT_SCHEMA
 
 from library_core import (Library, LookupError, VERSION, ORIGIN, MAX_BODY, MAX_RESPONSE,
     MAX_PATH, SOURCE_REVISION, SEARCH_DESCRIPTION, GET_DESCRIPTION, INSTRUCTIONS,
     encode, openapi, server_card, QUERY_DESCRIPTION)
+
+PUBLIC_RESOURCE_URIS = frozenset({
+    RULES_RESOURCE_URI,
+    *("fanqiang://books/" + key for key in BOOK_REGISTRY),
+    *("fanqiang://guides/" + key for key in GUIDES),
+})
 
 
 class Guard:
@@ -147,7 +154,7 @@ class SetupBookInputGuard:
                     code, message = -32600, "Invalid public lookup request envelope"
                 elif request.get("method") == "resources/read":
                     valid = (not set(params) - {"uri", "_meta"} and
-                        isinstance(params.get("uri"), str) and params.get("uri") in {RULES_RESOURCE_URI, *("fanqiang://books/" + key for key in BOOK_REGISTRY)})
+                        isinstance(params.get("uri"), str) and params.get("uri") in PUBLIC_RESOURCE_URIS)
                 else:
                     valid = not set(params) - {"name", "arguments", "_meta"}
                     if valid:
@@ -322,6 +329,17 @@ def create_app(library, allowed_origins=()):
                   mime_type="text/plain", meta=answer_rules_manifest())
     def answer_rules() -> str:
         return answer_rules_text()
+
+    def guide_reader(slug):
+        def read() -> str:
+            return encode(guide_payload(slug)).decode("utf-8")
+        return read
+
+    for slug, guide in GUIDES.items():
+        meta = guide_index(guide)
+        mcp.resource(meta["resource_uri"], name=meta["id"], title=meta["title"],
+                     description=meta["summary"], mime_type="application/json",
+                     meta=meta)(guide_reader(slug))
 
     @mcp.prompt(name="setup_device", title=BOOK_TITLE, description=SETUP_PROMPT_DESCRIPTION)
     def setup_device() -> list[dict[str, Any]]:

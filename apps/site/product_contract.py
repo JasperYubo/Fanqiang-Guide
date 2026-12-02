@@ -8,15 +8,32 @@ from __future__ import annotations
 
 from pathlib import Path
 import runpy
+import hashlib
+import html
+import json
 from urllib.parse import urlsplit
 
 PAGES_URL = "https://jasperyubo.github.io/Fanqiang-Guide/"
 BOOK_DISPLAY_TITLES = {"autosetup": "设备配置", "merlin": "梅林路由器", "server": "服务器助手", "troubleshooting": "服务器排障"}
 
 
+def render_checklist(table):
+    cells = "".join("<th scope=\"col\">" + html.escape(cell) + "</th>" for cell in table["columns"])
+    rows = "".join("<tr>" + "".join("<td>" + html.escape(value) + "</td>" for value in row) + "</tr>" for row in table["rows"])
+    return '<div class="table-wrap"><table><thead><tr>' + cells + '</tr></thead><tbody>' + rows + '</tbody></table></div>'
+
+
+def markdown_checklist(table):
+    return "\n".join("| " + " | ".join(row) + " |" for row in
+                     [table["columns"], ["---"] * len(table["columns"]), *table["rows"]])
+
+
 def product_facts() -> dict:
     root = Path(__file__).resolve().parents[2]
     registry = runpy.run_path(str(root / "apps/lookup/runtime/setup_book.py"))
+    guide_bytes = (root / "apps/lookup/runtime/field-guides.json").read_bytes()
+    field_guides = json.loads(guide_bytes)["guides"]
+    catalog_bytes = (root / "apps/lookup/runtime/library.json").read_bytes()
     canonical_books = registry["book_catalog"]()["books"]
     server = next(book for book in canonical_books if book["book_id"] == "server")
     books = [{**book, "display_title": BOOK_DISPLAY_TITLES.get(book["book_id"], book["title"])}
@@ -31,6 +48,11 @@ def product_facts() -> dict:
         raise ValueError("The OS label needs an explicit recommendation update")
     os_label = "全新的 " + os_name.removeprefix("fresh ").replace("x86_64", "x64") + " VPS"
     return {
+        "catalog_count": len(json.loads(catalog_bytes)),
+        "catalog_sha256": hashlib.sha256(catalog_bytes).hexdigest(),
+        "field_guides": field_guides,
+        "field_guides_sha256": hashlib.sha256(guide_bytes).hexdigest(),
+        "vps_checklist": next(g["sections"][0]["table"] for g in field_guides if g["slug"] == "vps-selection"),
         "site_url": site_url,
         "pages_url": PAGES_URL,
         "server": server,
@@ -59,6 +81,9 @@ def public_contract() -> dict:
     book_fields = ("book_id", "display_title", "version", "sha256", "download_url", "resource_uri")
     return {
         "schema_version": 1,
+        "catalog_count": product["catalog_count"],
+        "catalog_sha256": product["catalog_sha256"],
+        "field_guides_sha256": product["field_guides_sha256"],
         "site_url": product["site_url"],
         "pages_url": product["pages_url"],
         "mcp_url": product["mcp_url"],

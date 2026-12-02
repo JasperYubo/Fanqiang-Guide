@@ -97,7 +97,7 @@
             <div class="router"><div class="router-top"></div><div class="router-front"><span>GUIDE</span><i></i></div></div>
           </div>
           <dl class="project-facts">
-            <div><dt>工具与知识记录</dt><dd>310<span> 条</span></dd></div>
+            <div><dt>工具与知识记录</dt><dd>{{CATALOG_COUNT}}<span> 条</span></dd></div>
             <div><dt>配置工程书</dt><dd>{{BOOK_COUNT}}<span> 本</span></dd></div>
             <div><dt>研究报告</dt><dd>6<span> 篇</span></dd></div>
           </dl>
@@ -170,6 +170,11 @@
       </div>
     </section>
 
+    <section class="section wrap" id="field-guides" aria-labelledby="field-guides-heading">
+      <h2 id="field-guides-heading">设备、分流规则与 VPS 选机</h2>
+      {{FIELD_GUIDES}}
+      <p><a href="data/field-guides.json">下载指南 JSON</a> · <a href="data/library.json">下载 {{CATALOG_COUNT}} 条资料</a></p>
+    </section>
     <section class="ai-section" id="ai" aria-labelledby="ai-heading">
       <div class="wrap section ai-grid">
         <div class="ai-intro">

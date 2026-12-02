@@ -38,8 +38,29 @@ class LookupTests(unittest.TestCase):
             "MCP-Protocol-Version": "2025-11-25", **(headers or {})},
             json={"jsonrpc": "2.0", "id": ident, "method": method, "params": params or {}})
 
+    def test_device_and_rules_guides_share_mcp_search_and_http_content(self):
+        guides = json.loads(Path(__file__).with_name("field-guides.json").read_bytes())["guides"]
+        resources = self.rpc("resources/list").json()["result"]["resources"]
+        uris = {resource["uri"] for resource in resources}
+        for guide in guides:
+            with self.subTest(slug=guide["slug"]):
+                uri = "fanqiang://guides/" + guide["slug"]
+                self.assertIn(uri, uris)
+                contents = self.rpc("resources/read", {"uri": uri}).json()["result"]["contents"]
+                returned = json.loads(contents[0]["text"])
+                http = self.client.get("/api/agent/item", params={"id": "guide-" + guide["slug"]}).json()
+                self.assertEqual(returned, http["item"])
+                self.assertEqual(returned["sections"], guide["sections"])
+                self.assertFalse(returned["hardware_tested"])
+                matches = self.library.search({"query": guide["keywords"][0]})
+                self.assertIn(uri, [item["resource_uri"] for item in matches["guides"]])
+        for title in ("SteamOS", "Steam Deck"):
+            query = self.client.get("/api/agent/query", params={"platform": title, "kind": "client"})
+            self.assertEqual(query.status_code, 200)
+            self.assertIn("tomoon", [row["id"] for row in query.json()["items"]])
+
     def test_record_count(self):
-        self.assertEqual(len(self.library.records), 310)
+        self.assertEqual(len(self.library.records), 314)
 
     def test_unavailable_source_is_withheld_from_query_but_history_and_recovery_remain(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -112,7 +133,7 @@ class LookupTests(unittest.TestCase):
         a = self.library.search({"limit": 2})
         b = self.library.search({"limit": 2, "offset": a["next_offset"]})
         self.assertTrue(set(x["id"] for x in a["items"]).isdisjoint(x["id"] for x in b["items"]))
-        self.assertEqual(self.library.search({"offset": 310})["next_offset"], None)
+        self.assertEqual(self.library.search({"offset": len(self.library.records)})["next_offset"], None)
 
     def test_rest_known_and_unknown(self):
         r = self.client.get("/api/agent/item?id=v2rayn")
@@ -291,7 +312,7 @@ class LookupTests(unittest.TestCase):
                            "destructiveHint": False, "openWorldHint": False}.items():
             self.assertEqual(tool["annotations"][key], value)
         resources = self.rpc("resources/list").json()["result"]["resources"]
-        self.assertEqual([r["uri"] for r in resources], [setup_book.BOOK_RESOURCE_URI, "fanqiang://books/merlin", "fanqiang://books/server", "fanqiang://books/troubleshooting", setup_book.RULES_RESOURCE_URI])
+        self.assertEqual([r["uri"] for r in resources], [setup_book.BOOK_RESOURCE_URI, "fanqiang://books/merlin", "fanqiang://books/server", "fanqiang://books/troubleshooting", setup_book.RULES_RESOURCE_URI, "fanqiang://guides/harmonyos-clients", "fanqiang://guides/steam-deck-tomoon", "fanqiang://guides/apple-tv-clients", "fanqiang://guides/ruleset-formats", "fanqiang://guides/vps-selection"])
         self.assertEqual(resources[0]["_meta"], setup_book.setup_book_manifest())
         self.assertEqual(self.rpc("resources/templates/list").json()["result"]["resourceTemplates"][0]["uriTemplate"], setup_book.BOOK_RESOURCE_TEMPLATE)
         prompts = self.rpc("prompts/list").json()["result"]["prompts"]
@@ -471,7 +492,7 @@ class OfficialClientTest(unittest.TestCase):
                         self.assertFalse(book.isError)
                         self.assertEqual(book.structuredContent, setup_book.setup_book_payload())
                         resource_list = await session.list_resources()
-                        self.assertEqual([str(r.uri) for r in resource_list.resources], [setup_book.BOOK_RESOURCE_URI, "fanqiang://books/merlin", "fanqiang://books/server", "fanqiang://books/troubleshooting", setup_book.RULES_RESOURCE_URI])
+                        self.assertEqual([str(r.uri) for r in resource_list.resources], [setup_book.BOOK_RESOURCE_URI, "fanqiang://books/merlin", "fanqiang://books/server", "fanqiang://books/troubleshooting", setup_book.RULES_RESOURCE_URI, "fanqiang://guides/harmonyos-clients", "fanqiang://guides/steam-deck-tomoon", "fanqiang://guides/apple-tv-clients", "fanqiang://guides/ruleset-formats", "fanqiang://guides/vps-selection"])
                         resource = await session.read_resource(setup_book.BOOK_RESOURCE_URI)
                         self.assertEqual(json.loads(resource.contents[0].text), book.structuredContent)
                         prompt_list = await session.list_prompts()

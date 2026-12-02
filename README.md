@@ -2,7 +2,7 @@
 
 开源网络工具知识库与 Linux VPS 运维助手：按设备核对官方资料，通过 MCP（Model Context Protocol）和 iLang 工程书完成配置；PicoClaw + DeepSeek 帮你诊断、修复并复查自己的服务器。
 
-**310 条工具与知识记录 · MCP 2.6.1 · 四本配置与排障工程书**
+**314 条工具与知识记录 · MCP 2.6.1 · 四本配置与排障工程书**
 
 [打开官网](https://fanqiang.guide/) ｜ [GitHub 项目页](https://jasperyubo.github.io/Fanqiang-Guide/) ｜ [研究成果](https://fanqiang.guide/research/) ｜ [完整目录](CATALOG.md) ｜ [软件发布](https://github.com/JasperYubo/Fanqiang-Guide/releases) ｜ [版本动态](UPDATES.md) ｜ [每日免费节点与代理](free-proxies/)
 
@@ -156,7 +156,7 @@
 - **[Xray 官方中文文档](https://xtls.github.io/)**：快速入门、配置指南、入门与进阶技巧，以及 VLESS、REALITY 等技术资料。
 - **[sing-box 官方文档](https://sing-box.sagernet.org/)**：客户端、服务端、DNS、路由和配置迁移说明，适合查配置与排错；站内可切换简体中文。
 
-[查看全部 310 个工具与知识条目 →](CATALOG.md)
+[查看全部 314 个工具与知识条目 →](CATALOG.md)
 
 <a id="research"></a>
 ## 研究成果与引用
@@ -187,7 +187,7 @@
 
 [版本动态](UPDATES.md)记录上游仓库与正式 Release 的自动观察结果；[来源时效接口](https://fanqiang.guide/api/agent/freshness)区分当前、过期、未知和未监测状态。资料卡保留各自的人工核对日期，版本检查不会把旧教程变成新一轮实测。
 
-当前有 **310 条知识记录**、**56 行路由器兼容匹配资料**；旧型号表另保留 **58 条固件支持声明**。这三个集合用途不同。兼容资料来自发布方说明与离线包检查，真实手机和路由器操作仍需按工程书在目标设备上验证。
+当前有 **314 条知识记录**、**56 行路由器兼容匹配资料**；旧型号表另保留 **58 条固件支持声明**。这三个集合用途不同。兼容资料来自发布方说明与离线包检查，真实手机和路由器操作仍需按工程书在目标设备上验证。
 
 免费代理页面自动整理来源与格式统计。[路由器上游观察](developer/ROUTER_UPSTREAM_WATCH.md)按日检查 fancyss 与已记录的 KoolCenter 来源变化，生成待人工复核报告，兼容矩阵仍由审核后更新。自动化不安装上游程序、不重写教程，也不把来源可访问或格式正确当作节点连通性结果。
 

@@ -20,7 +20,7 @@ OUTPUT = ROOT / "apps/pages/index.html"
 REQUIRED_TOKENS = {
     "SITE_URL", "PAGES_URL", "SERVER_ENTRY_URL", "INSTALLER_URL", "INSTALL_COMMAND",
     "API_URL", "MCP_URL", "PRICE_SENTENCE", "OS_LABEL", "RUNTIME", "RUNTIME_VERSION",
-    "MODEL", "KNOWLEDGE_SENTENCE", "NETWORK_SENTENCE", "ASSISTED_RECOVERY_SENTENCE", "CONFIRM_IP_COMMAND", "NETWORK_PROXY_SENTENCE", "EGRESS_SENTENCE", "AUTOMATIC_UPDATE_SENTENCE", "SERVER_TOOL", "SERVER_PROMPT", "SERVER_RESOURCE", "BOOK_COUNT", "BOOK_CARDS",
+    "MODEL", "KNOWLEDGE_SENTENCE", "NETWORK_SENTENCE", "ASSISTED_RECOVERY_SENTENCE", "CONFIRM_IP_COMMAND", "NETWORK_PROXY_SENTENCE", "EGRESS_SENTENCE", "AUTOMATIC_UPDATE_SENTENCE", "SERVER_TOOL", "SERVER_PROMPT", "SERVER_RESOURCE", "BOOK_COUNT", "BOOK_CARDS", "FIELD_GUIDES", "CATALOG_COUNT",
 }
 BOOK_DESCRIPTIONS = {
     "autosetup": "手机与电脑配置、手机共享、路由器流程入口",
@@ -53,6 +53,29 @@ def book_cards(books: list[dict]) -> str:
     return "\n            ".join(cards)
 
 
+def field_guide_cards(product):
+    """Keep all source links and checks readable in the standalone Pages entry."""
+    escape = html.escape
+    cards = []
+    for guide in product["field_guides"]:
+        sections = []
+        for section in guide["sections"]:
+            parts = ["<h4>" + escape(section["heading"]) + "</h4>"]
+            parts.extend("<p>" + escape(p) + "</p>" for p in section["paragraphs"])
+            if "table" in section:
+                parts.append(provider().render_checklist(section["table"]))
+            if section.get("bullets"):
+                parts.append("<ul>" + "".join("<li>" + escape(b) + "</li>" for b in section["bullets"]) + "</ul>")
+            parts.append("<p>" + " · ".join('<a href="' + escape(s["url"], quote=True) + '">' +
+                         escape(s["label"]) + '</a>' for s in section["sources"]) + "</p>")
+            sections.extend(parts)
+        url = product["site_url"] + "guides/" + guide["slug"] + ".html"
+        cards.append('<details id="' + escape(guide["slug"]) + '"><summary>' + escape(guide["short_title"]) +
+                     '</summary><p>' + escape(guide["summary"]) + '</p>' + "".join(sections) +
+                     '<p><a href="' + escape(url, quote=True) + '">打开主站完整指南 →</a></p></details>')
+    return "\n".join(cards)
+
+
 def render(template: str, product: dict | None = None) -> str:
     product = product or facts()
     server, assistant = product["server"], product["server"]["assistant"]
@@ -69,17 +92,19 @@ def render(template: str, product: dict | None = None) -> str:
         "AUTOMATIC_UPDATE_SENTENCE": product["automatic_update_sentence"], "CHAT_COMMAND": assistant["command"],
         "SERVER_TOOL": server["tool"], "SERVER_PROMPT": server["prompt"],
         "SERVER_RESOURCE": server["resource_uri"], "SERVER_BOOK_URL": server["download_url"],
-        "BOOK_COUNT": product["book_count"],
+        "BOOK_COUNT": product["book_count"], "CATALOG_COUNT": product["catalog_count"],
         "CSS_VERSION": hashlib.sha256((ROOT / "apps/pages/style.css").read_bytes()).hexdigest()[:12],
         "SCRIPT_VERSION": hashlib.sha256((ROOT / "apps/pages/script.js").read_bytes()).hexdigest()[:12],
     }
     supplied = set(re.findall(r"\{\{([A-Z_]+)\}\}", template))
     missing = REQUIRED_TOKENS - supplied
-    unknown = supplied - set(values) - {"BOOK_CARDS"}
+    unknown = supplied - set(values) - {"BOOK_CARDS", "FIELD_GUIDES"}
     if missing or unknown:
         raise ValueError("Pages template contract tokens: missing=" + str(sorted(missing)) + "; unknown=" + str(sorted(unknown)))
     def replace(match):
         name = match[1]
+        if name == "FIELD_GUIDES":
+            return field_guide_cards(product)
         return book_cards(product["books"]) if name == "BOOK_CARDS" else html.escape(str(values[name]), quote=True)
     rendered = re.sub(r"\{\{([A-Z_]+)\}\}", replace, template)
     if "{{" in rendered or "}}" in rendered:
@@ -149,6 +174,15 @@ def main():
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
     expected = render(TEMPLATE.read_text(encoding="utf-8"))
+    data_files = {"field-guides.json": ROOT / "apps/lookup/runtime/field-guides.json",
+                  "library.json": ROOT / "apps/site/public/data/library.json"}
+    for name, source in data_files.items():
+        target = OUTPUT.parent / "data" / name
+        if args.write:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(source.read_bytes())
+        elif not target.is_file() or target.read_bytes() != source.read_bytes():
+            raise SystemExit("Pages data is stale: " + name)
     if args.write:
         OUTPUT.write_text(expected, encoding="utf-8")
         print("Pages entry generated from the shared product contract")

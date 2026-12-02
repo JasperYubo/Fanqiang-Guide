@@ -83,6 +83,8 @@ class ProductContractTests(unittest.TestCase):
             shutil.copyfile(ROOT / "apps/site/product_contract.py", root / "apps/site/product_contract.py")
             shutil.copytree(ROOT / "apps/lookup/runtime/books", root / "apps/lookup/runtime/books")
             shutil.copyfile(ROOT / "apps/lookup/runtime/setup_book.py", root / "apps/lookup/runtime/setup_book.py")
+            for name in ("field-guides.json", "library.json"):
+                shutil.copyfile(ROOT / "apps/lookup/runtime" / name, root / "apps/lookup/runtime" / name)
             spec = importlib.util.spec_from_file_location("isolated_product_contract", root / "apps/site/product_contract.py")
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)

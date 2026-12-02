@@ -18,7 +18,7 @@ FORM = '''<div class="guide-chat" id="guide-chat">
 <div class="chat-input-shell"><textarea id="site-query" name="q" rows="2" maxlength="1500" placeholder="说说你想解决的问题…" aria-describedby="chat-input-help chat-input-count"></textarea>
 <div class="chat-input-bottom"><span id="chat-input-count">0 / 1500</span><div class="chat-entry-actions"><button class="button button-primary" id="chat-ask" type="button" hidden>问 AI <span aria-hidden="true">↗</span></button><button class="button button-secondary" type="submit">搜索资料</button></div></div></div>
 <p id="chat-input-help">先确认你能使用的 AI，再整理设备和需求，生成工程书。</p>
-<p class="chat-directory-links"><a href="/guides/library.html">浏览 310 条工具资料</a><span aria-hidden="true"> · </span><a href="/guides/merlin-models.html">查华硕梅林型号</a></p>
+<p class="chat-directory-links"><a href="/guides/library.html">浏览 {catalog_count} 条工具资料</a><span aria-hidden="true"> · </span><a href="/guides/merlin-models.html">查华硕梅林型号</a></p>
 <noscript><p>启用 JavaScript 后可使用 AI 问答。搜索资料仍可直接使用。</p></noscript>
 </form>
 <section class="chat-panel" id="chat-panel" aria-labelledby="chat-heading" hidden>
@@ -47,7 +47,9 @@ def patch(base: Path, output: Path) -> dict:
     if 'action="/guides/library.html"' not in forms[0].group():
         raise ValueError("The existing search action changed; review the integration first.")
     start, end = forms[0].span()
-    after = before[:start] + FORM + before[end:]
+    catalog = json.loads((base / "data/library.json").read_bytes())
+    form = FORM.format(catalog_count=len(catalog["items"]))
+    after = before[:start] + form + before[end:]
     additions = '<link rel="stylesheet" href="/assets/chat-v1.2.css"><script defer src="/assets/chat-v1.2.js"></script>'
     if after.count("</head>") != 1:
         raise ValueError("Expected one HTML head.")
@@ -55,7 +57,7 @@ def patch(base: Path, output: Path) -> dict:
     # The original SEO and visible article content stay byte-for-byte intact.
     for pattern in (r'<h1\b[^>]*>.*?</h1>', r'<title>.*?</title>', r'<script type="application/ld\+json">.*?</script>'):
         assert re.findall(pattern, before, re.S) == re.findall(pattern, after, re.S)
-    assert after.replace(additions, "", 1).replace(FORM, forms[0].group(), 1) == before
+    assert after.replace(additions, "", 1).replace(form, forms[0].group(), 1) == before
     shutil.copytree(base, output)
     (output / "index.html").write_text(after, encoding="utf-8")
     for name in ("chat-v1.2.js", "chat-v1.2.css"):

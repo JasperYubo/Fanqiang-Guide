@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
-from product_contract import product_facts, public_contract
+from product_contract import product_facts, public_contract, render_checklist, markdown_checklist
 
 FACTS = product_facts()
 SERVER = FACTS["server"]
@@ -47,6 +47,7 @@ def build_server_page(public: Path, page, server_source: Path) -> None:
 <main class="wrap guide-main server-page" id="main">
 <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true"> / </span><span>服务器助手</span></nav>
 <header class="server-hero"><p class="eyebrow">华润 / 服务器助手</p><h1>自己的服务器，<br><span>自带 AI 助手。</span></h1><p class="server-lead">已经有一台海外 VPS，想让手机和电脑都能用上？<br>在服务器安装一次，用自己的固定域名连接。IP 变动自动同步，证书、故障通知和已配置的出口交给本机工具与 AI 维护。</p><div class="server-actions"><a class="button button-primary" href="#prepare">开始准备 →</a><a class="button button-secondary" href="#install">已有域名、Key 和服务器，直接安装</a></div><p class="server-caption">{{RUNTIME}} + {{PROVIDER}} · 在你自己的 Linux 服务器上运行</p></header>
+<section class="server-overview" id="vps-selection"><div><h2>购买 VPS 前核对这五项</h2>{{VPS_TABLE}}<p><a href="/guides/vps-selection.html">查看换址方式、费用和厂商官方依据 →</a></p></div></section>
 <div class="server-overview"><div><span class="mini-label">准备这些就能开始</span><h2>自己的 VPS、域名与 Key。</h2><p>准备一台<strong>{{OS_LABEL}}</strong>，能够以 root 登录，且 80、443 端口可用。{{PRICE_SENTENCE}}</p><p>安装后，你会得到 VMess 连接信息和 <code>huarun</code> 管理命令。Cloudflare 全权限账户令牌与 API Key 在服务器终端里隐藏输入，网页无需填写。</p></div><ol class="server-route" aria-label="安装步骤"><li><a href="#prepare"><span>01</span>准备域名与 {{PROVIDER}}</a></li><li><a href="#connect"><span>02</span>连接自己的 VPS</a></li><li><a href="#install"><span>03</span>安装服务器助手</a></li><li><a href="#client"><span>04</span>导入手机或电脑</a></li><li><a href="#assistant"><span>05</span>让 AI 帮你维护</a></li></ol></div>
 <section class="server-step" id="prepare" aria-labelledby="prepare-title"><div class="server-step-number" aria-hidden="true">01</div><div><p class="eyebrow">准备自己的域名与 KEY</p><h2 id="prepare-title">连接 Cloudflare，再准备 DeepSeek。</h2><p>将自己的域名接入 Cloudflare 并确认已激活。在账户的 <strong>Manage account → Account API tokens → Create Token</strong> 中选择 <strong>Full account and zone access</strong>，创建完整账户令牌；安装时自动识别 Account ID 与 Zone ID。准备要使用的完整域名，例如 <code>node.example.com</code>。</p><p><a class="text-link" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">打开 Cloudflare 账户 ↗</a></p><p>打开 {{PROVIDER}} 开放平台，登录后充值 {{PRICE_AMOUNT}} 元，再创建并保存自己的 API Key。充值 {{PRICE_AMOUNT}} 元，即可开始使用 AI 维护。</p><p><a class="button button-primary" href="{{API_URL}}" target="_blank" rel="noopener noreferrer">打开 {{PROVIDER}} 开放平台 ↗</a></p><p class="server-note">到第 3 步时，在自己的服务器终端隐藏输入完整 Cloudflare 令牌与 DeepSeek Key。终端隐藏输入内容，不显示星号也属于正常现象。</p></div></section>
 <section class="server-step" id="connect" aria-labelledby="connect-title"><div class="server-step-number" aria-hidden="true">02</div><div><p class="eyebrow">连接自己的 VPS</p><h2 id="connect-title">打开终端，SSH 登录。</h2><p>Windows 使用终端或 PowerShell，macOS、Linux 使用终端。把下面的示例 IP 换成你的 VPS 公网 IP，再执行：</p>
@@ -96,6 +97,7 @@ def build_server_page(public: Path, page, server_source: Path) -> None:
         "SERVER_TOOL": SERVER["tool"], "SERVER_PROMPT": SERVER["prompt"],
         "SERVER_RESOURCE": SERVER["resource_uri"],
     }
+    body = body.replace("{{VPS_TABLE}}", render_checklist(FACTS["vps_checklist"]))
     for name, value in values.items():
         body = body.replace("{{" + name + "}}", html.escape(value, quote=True))
     schemas = [
@@ -112,6 +114,7 @@ def build_server_page(public: Path, page, server_source: Path) -> None:
     ]
     write(public, "server/index.html", add_styles(page(TITLE, DESCRIPTION, "/server/", body, schemas, md="/server/index.md")))
     markdown = (Path(__file__).resolve().parent / "content/server-assistant.md").read_text(encoding="utf-8")
+    markdown = markdown.replace("{{VPS_TABLE}}", markdown_checklist(FACTS["vps_checklist"]))
     for name, value in values.items():
         markdown = markdown.replace("{{" + name + "}}", value)
     if re.search(r"\{\{[A-Z_]+\}\}", markdown):

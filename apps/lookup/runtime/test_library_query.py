@@ -332,9 +332,9 @@ class RealSnapshotTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[3]
         records = json.loads(Path(__file__).with_name("library.json").read_text())
         query = LibraryQuery(records, json.loads((root / "apps/site/content/client-comparison-v1.3-2026-09-12.json").read_text()))
-        self.assertEqual(query.query()["scope"]["eligible_records"], 186)
+        self.assertEqual(query.query()["scope"]["eligible_records"], 188)
         known_ids = {row["id"] for row in records}
-        for offset in range(0, 186, 20):
+        for offset in range(0, 188, 20):
             self.assertTrue({row["id"] for row in query.query({"offset": offset, "limit": 20})["items"]} <= known_ids)
         strict = query.query({"platform": "Android", "protocol": "VLESS-Reality",
                               "feature": "TUN", "os_version": "14"})

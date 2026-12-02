@@ -1,6 +1,6 @@
 from pathlib import Path
 import json, html, re, gzip, hashlib, tarfile, runpy, shutil, tempfile, sys
-from product_contract import product_facts
+from product_contract import product_facts, render_checklist, markdown_checklist
 from autosetup_discovery import render_autosetup_callout, autosetup_markdown, CSS_PATH, SCRIPT_PATH
 
 B = Path(__file__).resolve().parent
@@ -90,9 +90,9 @@ def inject_ga4_into_final_html():
     return injected
 
 data = json.loads((B / 'content/guide-answers-v1.4-2026-09-13.json').read_text(encoding='utf-8'))
-guides = data['guides']
+guides = data['guides'] + PRODUCT['field_guides']
 by_slug = {g['slug']: g for g in guides}
-assert len(guides) == len(by_slug) == 13
+assert len(guides) == len(by_slug)
 
 def url(g): return SITE + '/guides/' + g['slug'] + '.html'
 def href(g): return '/guides/' + g['slug'] + '.html'
@@ -137,6 +137,7 @@ write('assets/site-theme-v2.0-2026-10-02.js', (B / 'content/site-theme-v2.0-2026
 write('assets/home-v2.0-2026-10-02.css', (B / 'content/home-v2.0-2026-10-02.css').read_text(encoding='utf-8'))
 
 order = ['client-downloads','ladder-vpn-proxy','airport-subscription-nodes','free-nodes','subscription-conversion','shadowrocket-platforms','shadowrocket-qr','router-guide','openwrt-tools','asus-merlin','v2rayn-guide','proxy-cores','clash-projects']
+order += [g['slug'] for g in PRODUCT['field_guides']]
 guides = [by_slug[k] for k in order]
 related_slugs = {
     'client-downloads': ['ladder-vpn-proxy','airport-subscription-nodes','shadowrocket-platforms','v2rayn-guide'],
@@ -151,6 +152,11 @@ related_slugs = {
     'asus-merlin': ['router-guide','openwrt-tools','proxy-cores','client-downloads'],
     'v2rayn-guide': ['client-downloads','airport-subscription-nodes','subscription-conversion','proxy-cores'],
     'proxy-cores': ['v2rayn-guide','clash-projects','openwrt-tools','ladder-vpn-proxy'],
+    'harmonyos-clients': ['client-downloads','proxy-cores'],
+    'steam-deck-tomoon': ['client-downloads','ruleset-formats'],
+    'apple-tv-clients': ['shadowrocket-platforms','router-guide'],
+    'ruleset-formats': ['proxy-cores','subscription-conversion'],
+    'vps-selection': ['proxy-cores','client-downloads'],
     'clash-projects': ['client-downloads','proxy-cores','openwrt-tools','subscription-conversion'],
 }
 
@@ -162,6 +168,7 @@ AUTOSETUP_GUIDE_PLACEMENTS = {
 }
 
 for g in guides:
+    topic_date = g.get('published_at', DATE)
     method_sources = guide_sources(g['slug'], METHOD_REPORTS)
     method_html = method_reports_html(method_sources, proxy_cores=g['slug'] == 'proxy-cores')
     method_markdown = method_reports_markdown(method_sources, proxy_cores=g['slug'] == 'proxy-cores')
@@ -173,7 +180,8 @@ for g in guides:
     for i, sec in enumerate(g['sections'], 1):
         paras = ''.join(f'<p>{e(p)}</p>' for p in sec['paragraphs'])
         bullets = '<ul>' + ''.join(f'<li>{e(b)}</li>' for b in sec.get('bullets', [])) + '</ul>' if sec.get('bullets') else ''
-        sections.append(f'<section id="section-{i}"><h2>{e(sec["heading"])}</h2>{paras}{bullets}{srcs(sec["sources"])}</section>')
+        table_html = render_checklist(sec["table"]) if "table" in sec else ""
+        sections.append(f'<section id="section-{i}"><h2>{e(sec["heading"])}</h2>{paras}{table_html}{bullets}{srcs(sec["sources"])}</section>')
         if autosetup_placement and i == autosetup_placement[0]:
             sections.append(render_autosetup_callout(autosetup_placement[1]))
     faqs = ''.join(f'<h3 id="question-{i}">{e(f["question"])}</h3><p>{e(f["answer"])}</p>{srcs(f["sources"])}' for i,f in enumerate(g['faq'],1))
@@ -184,14 +192,16 @@ for g in guides:
     if g['slug'] == 'ladder-vpn-proxy':
         title_html = title_html.replace('有什么区别？', '<span class="guide-title-question">有什么区别？</span>', 1)
         title_html = title_html.replace('科学上网新手选择指南', '<span class="guide-title-followup"><span class="guide-title-term">科学上网</span><span class="guide-title-tail">新手选择指南</span></span>', 1)
-    body = f'''<main id="main" class="wrap guide-main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">翻墙指南</a><span>/</span><a href="/guides/index.html">工具指南</a><span>/</span><span>{e(g['short_title'])}</span></nav><div class="guide-header"><p class="eyebrow">FANQIANG GUIDE / 工具与问题</p><h1>{title_html}</h1><p class="guide-summary">{e(g['summary'])}</p><p class="guide-meta">整理于 {DATE} · 具体版本、平台与型号以所引来源为准</p></div><div class="guide-layout"><div class="guide-body">{''.join(sections)}<section id="questions"><h2>常见问题</h2>{faqs}</section>{method_html}<section class="handoff" id="engineering-book"><h2>交给自己的 AI 继续处理</h2><p>工程书包含本专题资料、需要确认的设备信息、检查项和交付要求。下载后交给你自己的 AI，并告诉它你的具体需求。</p><a class="button button-primary" href="{base}.ilang" download="{g['slug']}-v1.4-{DATE}.ilang">下载 I-Lang 工程书 ↓</a></section><section id="related"><h2>继续阅读</h2><div class="related-links">{related}</div></section></div><aside class="guide-aside" aria-label="本页目录"><h2>本页内容</h2><nav>{aside}<a href="#questions">常见问题</a>{method_toc}<a href="#engineering-book">I-Lang 工程书</a></nav><div class="aside-formats"><a href="{base}.md">Markdown 全文</a><a href="/ai/">完整 AI 资料</a></div></aside></div></main>'''
-    schemas = [{'@type':'Article','@id':url(g)+'#article','headline':g['title'],'description':g['summary'],'url':url(g),'inLanguage':'zh-CN','datePublished':DATE,'dateModified':DATE,'keywords':g['keywords'],'mainEntityOfPage':url(g)},
+    body = f'''<main id="main" class="wrap guide-main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">翻墙指南</a><span>/</span><a href="/guides/index.html">工具指南</a><span>/</span><span>{e(g['short_title'])}</span></nav><div class="guide-header"><p class="eyebrow">FANQIANG GUIDE / 工具与问题</p><h1>{title_html}</h1><p class="guide-summary">{e(g['summary'])}</p><p class="guide-meta">整理于 {topic_date} · 具体版本、平台与型号以所引来源为准</p></div><div class="guide-layout"><div class="guide-body">{''.join(sections)}<section id="questions"><h2>常见问题</h2>{faqs}</section>{method_html}<section class="handoff" id="engineering-book"><h2>交给自己的 AI 继续处理</h2><p>工程书包含本专题资料、需要确认的设备信息、检查项和交付要求。下载后交给你自己的 AI，并告诉它你的具体需求。</p><a class="button button-primary" href="{base}.ilang" download="{g['slug']}-v1.4-{topic_date}.ilang">下载 I-Lang 工程书 ↓</a></section><section id="related"><h2>继续阅读</h2><div class="related-links">{related}</div></section></div><aside class="guide-aside" aria-label="本页目录"><h2>本页内容</h2><nav>{aside}<a href="#questions">常见问题</a>{method_toc}<a href="#engineering-book">I-Lang 工程书</a></nav><div class="aside-formats"><a href="{base}.md">Markdown 全文</a><a href="/ai/">完整 AI 资料</a></div></aside></div></main>'''
+    schemas = [{'@type':'Article','@id':url(g)+'#article','headline':g['title'],'description':g['summary'],'url':url(g),'inLanguage':'zh-CN','datePublished':topic_date,'dateModified':topic_date,'keywords':g['keywords'],'mainEntityOfPage':url(g)},
                {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'翻墙指南','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'工具指南','item':SITE+'/guides/index.html'},{'@type':'ListItem','position':3,'name':g['short_title'],'item':url(g)}]}, faq_schema(g['faq'],url(g)+'#questions')]
     write('guides/'+g['slug']+'.html', page(g['title']+' | Fanqiang Guide',g['summary'],base+'.html',body,schemas,base+'.md'))
-    md = [f'# {g["title"]}', '', g['summary'], '', f'整理日期：{DATE}。具体版本、平台与型号以所引来源为准。', '', f'原文：{url(g)}']
+    md = [f'# {g["title"]}', '', g['summary'], '', f'整理日期：{topic_date}。具体版本、平台与型号以所引来源为准。', '', f'原文：{url(g)}']
     for i, sec in enumerate(g['sections'], 1):
         md += ['', '## '+sec['heading'], '']
         for p in sec['paragraphs']: md += [p, '']
+        if 'table' in sec:
+            md += [markdown_checklist(sec['table']), '']
         md += ['- '+b for b in sec.get('bullets', [])]
         md += ['', '来源：'+'；'.join(f'[{s["label"]}]({s["url"]})' for s in sec['sources'])]
         if autosetup_placement and i == autosetup_placement[0]:
@@ -210,8 +220,9 @@ quick = [by_slug[k] for k in ['client-downloads','shadowrocket-qr','subscription
 home_faqs = [g['faq'][0] for g in quick]
 quick_html = ''.join(f'<article class="quick-answer"><h3>{e(g["faq"][0]["question"])}</h3><p>{e(g["faq"][0]["answer"])}</p>{srcs(g["faq"][0]["sources"])}<a class="text-link" href="{href(g)}">{e(g["short_title"])} →</a></article>' for g in quick)
 platforms = [('Windows','v2rayN · Clash Verge Rev','client-downloads'),('Android','v2rayNG · Hiddify','client-downloads'),('iPhone / iPad','Shadowrocket · Hiddify','shadowrocket-platforms'),('macOS','桌面客户端与版本','client-downloads'),('Linux','客户端与核心','proxy-cores'),('华硕梅林','完整型号与固件分支','asus-merlin'),('OpenWrt','OpenClash · PassWall','openwrt-tools')]
+platforms += [('鸿蒙 NEXT', '版本与原生客户端', 'harmonyos-clients'), ('Apple TV', 'tvOS 与电视端验收', 'apple-tv-clients'), ('Steam Deck', 'ToMoon 与 DNS 恢复', 'steam-deck-tomoon')]
 platform_html = ''.join(f'<a class="platform-card" href="{href(by_slug[slug])}"><span class="platform-icon" aria-hidden="true">{e(name[0])}</span><h3>{e(name)}</h3><p>{e(note)}</p><span class="platform-arrow" aria-hidden="true">→</span></a>' for name,note,slug in platforms)
-body = f'''<main id="main"><section class="hero wrap" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>FANQIANG GUIDE / 中文工具指南</p><h1 id="hero-title">让自己的 AI<br><span>帮你配好设备</span></h1><p class="hero-description">添加本站知识 MCP，把配置任务交给能操作你设备的 AI。<br>从识别环境、选择工具到安装配置与排错，再验证实际访问和重新连接。</p><p class="hero-keywords">v2rayN · v2rayNG · Clash · Shadowrocket · Hiddify<br>OpenClash · PassWall · 梅林固件</p><div class="hero-actions"><a class="button button-primary" id="autosetup-start" href="#autosetup-home">开始配置：连接自己的 AI ↓</a><a class="button button-secondary" href="#topics">查找工具与答案 ↓</a></div><div class="hero-facts"><span><strong>310</strong> 条工具资料</span><span><strong>13</strong> 个专题指南</span><span class="fact-source">公开来源 · 可追溯</span></div></div><aside class="start-card" aria-labelledby="start-title"><div class="start-card-heading"><span class="mini-label">从你的问题开始</span><span class="card-corner" aria-hidden="true">↗</span></div><h2 id="start-title">你想先解决什么？</h2><ol class="start-steps"><li><span class="step-number">01</span><div><h3><a href="/guides/ladder-vpn-proxy.html">分清梯子、VPN 与代理</a></h3><p>先理解常见叫法、工作方式和适用范围。</p></div></li><li><span class="step-number">02</span><div><h3><a href="/guides/airport-subscription-nodes.html">分清机场、订阅与节点</a></h3><p>确认服务、配置入口和单条连接信息的区别。</p></div></li><li><span class="step-number">03</span><div><h3><a href="/guides/router-guide.html">选择路由器科学上网方案</a></h3><p>再按设备核对 OpenWrt、华硕梅林与插件条件。</p></div></li></ol><a class="text-link start-bottom" href="/guides/index.html">浏览全部专题 →</a></aside></section>{render_autosetup_callout('home')}<section class="section wrap" id="platforms"><div class="section-heading"><div><p class="eyebrow">01 / 按设备选择</p><h2>电脑、手机与路由器工具</h2></div><p class="section-note">先匹配系统，再查看项目来源和版本。</p></div><div class="platform-grid">{platform_html}</div></section><section class="section wrap" id="topics"><div class="section-heading"><div><p class="eyebrow">02 / 工具与问题</p><h2>翻墙工具下载、免费节点与路由器指南</h2></div><a class="text-link" href="{REPO}/blob/main/CATALOG.md">全部工具目录 ↗</a></div><div class="topic-grid">{''.join(card(g,i) for i,g in enumerate(guides,1))}</div></section><section class="section wrap" id="answers"><div class="section-heading"><div><p class="eyebrow">03 / 直接看答案</p><h2>科学上网工具常见问题</h2></div></div><div class="quick-answers">{quick_html}</div></section><section class="section wrap discovery-section" id="daily"><div class="daily-banner"><div><span class="mini-label">按日期查阅</span><h2>免费节点与代理来源归档</h2><p>进入文件夹，按日期查看公开来源记录与订阅格式。</p></div><a class="button button-primary" href="{ARCHIVE}">打开日期文件夹 ↗</a></div><p class="home-source-note">需要继续处理设备问题，可以把对应专题的 I-Lang 工程书交给自己的 AI。</p></section></main>'''
+body = f'''<main id="main"><section class="hero wrap" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>FANQIANG GUIDE / 中文工具指南</p><h1 id="hero-title">让自己的 AI<br><span>帮你配好设备</span></h1><p class="hero-description">添加本站知识 MCP，把配置任务交给能操作你设备的 AI。<br>从识别环境、选择工具到安装配置与排错，再验证实际访问和重新连接。</p><p class="hero-keywords">v2rayN · v2rayNG · Clash · Shadowrocket · Hiddify<br>OpenClash · PassWall · 梅林固件</p><div class="hero-actions"><a class="button button-primary" id="autosetup-start" href="#autosetup-home">开始配置：连接自己的 AI ↓</a><a class="button button-secondary" href="#topics">查找工具与答案 ↓</a></div><div class="hero-facts"><span><strong>{PRODUCT["catalog_count"]}</strong> 条工具资料</span><span><strong>{len(guides)}</strong> 个专题指南</span><span class="fact-source">公开来源 · 可追溯</span></div></div><aside class="start-card" aria-labelledby="start-title"><div class="start-card-heading"><span class="mini-label">从你的问题开始</span><span class="card-corner" aria-hidden="true">↗</span></div><h2 id="start-title">你想先解决什么？</h2><ol class="start-steps"><li><span class="step-number">01</span><div><h3><a href="/guides/ladder-vpn-proxy.html">分清梯子、VPN 与代理</a></h3><p>先理解常见叫法、工作方式和适用范围。</p></div></li><li><span class="step-number">02</span><div><h3><a href="/guides/airport-subscription-nodes.html">分清机场、订阅与节点</a></h3><p>确认服务、配置入口和单条连接信息的区别。</p></div></li><li><span class="step-number">03</span><div><h3><a href="/guides/router-guide.html">选择路由器科学上网方案</a></h3><p>再按设备核对 OpenWrt、华硕梅林与插件条件。</p></div></li></ol><a class="text-link start-bottom" href="/guides/index.html">浏览全部专题 →</a></aside></section>{render_autosetup_callout('home')}<section class="section wrap" id="platforms"><div class="section-heading"><div><p class="eyebrow">01 / 按设备选择</p><h2>电脑、手机与路由器工具</h2></div><p class="section-note">先匹配系统，再查看项目来源和版本。</p></div><div class="platform-grid">{platform_html}</div></section><section class="section wrap" id="topics"><div class="section-heading"><div><p class="eyebrow">02 / 工具与问题</p><h2>翻墙工具下载、免费节点与路由器指南</h2></div><a class="text-link" href="{REPO}/blob/main/CATALOG.md">全部工具目录 ↗</a></div><div class="topic-grid">{''.join(card(g,i) for i,g in enumerate(guides,1))}</div></section><section class="section wrap" id="answers"><div class="section-heading"><div><p class="eyebrow">03 / 直接看答案</p><h2>科学上网工具常见问题</h2></div></div><div class="quick-answers">{quick_html}</div></section><section class="section wrap discovery-section" id="daily"><div class="daily-banner"><div><span class="mini-label">按日期查阅</span><h2>免费节点与代理来源归档</h2><p>进入文件夹，按日期查看公开来源记录与订阅格式。</p></div><a class="button button-primary" href="{ARCHIVE}">打开日期文件夹 ↗</a></div><p class="home-source-note">需要继续处理设备问题，可以把对应专题的 I-Lang 工程书交给自己的 AI。</p></section></main>'''
 schemas = [{'@type':'WebSite','@id':SITE+'/#website','name':TITLE,'alternateName':'Fanqiang Guide','url':SITE+'/','inLanguage':'zh-CN'},
            {'@type':'CollectionPage','@id':SITE+'/#page','name':TITLE,'description':home_desc,'url':SITE+'/','isPartOf':{'@id':SITE+'/#website'},'about':[{'@type':'Thing','name':'翻墙'},{'@type':'Thing','name':'科学上网'},{'@type':'Thing','name':'梯子'},{'@type':'Thing','name':'VPN'},{'@type':'Thing','name':'代理'},{'@type':'Thing','name':'节点'},{'@type':'Thing','name':'订阅'},{'@type':'Thing','name':'路由器'}]},
            {'@type':'ItemList','name':'工具与问题指南','itemListElement':[{'@type':'ListItem','position':i,'name':g['title'],'url':url(g)} for i,g in enumerate(guides,1)]},faq_schema(home_faqs,SITE+'/#answers')]
@@ -235,8 +246,9 @@ write('guides/index.md','# 工具与教程专题目录\n\n'+'\n\n'.join(f'## [{g
 
 # The new public index carries complete answer text, without the private editorial
 # volume metrics. Existing source records remain byte-for-byte unchanged.
-public_index = {'version':'1.4','site':SITE,'title':TITLE,'published_at':DATE,'topics':guides}
+public_index = {'version':'1.4','site':SITE,'title':TITLE,'published_at':max(g.get('published_at', DATE) for g in guides),'topics':guides}
 dump('data/guides.json', public_index)
+write('data/field-guides.json', (SETUP_RUNTIME.parent / 'field-guides.json').read_text(encoding='utf-8').rstrip())
 topic_contract = ['::MODULE{TOPIC_ANSWERS_V12}',f'  ::STATE{{root_terms:[翻墙,科学上网,梯子,VPN,代理]; title:{TITLE}; index:{SITE}/guides/index.html; data:{SITE}/data/guides.json}}',
                   '  [MUST] Match the visitors actual topic to the published answers. Cite a relevant guide only when it supports the answer; use original sources for version-specific facts. Do not invent ranking or availability claims.']
 for g in guides:
@@ -373,7 +385,8 @@ nav['version']='1.4';nav['title']=TITLE
 nav['guide_entries']=[{'id':g['slug'],'name':g['title'],'url':url(g)} for g in guides]
 dump('data/navigation.json',nav)
 urls=[SITE+'/',SITE+'/ai/',SITE+'/guides/index.html']+[url(g) for g in guides]
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+e(u)+'</loc><lastmod>'+DATE+'</lastmod></url>' for u in urls)+'</urlset>')
+topic_dates = {url(g): g.get('published_at', DATE) for g in guides}
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+e(u)+'</loc><lastmod>'+topic_dates.get(u, DATE)+'</lastmod></url>' for u in urls)+'</urlset>')
 
 write('404.html',(OLD/'404.html').read_text(encoding='utf-8').replace('GitHub 上的完整工具与知识目录','站内完整工具目录'))
 from iterate_v13 import iterate

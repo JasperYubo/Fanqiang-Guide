@@ -24,7 +24,7 @@ MAX_BODY = 16384
 MAX_RESPONSE = 524288
 MAX_PATH = 2048
 MAX_LIMIT = 20
-SOURCE_REVISION = "fe895e2be9ce8da0fd4f0003faab7303b3bda9bd"
+SOURCE_REVISION = "a77a62d4c796726b33bff2197d5736ca87f0b1ce"
 SOURCE_PATH = "export/library-v0.1-2026-09-11.json"
 SEARCH_SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -88,6 +88,9 @@ def encode(value):
 
 def normalize(value):
     return unicodedata.normalize("NFKC", value).casefold().strip()
+
+
+from field_guides import GUIDES, guide_payload, matching_guides
 
 
 def server_setup_intent(query):
@@ -199,6 +202,8 @@ class Library:
 
     def get(self, params):
         p = validate_params(params, GET_SCHEMA)
+        if p["id"].startswith("guide-") and p["id"][6:] in GUIDES:
+            return {"item": guide_payload(p["id"][6:]), "snapshot": self.snapshot, "last_updated": self.last_updated}
         if p["id"] not in self.records:
             raise LookupError("No record with this id", 404, "not_found")
         return {"item": self.public_record(p["id"]), "snapshot": self.snapshot, "last_updated": self.records[p["id"]].get("updated_at")}
@@ -228,6 +233,9 @@ class Library:
                 "offset": offset, "limit": limit, "returned": len(ids),
                 "next_offset": offset + len(ids) if offset + len(ids) < len(ranked) else None,
                 "items": [self.public_record(ident) for ident in ids], "snapshot": self.snapshot, "last_updated": self.last_updated}
+        guides = matching_guides(query)
+        if guides:
+            result["guides"] = guides
         if server_setup_intent(query):
             result["server_setup"] = book_manifest("server")
         return result

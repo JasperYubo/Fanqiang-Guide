@@ -6,6 +6,12 @@
 
 你买好了一台海外服务器，想在手机或电脑上稳定使用跨境业务平台：先准备自己的 Cloudflare 域名与 {{PROVIDER}} Key，再连接服务器运行安装命令，把固定域名连接导入客户端。IP 改变后由 VPS 同步解析，证书和故障通知也在服务器上维护。以后连不上，直接对助手说“帮我看看哪里出了问题”。
 
+## 买 VPS 前核对这五项
+
+{{VPS_TABLE}}
+
+[查看选机与换址条件](https://fanqiang.guide/guides/vps-selection.html)
+
 ## 1. 准备 Cloudflare 域名与全权限账户令牌
 
 将自己的域名接入 [Cloudflare](https://dash.cloudflare.com)，确认 DNS 区域已激活。进入该账户的 **Manage account → Account API tokens（账户 API 令牌）→ Create Token**，选择 **Full account and zone access**，创建并保管完整令牌。

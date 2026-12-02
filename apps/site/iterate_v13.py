@@ -14,6 +14,7 @@ def put(P,path,text):
 def iterate(P,page,guides,date):
     from catalog_v13 import build_catalog
     results=build_catalog(P,page)
+    count = len(json.loads((P/'data/library.json').read_text(encoding='utf-8'))['items'])
     info=json.loads((P.parent/'content/client-comparison-v1.3-2026-09-12.json').read_text(encoding='utf-8'))
     rows=info['rows']
     def val(x): return '、'.join(x) if isinstance(x,list) else str(x)
@@ -68,10 +69,10 @@ def iterate(P,page,guides,date):
         s=s.replace('href="https://github.com/JasperYubo/Fanqiang-Guide/blob/main/CATALOG.md"','href="'+LIB+'"')
         s=s.replace('全部工具目录 ↗','代理工具与开源项目资料库 →')
         if p==P/'index.html':
-            form=f'<form class="site-search" role="search" action="{LIB}" method="get"><label for="site-query">查工具名称或关键词</label><div class="site-search-row"><input id="site-query" name="q" type="search" placeholder="例如 v2rayN、Hiddify、OpenClash" maxlength="120"><button class="button button-primary" type="submit">搜索资料</button></div><p><a href="{LIB}">浏览 310 条工具资料</a> · <a href="{MODELS}">查华硕梅林型号</a></p></form>'
+            form=f'<form class="site-search" role="search" action="{LIB}" method="get"><label for="site-query">查工具名称或关键词</label><div class="site-search-row"><input id="site-query" name="q" type="search" placeholder="例如 v2rayN、Hiddify、OpenClash" maxlength="120"><button class="button button-primary" type="submit">搜索资料</button></div><p><a href="{LIB}">浏览 {count} 条工具资料</a> · <a href="{MODELS}">查华硕梅林型号</a></p></form>'
             s=s.replace('<p class="hero-keywords">',form+'<p class="hero-keywords">',1)
         if p==P/'guides/index.html':
-            s=s.replace('<div class="topic-grid">',f'<div class="directory-entry"><a href="{LIB}">代理工具与开源项目资料库（310条）→</a><a href="{MODELS}">查询58条梅林型号记录 →</a></div><div class="topic-grid">',1)
+            s=s.replace('<div class="topic-grid">',f'<div class="directory-entry"><a href="{LIB}">代理工具与开源项目资料库（{count}条）→</a><a href="{MODELS}">查询58条梅林型号记录 →</a></div><div class="topic-grid">',1)
         # Keep structured authorship consistent with the visible project identity.
         def author(match):
             try:d=json.loads(match.group(1))
@@ -82,7 +83,7 @@ def iterate(P,page,guides,date):
         s=re.sub(r'<script type="application/ld\+json">(.*?)</script>',author,s,flags=re.S)
         put(P,p.relative_to(P),s)
     for path in ['index.md','guides/index.md']:
-        p=P/path;put(P,path,p.read_text(encoding='utf-8')+f'\n\n## 资料查询\n\n- [代理工具与开源项目资料库（310条）]({SITE}{LIB})\n- [58条梅林型号支持记录]({SITE}{MODELS})\n- [资料收录与核对方法]({SITE}{ABOUT})')
+        p=P/path;put(P,path,p.read_text(encoding='utf-8')+f'\n\n## 资料查询\n\n- [代理工具与开源项目资料库（{count}条）]({SITE}{LIB})\n- [58条梅林型号支持记录]({SITE}{MODELS})\n- [资料收录与核对方法]({SITE}{ABOUT})')
     routes=results['urls']+[SITE+ABOUT]
     sitemap=P/'sitemap.xml';s=sitemap.read_text(encoding='utf-8');s=s.replace('</urlset>',''.join(f'<url><loc>{u}</loc><lastmod>{date}</lastmod></url>' for u in routes)+'</urlset>');put(P,'sitemap.xml',s)
     public_comparison={'version':'1.3','checked_at':date,'rows':rows,'html':SITE+'/guides/client-downloads.html#client-comparison'}
@@ -95,7 +96,7 @@ def iterate(P,page,guides,date):
     for path in ['ai/index.md','ai/index.ilang']:
         put(P,path,(P/path).read_text(encoding='utf-8')+'\n'+directory_contract)
     ai=(P/'ai/index.html').read_text(encoding='utf-8')
-    ai=ai.replace('<section id="answer-contract">','<section id="public-directory"><h2>站内资料检索与客户端下载对照</h2><p><a href="'+LIB+'">代理工具与开源项目资料库（310条）</a> · <a href="'+MODELS+'">查询58条梅林型号记录</a></p><pre class="reference">'+e(directory_contract)+'</pre></section><section id="answer-contract">',1)
+    ai=ai.replace('<section id="answer-contract">','<section id="public-directory"><h2>站内资料检索与客户端下载对照</h2><p><a href="'+LIB+'">代理工具与开源项目资料库（'+str(count)+'条）</a> · <a href="'+MODELS+'">查询58条梅林型号记录</a></p><pre class="reference">'+e(directory_contract)+'</pre></section><section id="answer-contract">',1)
     put(P,'ai/index.html',ai)
     put(P,'llms-full.txt',(P/'ai/index.md').read_text(encoding='utf-8'))
     skill_path=P/'ai/skills/library-lookup/SKILL.md';s=skill_path.read_text(encoding='utf-8')

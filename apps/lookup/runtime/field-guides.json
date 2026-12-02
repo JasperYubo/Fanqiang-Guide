@@ -1,0 +1,702 @@
+{
+  "version": "2026-12-01",
+  "guides": [
+    {
+      "slug": "harmonyos-clients",
+      "title": "鸿蒙 NEXT 客户端怎么选",
+      "short_title": "鸿蒙 NEXT 客户端",
+      "summary": "在手机设置里确认系统版本，再核对 v2rayH 或 ClashBox 的发布说明、安装包和权限。",
+      "keywords": [
+        "鸿蒙",
+        "HarmonyOS NEXT",
+        "v2rayH",
+        "ClashBox",
+        "HAP"
+      ],
+      "items": [
+        "v2rayh",
+        "clashbox"
+      ],
+      "published_at": "2026-12-01",
+      "sections": [
+        {
+          "heading": "先看手机实际运行的系统",
+          "paragraphs": [
+            "在设置的「关于手机」记下完整 HarmonyOS 版本。v2rayH 项目标明支持 HarmonyOS NEXT 6.1 及以上，使用 Xray 和 sing-box。低于项目要求的设备应另查支持该版本的客户端。"
+          ],
+          "bullets": [
+            "核对发布者、版本说明与 HAP 安装要求。",
+            "ClashBox 的仓库提供鸿蒙 NEXT 发布资料。需要核对该项目当前版本的分发方式与签名要求。"
+          ],
+          "sources": [
+            {
+              "label": "v2rayH 官方项目",
+              "url": "https://github.com/JuckyLee668/v2rayH"
+            },
+            {
+              "label": "ClashBox 项目发布资料",
+              "url": "https://github.com/xiaobaigroup/ClashBox"
+            }
+          ]
+        },
+        {
+          "heading": "装好后分别验证导入和连接",
+          "paragraphs": [
+            "使用自己已有的配置。在系统 VPN 权限界面确认应用名称，连接后打开一个预期经代理访问的目标，再断开并重连一次。只需在设备本地输入订阅。"
+          ],
+          "bullets": [
+            "导入失败时记录配置格式和报错。",
+            "已导入但访问失败时，记录所用内核、DNS 和失败时间。"
+          ],
+          "sources": [
+            {
+              "label": "v2rayH 官方项目",
+              "url": "https://github.com/JuckyLee668/v2rayH"
+            },
+            {
+              "label": "ClashBox 项目发布资料",
+              "url": "https://github.com/xiaobaigroup/ClashBox"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "能把安卓版安装包直接当作鸿蒙 NEXT 版吗？",
+          "answer": "应选发布者明确标注适配当前 HarmonyOS NEXT 版本的包。v2rayH 明确列出 NEXT 6.1 及以上，其他项目要逐个核对。",
+          "sources": [
+            {
+              "label": "v2rayH 官方项目",
+              "url": "https://github.com/JuckyLee668/v2rayH"
+            },
+            {
+              "label": "ClashBox 项目发布资料",
+              "url": "https://github.com/xiaobaigroup/ClashBox"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "在手机设置里确认系统版本，再核对 v2rayH 或 ClashBox 的发布说明、安装包和权限。",
+        "required_inputs": [
+          "设备或客户端名称和版本",
+          "希望验证的行为及已有症状"
+        ],
+        "checks": [
+          "先看手机实际运行的系统",
+          "装好后分别验证导入和连接"
+        ],
+        "deliverables": [
+          "第一方来源与适用条件",
+          "实际完成的检查、观察结果与待验证项"
+        ],
+        "sources": [
+          {
+            "label": "v2rayH 官方项目",
+            "url": "https://github.com/JuckyLee668/v2rayH"
+          },
+          {
+            "label": "ClashBox 项目发布资料",
+            "url": "https://github.com/xiaobaigroup/ClashBox"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "先看手机实际运行的系统",
+              "action": "在设置的「关于手机」记下完整 HarmonyOS 版本。v2rayH 项目标明支持 HarmonyOS NEXT 6.1 及以上，使用 Xray 和 sing-box。低于项目要求的设备应另查支持该版本的客户端。",
+              "output": "ClashBox 的仓库提供鸿蒙 NEXT 发布资料。需要核对该项目当前版本的分发方式与签名要求。"
+            },
+            {
+              "when": "装好后分别验证导入和连接",
+              "action": "使用自己已有的配置。在系统 VPN 权限界面确认应用名称，连接后打开一个预期经代理访问的目标，再断开并重连一次。只需在设备本地输入订阅。",
+              "output": "已导入但访问失败时，记录所用内核、DNS 和失败时间。"
+            }
+          ],
+          "output_fields": [
+            "环境与版本",
+            "匹配的第一方依据",
+            "本机验证结果",
+            "剩余条件"
+          ],
+          "acceptance": [
+            "先看手机实际运行的系统",
+            "装好后分别验证导入和连接"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "steam-deck-tomoon",
+      "title": "Steam Deck 上的 ToMoon 与断网恢复",
+      "short_title": "Steam Deck 与 ToMoon",
+      "summary": "先确认 SteamOS、Decky Loader 和 ToMoon 的版本，更新系统后遇到断网按项目的 DNS 恢复说明处理。",
+      "keywords": [
+        "Steam Deck",
+        "SteamOS",
+        "Decky Loader",
+        "ToMoon",
+        "DNS 恢复"
+      ],
+      "items": [
+        "tomoon"
+      ],
+      "published_at": "2026-12-01",
+      "sections": [
+        {
+          "heading": "先确认插件能在当前 SteamOS 上加载",
+          "paragraphs": [
+            "ToMoon 是在 Steam Deck 上通过 Decky Loader 使用的插件。先记录 SteamOS 版本和更新通道，确认游戏模式里可以打开 Decky，再从 ToMoon 官方项目查看安装说明。"
+          ],
+          "bullets": [
+            "使用自己的配置，先看插件是否加载，再测试目标应用。",
+            "分别验证游戏模式和桌面模式，记录重启后是否还能连接。"
+          ],
+          "sources": [
+            {
+              "label": "ToMoon 使用与恢复说明",
+              "url": "https://github.com/YukiCoco/ToMoon"
+            },
+            {
+              "label": "Decky Loader 官方项目",
+              "url": "https://github.com/SteamDeckHomebrew/decky-loader"
+            }
+          ]
+        },
+        {
+          "heading": "SteamOS 更新后突然断网",
+          "paragraphs": [
+            "如果更新后 Decky 不能加载，ToMoon 可能没有完成退出时的 DNS 恢复。进入桌面模式，按 ToMoon README 的故障说明检查当前 DNS 并恢复该设备原来的网络设置。"
+          ],
+          "bullets": [
+            "记录原先使用自动 DNS 还是自定义 DNS。",
+            "恢复后先验证普通域名能解析，再打开目标应用；最后重启并检查。"
+          ],
+          "sources": [
+            {
+              "label": "ToMoon 使用与恢复说明",
+              "url": "https://github.com/YukiCoco/ToMoon"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "系统升级后 ToMoon 消失，为什么连普通网页都打不开？",
+          "answer": "项目记录了 Decky 失效而旧 DNS 配置仍生效的情况。先在桌面模式恢复 DNS 并验证普通网络，再核对 Decky 与当前 SteamOS 的兼容性。",
+          "sources": [
+            {
+              "label": "ToMoon 使用与恢复说明",
+              "url": "https://github.com/YukiCoco/ToMoon"
+            },
+            {
+              "label": "Decky Loader 官方项目",
+              "url": "https://github.com/SteamDeckHomebrew/decky-loader"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "先确认 SteamOS、Decky Loader 和 ToMoon 的版本，更新系统后遇到断网按项目的 DNS 恢复说明处理。",
+        "required_inputs": [
+          "设备或客户端名称和版本",
+          "希望验证的行为及已有症状"
+        ],
+        "checks": [
+          "先确认插件能在当前 SteamOS 上加载",
+          "SteamOS 更新后突然断网"
+        ],
+        "deliverables": [
+          "第一方来源与适用条件",
+          "实际完成的检查、观察结果与待验证项"
+        ],
+        "sources": [
+          {
+            "label": "ToMoon 使用与恢复说明",
+            "url": "https://github.com/YukiCoco/ToMoon"
+          },
+          {
+            "label": "Decky Loader 官方项目",
+            "url": "https://github.com/SteamDeckHomebrew/decky-loader"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "先确认插件能在当前 SteamOS 上加载",
+              "action": "ToMoon 是在 Steam Deck 上通过 Decky Loader 使用的插件。先记录 SteamOS 版本和更新通道，确认游戏模式里可以打开 Decky，再从 ToMoon 官方项目查看安装说明。",
+              "output": "分别验证游戏模式和桌面模式，记录重启后是否还能连接。"
+            },
+            {
+              "when": "SteamOS 更新后突然断网",
+              "action": "如果更新后 Decky 不能加载，ToMoon 可能没有完成退出时的 DNS 恢复。进入桌面模式，按 ToMoon README 的故障说明检查当前 DNS 并恢复该设备原来的网络设置。",
+              "output": "恢复后先验证普通域名能解析，再打开目标应用；最后重启并检查。"
+            }
+          ],
+          "output_fields": [
+            "环境与版本",
+            "匹配的第一方依据",
+            "本机验证结果",
+            "剩余条件"
+          ],
+          "acceptance": [
+            "先确认插件能在当前 SteamOS 上加载",
+            "SteamOS 更新后突然断网"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "apple-tv-clients",
+      "title": "Apple TV 选择客户端与连接验收",
+      "short_title": "Apple TV 客户端",
+      "summary": "以 Apple TV 本机的 tvOS 版本、商店地区和开发者兼容性列表为准，分别验证安装、配置和播放。",
+      "keywords": [
+        "Apple TV",
+        "tvOS",
+        "Shadowrocket",
+        "电视"
+      ],
+      "items": [
+        "shadowrocket",
+        "stash"
+      ],
+      "published_at": "2026-12-01",
+      "sections": [
+        {
+          "heading": "在电视上核对商店兼容性",
+          "paragraphs": [
+            "在 Apple TV 的设置里查看 tvOS 版本，再到该设备所用地区的 App Store 搜索应用。Shadowrocket 的美国商店页面在 Apple TV 项下列出 tvOS 17.0 或以上。"
+          ],
+          "bullets": [
+            "核对开发者、设备兼容性和当前商店价格。",
+            "已有 iPhone 版时，仍需在电视端核对上架状态与同一账号的购买记录。"
+          ],
+          "sources": [
+            {
+              "label": "Shadowrocket 开发者商店页",
+              "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+            },
+            {
+              "label": "Apple TV 使用手册",
+              "url": "https://support.apple.com/guide/tv/welcome/tvos"
+            }
+          ]
+        },
+        {
+          "heading": "在电视端实际验收",
+          "paragraphs": [
+            "在电视上从自己的配置导入连接信息，启用后先测试一个预期走代理的应用，再验证本地网络和重连。手机上的连接结果不能证明电视已配置成功。"
+          ],
+          "bullets": [
+            "先分清电视本机配置与路由器统一分流。",
+            "出现播放问题时记录 tvOS、应用版本以及失败发生在登录、解析还是播放阶段。"
+          ],
+          "sources": [
+            {
+              "label": "Shadowrocket 开发者商店页",
+              "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+            },
+            {
+              "label": "Apple TV 使用手册",
+              "url": "https://support.apple.com/guide/tv/welcome/tvos"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "iPhone 上能用，怎样确认 Apple TV 也能用？",
+          "answer": "在 Apple TV 对应商店核对 tvOS 兼容性，从电视本机导入并测试目标应用。购买记录、安装成功和实际访问分别核对。",
+          "sources": [
+            {
+              "label": "Shadowrocket 开发者商店页",
+              "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+            },
+            {
+              "label": "Apple TV 使用手册",
+              "url": "https://support.apple.com/guide/tv/welcome/tvos"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "以 Apple TV 本机的 tvOS 版本、商店地区和开发者兼容性列表为准，分别验证安装、配置和播放。",
+        "required_inputs": [
+          "设备或客户端名称和版本",
+          "希望验证的行为及已有症状"
+        ],
+        "checks": [
+          "在电视上核对商店兼容性",
+          "在电视端实际验收"
+        ],
+        "deliverables": [
+          "第一方来源与适用条件",
+          "实际完成的检查、观察结果与待验证项"
+        ],
+        "sources": [
+          {
+            "label": "Shadowrocket 开发者商店页",
+            "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+          },
+          {
+            "label": "Apple TV 使用手册",
+            "url": "https://support.apple.com/guide/tv/welcome/tvos"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "在电视上核对商店兼容性",
+              "action": "在 Apple TV 的设置里查看 tvOS 版本，再到该设备所用地区的 App Store 搜索应用。Shadowrocket 的美国商店页面在 Apple TV 项下列出 tvOS 17.0 或以上。",
+              "output": "已有 iPhone 版时，仍需在电视端核对上架状态与同一账号的购买记录。"
+            },
+            {
+              "when": "在电视端实际验收",
+              "action": "在电视上从自己的配置导入连接信息，启用后先测试一个预期走代理的应用，再验证本地网络和重连。手机上的连接结果不能证明电视已配置成功。",
+              "output": "出现播放问题时记录 tvOS、应用版本以及失败发生在登录、解析还是播放阶段。"
+            }
+          ],
+          "output_fields": [
+            "环境与版本",
+            "匹配的第一方依据",
+            "本机验证结果",
+            "剩余条件"
+          ],
+          "acceptance": [
+            "在电视上核对商店兼容性",
+            "在电视端实际验收"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "ruleset-formats",
+      "title": "分流规则怎么选文件并验证命中",
+      "short_title": "分流规则格式与命中",
+      "summary": "根据客户端内核和规则类型选择发布者提供的文件，用一条预期代理和一条预期直连的请求检验结果。",
+      "keywords": [
+        "分流规则",
+        "规则集",
+        "Sukka",
+        "Mihomo",
+        "sing-box",
+        "Surge",
+        "blackmatrix7"
+      ],
+      "items": [
+        "sukka-ruleset",
+        "blackmatrix7-rules",
+        "mihomo"
+      ],
+      "published_at": "2026-12-01",
+      "sections": [
+        {
+          "heading": "按客户端选择 Sukka 的发布格式",
+          "paragraphs": [
+            "从 Sukka 官方目录选择对应客户端，再选择域名或 IP 类别。Mihomo 的 rule-provider 要同时匹配 behavior 与 format。sing-box 的 rule_set 要区分 source 与 binary。Surge 选项目标示供 Surge 使用的规则文件。"
+          ],
+          "bullets": [
+            "Mihomo 按 domain、ipcidr 或 classical 确认匹配行为，再核对 yaml、text 或 mrs 文件格式。",
+            "sing-box 的源格式是 JSON，二进制规则文件常用 .srs。改扩展名不会转换数据。"
+          ],
+          "sources": [
+            {
+              "label": "Sukka 规则项目",
+              "url": "https://github.com/SukkaW/Surge"
+            },
+            {
+              "label": "Mihomo 规则集合",
+              "url": "https://wiki.metacubex.one/config/rule-providers/"
+            },
+            {
+              "label": "sing-box 规则集文档",
+              "url": "https://sing-box.sagernet.org/configuration/rule-set/"
+            }
+          ]
+        },
+        {
+          "heading": "用两条请求验证规则与顺序",
+          "paragraphs": [
+            "保留原配置，先添加一个规则集并更新。挑一个应命中的域名，再挑一个应直连的域名。在本机连接日志里观察匹配规则与出站策略。"
+          ],
+          "bullets": [
+            "若文件载入失败，核对 URL 和文件格式。",
+            "若文件已载入但走错出口，查看是否被更靠前的规则匹配。",
+            "blackmatrix7/ios_rule_script 已归档，旧文件作为历史资料保留；采用前核对更新时间与目标客户端。"
+          ],
+          "sources": [
+            {
+              "label": "Sukka 规则项目",
+              "url": "https://github.com/SukkaW/Surge"
+            },
+            {
+              "label": "Mihomo 规则集合",
+              "url": "https://wiki.metacubex.one/config/rule-providers/"
+            },
+            {
+              "label": "blackmatrix7 仓库归档记录",
+              "url": "https://github.com/blackmatrix7/ios_rule_script"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "同名规则集能否直接在 Mihomo 和 sing-box 之间互用？",
+          "answer": "先取项目为各内核发布的格式，再验证载入和命中。一个扩展名为 .mrs 的 Mihomo 文件不能改名后当作 sing-box 的 .srs 使用。",
+          "sources": [
+            {
+              "label": "Sukka 规则项目",
+              "url": "https://github.com/SukkaW/Surge"
+            },
+            {
+              "label": "Mihomo 规则集合",
+              "url": "https://wiki.metacubex.one/config/rule-providers/"
+            },
+            {
+              "label": "sing-box 规则集文档",
+              "url": "https://sing-box.sagernet.org/configuration/rule-set/"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "根据客户端内核和规则类型选择发布者提供的文件，用一条预期代理和一条预期直连的请求检验结果。",
+        "required_inputs": [
+          "设备或客户端名称和版本",
+          "希望验证的行为及已有症状"
+        ],
+        "checks": [
+          "按客户端选择 Sukka 的发布格式",
+          "用两条请求验证规则与顺序"
+        ],
+        "deliverables": [
+          "第一方来源与适用条件",
+          "实际完成的检查、观察结果与待验证项"
+        ],
+        "sources": [
+          {
+            "label": "Sukka 规则项目",
+            "url": "https://github.com/SukkaW/Surge"
+          },
+          {
+            "label": "Mihomo 规则集合",
+            "url": "https://wiki.metacubex.one/config/rule-providers/"
+          },
+          {
+            "label": "sing-box 规则集文档",
+            "url": "https://sing-box.sagernet.org/configuration/rule-set/"
+          },
+          {
+            "label": "blackmatrix7 仓库归档记录",
+            "url": "https://github.com/blackmatrix7/ios_rule_script"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "按客户端选择 Sukka 的发布格式",
+              "action": "从 Sukka 官方目录选择对应客户端，再选择域名或 IP 类别。Mihomo 的 rule-provider 要同时匹配 behavior 与 format。sing-box 的 rule_set 要区分 source 与 binary。Surge 选项目标示供 Surge 使用的规则文件。",
+              "output": "sing-box 的源格式是 JSON，二进制规则文件常用 .srs。改扩展名不会转换数据。"
+            },
+            {
+              "when": "用两条请求验证规则与顺序",
+              "action": "保留原配置，先添加一个规则集并更新。挑一个应命中的域名，再挑一个应直连的域名。在本机连接日志里观察匹配规则与出站策略。",
+              "output": "blackmatrix7/ios_rule_script 已归档，旧文件作为历史资料保留；采用前核对更新时间与目标客户端。"
+            }
+          ],
+          "output_fields": [
+            "环境与版本",
+            "匹配的第一方依据",
+            "本机验证结果",
+            "剩余条件"
+          ],
+          "acceptance": [
+            "按客户端选择 Sukka 的发布格式",
+            "用两条请求验证规则与顺序"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "vps-selection",
+      "title": "华润服务器助手 VPS 选机与换 IP 条件",
+      "short_title": "VPS 选机核对表",
+      "summary": "在下单或改机前核对系统、入站、流量和换址条款，再进入华润服务器助手安装页。",
+      "keywords": [
+        "VPS 选机",
+        "买 VPS",
+        "公网入站",
+        "换 IP",
+        "流量",
+        "服务器助手"
+      ],
+      "items": [],
+      "published_at": "2026-12-01",
+      "sections": [
+        {
+          "heading": "核对安装条件",
+          "paragraphs": [
+            "向厂商确认能提供全新 Debian 12 x64、root 登录、可直接到达的公网 IPv4，以及可用的 TCP 80 和 443 入站端口。了解 IPv6 的分配方式；本安装流程还需要核对公网 IPv4。"
+          ],
+          "bullets": [
+            "按用途估算双向或单向计量的月流量与超额费用。",
+            "如使用动态 IP，查明何时变更、如何取得新的入站地址，以及 DNS 缓存生效时间。"
+          ],
+          "sources": [
+            {
+              "label": "华润服务器助手安装流程",
+              "url": "https://fanqiang.guide/server/"
+            },
+            {
+              "label": "AWS 弹性 IP 说明",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+            }
+          ],
+          "table": {
+            "columns": [
+              "核对项",
+              "要确认的条件",
+              "购买前怎么查"
+            ],
+            "rows": [
+              [
+                "系统与管理",
+                "全新 Debian 12 x64，可用 root 登录",
+                "查看镜像列表、CPU 架构及控制台或救援入口。"
+              ],
+              [
+                "公网入站",
+                "可从外部直达的 IPv4，TCP 80、443 均可用",
+                "核对独享地址、NAT 端口映射和厂商防火墙。另记 IPv6 分配方式。"
+              ],
+              [
+                "流量与成本",
+                "月流量计量方向、超额价格、限速或停机规则",
+                "用预计月用量核对总价，单列公网 IPv4 与额外流量费用。"
+              ],
+              [
+                "地址变化",
+                "固定或动态，重启、重装与释放地址的影响",
+                "区分入站、CDN 和出口 IP。动态地址变更后验证入站再更新 DNS。"
+              ],
+              [
+                "换 IP",
+                "官方 API、控制台或工单入口，所在地区及配额",
+                "查清费用、停机和回退条件；API 有权限且通过验证才自动换址，否则通知管理员。"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "先查换址方式，再决定是否购买",
+          "paragraphs": [
+            "区分更换地址、解绑旧地址、分配新地址和已有保留地址的重新绑定。在厂商官方文档里查资源限制、费用和中断条件，并保存控制台或工单入口。"
+          ],
+          "bullets": [
+            "有官方 API 时核对实际账户权限、区域、配额和预算，满足条件后才可启用自动处理。",
+            "只有面板或工单时记录入口与预计等待时间。动态 IP 变化后先确认可从外部到达，再同步域名。",
+            "AWS 公网 IPv4 可能单独计费；Hetzner Primary IP 的变更条件以相应机型与官方说明为准。"
+          ],
+          "sources": [
+            {
+              "label": "华润服务器助手安装流程",
+              "url": "https://fanqiang.guide/server/"
+            },
+            {
+              "label": "AWS 弹性 IP 说明",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+            },
+            {
+              "label": "AWS 公网 IPv4 计费",
+              "url": "https://aws.amazon.com/vpc/pricing/"
+            },
+            {
+              "label": "Hetzner Primary IP 常见问题",
+              "url": "https://docs.hetzner.com/cloud/servers/primary-ips/faq/"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "买有换 IP API 的 VPS，就能保证自动换址吗？",
+          "answer": "还要核对该账户的权限、地区、配额、费用和停机条件。服务器助手按厂商文档及实际检测决定能否自动处理，资料不足或只允许工单时向管理员说明。",
+          "sources": [
+            {
+              "label": "华润服务器助手安装流程",
+              "url": "https://fanqiang.guide/server/"
+            },
+            {
+              "label": "AWS 弹性 IP 说明",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+            },
+            {
+              "label": "AWS 公网 IPv4 计费",
+              "url": "https://aws.amazon.com/vpc/pricing/"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "在下单或改机前核对系统、入站、流量和换址条款，再进入华润服务器助手安装页。",
+        "required_inputs": [
+          "操作系统和架构",
+          "公网入站条件",
+          "厂商条款与预算"
+        ],
+        "checks": [
+          "核对安装条件",
+          "先查换址方式，再决定是否购买"
+        ],
+        "deliverables": [
+          "第一方来源与适用条件",
+          "实际完成的检查、观察结果与待验证项"
+        ],
+        "sources": [
+          {
+            "label": "华润服务器助手安装流程",
+            "url": "https://fanqiang.guide/server/"
+          },
+          {
+            "label": "AWS 弹性 IP 说明",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+          },
+          {
+            "label": "AWS 公网 IPv4 计费",
+            "url": "https://aws.amazon.com/vpc/pricing/"
+          },
+          {
+            "label": "Hetzner Primary IP 常见问题",
+            "url": "https://docs.hetzner.com/cloud/servers/primary-ips/faq/"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "核对安装条件",
+              "action": "向厂商确认能提供全新 Debian 12 x64、root 登录、可直接到达的公网 IPv4，以及可用的 TCP 80 和 443 入站端口。了解 IPv6 的分配方式；本安装流程还需要核对公网 IPv4。",
+              "output": "如使用动态 IP，查明何时变更、如何取得新的入站地址，以及 DNS 缓存生效时间。"
+            },
+            {
+              "when": "先查换址方式，再决定是否购买",
+              "action": "区分更换地址、解绑旧地址、分配新地址和已有保留地址的重新绑定。在厂商官方文档里查资源限制、费用和中断条件，并保存控制台或工单入口。",
+              "output": "AWS 公网 IPv4 可能单独计费；Hetzner Primary IP 的变更条件以相应机型与官方说明为准。"
+            }
+          ],
+          "output_fields": [
+            "环境与版本",
+            "匹配的第一方依据",
+            "本机验证结果",
+            "剩余条件"
+          ],
+          "acceptance": [
+            "核对安装条件",
+            "先查换址方式，再决定是否购买"
+          ]
+        }
+      }
+    }
+  ]
+}
