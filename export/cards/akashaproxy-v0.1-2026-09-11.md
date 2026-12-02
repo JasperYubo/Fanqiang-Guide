@@ -2,7 +2,7 @@
 
 条目 ID：akashaproxy  
 类型：部署与运维工具  
-资料状态：目录线索待核验  
+资料状态：已读第一方资料  
 记录日期：2026-09-11
 
 akashaProxy 是 Android Root 环境的代理部署与管理工具。
@@ -13,7 +13,7 @@ akashaProxy 是 Android Root 环境的代理部署与管理工具。
 
 ## 核验范围
 
-仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
+GitHub 项目编号 723641271 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。
 
 
 价格、版本、热度等来源快照保留在结构化数据的 source_claims/source_claim_sets 中，未自动提升为已核验结论。
@@ -32,4 +32,6 @@ akashaProxy 是 Android Root 环境的代理部署与管理工具。
 - [来源 1 · github.com](https://github.com/akashaProxy/akashaProxy)
 - [来源 2 · huarun.win](https://huarun.win/)
 - [来源 3 · huarun.win](https://huarun.win/apps/akashaproxy)
-- [来源 4 · github.com](https://github.com/akashaProxy/akashaProxy/releases/tag/20260825-e3ba5d6)
+- [来源 4 · api.github.com](https://api.github.com/repositories/723641271)
+- [来源 5 · github.com](https://github.com/akashaProxy/akashaProxy/blob/master/readme.md)
+- [来源 6 · github.com](https://github.com/akashaProxy/akashaProxy/releases/tag/20260825-e3ba5d6)

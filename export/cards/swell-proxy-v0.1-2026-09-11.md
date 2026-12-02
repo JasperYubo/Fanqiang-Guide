@@ -2,7 +2,7 @@
 
 条目 ID：swell-proxy  
 类型：客户端  
-资料状态：目录线索待核验  
+资料状态：已读第一方资料  
 记录日期：2026-09-11
 
 Swell Proxy 是面向 Windows 的代理客户端；参考目录标注使用 sing-box 核心。
@@ -13,7 +13,7 @@ Swell Proxy 是面向 Windows 的代理客户端；参考目录标注使用 sing
 
 ## 核验范围
 
-仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
+GitHub 项目编号 1251098217 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。
 
 
 价格、版本、热度等来源快照保留在结构化数据的 source_claims/source_claim_sets 中，未自动提升为已核验结论。
@@ -32,4 +32,6 @@ Swell Proxy 是面向 Windows 的代理客户端；参考目录标注使用 sing
 - [来源 1 · github.com](https://github.com/yaog6700-bit/Swell-Proxy)
 - [来源 2 · huarun.win](https://huarun.win/)
 - [来源 3 · huarun.win](https://huarun.win/apps/swell-proxy)
-- [来源 4 · github.com](https://github.com/yaog6700-bit/Swell-Proxy/releases/tag/v3.3.5)
+- [来源 4 · api.github.com](https://api.github.com/repositories/1251098217)
+- [来源 5 · github.com](https://github.com/yaog6700-bit/Swell-Proxy/blob/main/README.md)
+- [来源 6 · github.com](https://github.com/yaog6700-bit/Swell-Proxy/releases/tag/v3.3.5)

@@ -4585,5 +4585,212 @@
       "reviewed_document": "https://developers.cloudflare.com/warp-client/",
       "reviewed_scope": "产品用途与组件边界"
     }
+  },
+  {
+    "id": "v2rayh",
+    "name": "v2rayH",
+    "aliases": [
+      "鸿蒙",
+      "鸿蒙 NEXT"
+    ],
+    "kind": "client",
+    "summary": "面向 HarmonyOS NEXT 6.1 及以上的 Xray、sing-box 双内核客户端。",
+    "platforms": [
+      "HarmonyOS"
+    ],
+    "ecosystems": [
+      "Xray",
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/JuckyLee668/v2rayH"
+    ],
+    "repository": "https://github.com/JuckyLee668/v2rayH",
+    "repository_identity": 1422594321,
+    "discovery_sources": [
+      "https://github.com/JuckyLee668/v2rayH",
+      "https://api.github.com/repositories/1422594321",
+      "https://github.com/JuckyLee668/v2rayH/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "name",
+        "summary",
+        "kind",
+        "repository",
+        "official_urls",
+        "platforms",
+        "ecosystems"
+      ],
+      "evidence_urls": [
+        "https://github.com/JuckyLee668/v2rayH",
+        "https://api.github.com/repositories/1422594321",
+        "https://github.com/JuckyLee668/v2rayH/blob/main/README.md"
+      ],
+      "notes": "已读项目 README，核对用途、格式或平台声明。未做真机连接或性能测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": "https://api.github.com/repositories/1422594321"
+    },
+    "tags": [],
+    "relations": []
+  },
+  {
+    "id": "tomoon",
+    "name": "ToMoon",
+    "aliases": [
+      "Steam Deck",
+      "Steam Deck 插件"
+    ],
+    "kind": "client",
+    "summary": "Steam Deck 的 Decky Loader 网络插件。上游文档包含 SteamOS 更新、插件失效后的 DNS 恢复说明。",
+    "platforms": [
+      "SteamOS",
+      "Linux"
+    ],
+    "ecosystems": [
+      "Decky Loader"
+    ],
+    "official_urls": [
+      "https://github.com/YukiCoco/ToMoon"
+    ],
+    "repository": "https://github.com/YukiCoco/ToMoon",
+    "repository_identity": 541035865,
+    "discovery_sources": [
+      "https://github.com/YukiCoco/ToMoon",
+      "https://api.github.com/repositories/541035865",
+      "https://github.com/YukiCoco/ToMoon/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "name",
+        "summary",
+        "kind",
+        "repository",
+        "official_urls",
+        "platforms",
+        "ecosystems"
+      ],
+      "evidence_urls": [
+        "https://github.com/YukiCoco/ToMoon",
+        "https://api.github.com/repositories/541035865",
+        "https://github.com/YukiCoco/ToMoon/blob/main/README.md"
+      ],
+      "notes": "已读项目 README，核对用途、格式或平台声明。未做真机连接或性能测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": "https://api.github.com/repositories/541035865"
+    },
+    "tags": [],
+    "relations": []
+  },
+  {
+    "id": "sukka-ruleset",
+    "name": "Sukka Ruleset",
+    "aliases": [
+      "Sukka",
+      "Sukka 分流规则"
+    ],
+    "kind": "rules",
+    "summary": "为 Surge、Mihomo 和 sing-box 等客户端提供分流规则。使用时须选择相应格式并验证规则匹配。",
+    "platforms": [],
+    "ecosystems": [
+      "Surge",
+      "Mihomo",
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/SukkaW/Surge"
+    ],
+    "repository": "https://github.com/SukkaW/Surge",
+    "repository_identity": 323379491,
+    "discovery_sources": [
+      "https://github.com/SukkaW/Surge",
+      "https://api.github.com/repositories/323379491",
+      "https://github.com/SukkaW/Surge/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "name",
+        "summary",
+        "kind",
+        "repository",
+        "official_urls",
+        "platforms",
+        "ecosystems"
+      ],
+      "evidence_urls": [
+        "https://github.com/SukkaW/Surge",
+        "https://api.github.com/repositories/323379491",
+        "https://github.com/SukkaW/Surge/blob/master/README.md"
+      ],
+      "notes": "已读项目 README，核对用途、格式或平台声明。未做真机连接或性能测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": "https://api.github.com/repositories/323379491"
+    },
+    "tags": [],
+    "relations": []
+  },
+  {
+    "id": "blackmatrix7-rules",
+    "name": "blackmatrix7 规则集",
+    "aliases": [
+      "ios_rule_script",
+      "blackmatrix7"
+    ],
+    "kind": "rules",
+    "summary": "已归档的分流规则与脚本集合，供识别旧配置及追溯历史规则。",
+    "platforms": [],
+    "ecosystems": [
+      "Surge",
+      "Loon",
+      "Clash",
+      "Quantumult X"
+    ],
+    "official_urls": [
+      "https://github.com/blackmatrix7/ios_rule_script"
+    ],
+    "repository": "https://github.com/blackmatrix7/ios_rule_script",
+    "repository_identity": 276008164,
+    "discovery_sources": [
+      "https://github.com/blackmatrix7/ios_rule_script",
+      "https://api.github.com/repositories/276008164",
+      "https://github.com/blackmatrix7/ios_rule_script/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "name",
+        "summary",
+        "kind",
+        "repository",
+        "official_urls",
+        "platforms",
+        "ecosystems"
+      ],
+      "evidence_urls": [
+        "https://github.com/blackmatrix7/ios_rule_script",
+        "https://api.github.com/repositories/276008164",
+        "https://github.com/blackmatrix7/ios_rule_script/blob/master/README.md"
+      ],
+      "notes": "已读项目 README，核对用途、格式或平台声明。未做真机连接或性能测试。"
+    },
+    "maintenance": {
+      "status": "archived",
+      "evidence_url": "https://api.github.com/repositories/276008164"
+    },
+    "tags": [],
+    "relations": []
   }
 ]

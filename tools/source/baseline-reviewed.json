@@ -96,7 +96,9 @@
   {
     "id": "flclash",
     "name": "FlClash",
-    "aliases": [],
+    "aliases": [
+      "chen08209/FlClash"
+    ],
     "kind": "client",
     "summary": "使用 Clash.Meta 的跨平台代理客户端，提供订阅导入和 WebDAV 数据同步。",
     "platforms": [
@@ -109,17 +111,20 @@
       "Mihomo"
     ],
     "official_urls": [
-      "https://github.com/chen08209/FlClash"
+      "https://github.com/concord-net/FlClash",
+      "https://github.com/concord-net/FlClash/releases"
     ],
-    "repository": "https://github.com/chen08209/FlClash",
+    "repository": "https://github.com/concord-net/FlClash",
     "discovery_sources": [
       "https://huarun.win/",
       "https://huarun.win/apps/flclash",
-      "https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md"
+      "https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md",
+      "https://github.com/chen08209/FlClash",
+      "https://github.com/concord-net/FlClash"
     ],
     "verification": {
       "status": "primary_reviewed",
-      "checked_at": "2026-09-11",
+      "checked_at": "2026-12-01",
       "reviewed_fields": [
         "name",
         "kind",
@@ -131,9 +136,11 @@
         "relations"
       ],
       "evidence_urls": [
-        "https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md"
+        "https://github.com/concord-net/FlClash/blob/main/README.md",
+        "https://github.com/concord-net/FlClash",
+        "https://api.github.com/repositories/678716433"
       ],
-      "notes": "README 列出四个平台、ClashMeta 基础和 WebDAV 功能；没有核验源码完整性或广告状态。 本次只核验 reviewed_fields 所列字段；aliases、tags、source_claims 中版本/价格/更新时间/代码公开状态等仍为参考目录线索；未安装、测速或审计安全。"
+      "notes": "第一方仓库编号 678716433 与旧入口一致。下载从当前 concord-net/FlClash 发布页进入。平台和内核依据项目 README，未做真机连接测试。"
     },
     "maintenance": {
       "status": "unknown",
@@ -189,7 +196,11 @@
       "download_verified_at_claims": [
         "2026-09-11"
       ]
-    }
+    },
+    "superseded_urls": [
+      "https://github.com/chen08209/FlClash"
+    ],
+    "repository_identity": 678716433
   },
   {
     "id": "hiddify",
@@ -2344,5 +2355,4346 @@
       "download_source_urls": [],
       "download_verified_at_claims": []
     }
+  },
+  {
+    "id": "anyportal",
+    "name": "AnyPortal",
+    "kind": "client",
+    "summary": "AnyPortal 是面向 Android、Windows、macOS、Linux 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [
+      "fv2ray"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://github.com/AnyPortal/AnyPortal"
+    ],
+    "repository": "https://github.com/AnyPortal/AnyPortal",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/anyportal",
+      "https://github.com/AnyPortal/AnyPortal",
+      "https://api.github.com/repositories/868373513",
+      "https://github.com/AnyPortal/AnyPortal/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/AnyPortal/AnyPortal",
+        "https://api.github.com/repositories/868373513",
+        "https://github.com/AnyPortal/AnyPortal/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 868373513 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "多核心"
+    ],
+    "repository_identity": 868373513,
+    "superseded_urls": []
+  },
+  {
+    "id": "anywhere",
+    "name": "Anywhere",
+    "kind": "client",
+    "summary": "Anywhere 是面向 iOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/NodePassProject/Anywhere"
+    ],
+    "repository": "https://github.com/NodePassProject/Anywhere",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/anywhere",
+      "https://github.com/NodePassProject/Anywhere",
+      "https://api.github.com/repositories/905638090",
+      "https://github.com/NodePassProject/Anywhere/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/NodePassProject/Anywhere",
+        "https://api.github.com/repositories/905638090",
+        "https://github.com/NodePassProject/Anywhere/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 905638090 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "原生协议栈"
+    ],
+    "repository_identity": 905638090,
+    "superseded_urls": []
+  },
+  {
+    "id": "bamboo-dragonfly",
+    "name": "Bamboo Dragonfly",
+    "kind": "client",
+    "summary": "Bamboo Dragonfly 是面向 iOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/bamboo-dragonfly/id6473621095"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/bamboo-dragonfly",
+      "https://apps.apple.com/us/app/bamboo-dragonfly/id6473621095"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/bamboo-dragonfly/id6473621095"
+      ],
+      "notes": "按美国 App Store 应用 ID 6473621095 核对开发者商店条目和发行者 Flhcc Tech, LLC。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "订阅管理"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "bclient",
+    "name": "BClient",
+    "kind": "client",
+    "summary": "BClient 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://apps.apple.com/us/app/bclient/id6760386281"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/bclient",
+      "https://apps.apple.com/us/app/bclient/id6760386281"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/bclient/id6760386281"
+      ],
+      "notes": "按美国 App Store 应用 ID 6760386281 核对开发者商店条目和发行者 VAN CRIS DEEN SRL。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Xray"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "bettbox",
+    "name": "Bettbox",
+    "kind": "client",
+    "summary": "Bettbox 是面向 Android、Windows、macOS、Linux 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/appshubcc/Bettbox"
+    ],
+    "repository": "https://github.com/appshubcc/Bettbox",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/bettbox",
+      "https://github.com/appshubcc/Bettbox",
+      "https://api.github.com/repositories/1088809592",
+      "https://github.com/appshubcc/Bettbox/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/appshubcc/Bettbox",
+        "https://api.github.com/repositories/1088809592",
+        "https://github.com/appshubcc/Bettbox/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1088809592 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Mihomo"
+    ],
+    "repository_identity": 1088809592,
+    "superseded_urls": []
+  },
+  {
+    "id": "carton",
+    "name": "Carton",
+    "kind": "client",
+    "summary": "Carton 是面向 Windows 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/821869798/carton"
+    ],
+    "repository": "https://github.com/821869798/carton",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/carton",
+      "https://github.com/821869798/carton",
+      "https://api.github.com/repositories/1160626407",
+      "https://github.com/821869798/carton/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/821869798/carton",
+        "https://api.github.com/repositories/1160626407",
+        "https://github.com/821869798/carton/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1160626407 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "原生桌面"
+    ],
+    "repository_identity": 1160626407,
+    "superseded_urls": []
+  },
+  {
+    "id": "clash-by-hako",
+    "name": "Clash by Hako",
+    "kind": "client",
+    "summary": "Clash by Hako 是面向 iOS、macOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [
+      "Hako",
+      "TokenPLS/Hako-Client"
+    ],
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/ProjectClash/Clash-Client",
+      "https://clash.md/"
+    ],
+    "repository": "https://github.com/ProjectClash/Clash-Client",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/clash-by-hako",
+      "https://github.com/ProjectClash/Clash-Client",
+      "https://api.github.com/repositories/1390234592",
+      "https://github.com/ProjectClash/Clash-Client/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/ProjectClash/Clash-Client",
+        "https://api.github.com/repositories/1390234592",
+        "https://github.com/ProjectClash/Clash-Client/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1390234592 确认当前仓库及归档标记。旧项目 README 明确指向当前开发仓库，历史仓库保留在参考来源。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Apple 平台"
+    ],
+    "repository_identity": 1390234592,
+    "superseded_urls": []
+  },
+  {
+    "id": "clash-plus",
+    "name": "Clash Plus",
+    "kind": "client",
+    "summary": "Clash Plus 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [
+      "Clash Plus - Smart Proxy Tool"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://clashplus.io/"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/clash-plus",
+      "https://apps.apple.com/us/app/clash-plus-smart-proxy-tool/id6774378761",
+      "https://clashplus.io/"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls"
+      ],
+      "evidence_urls": [
+        "https://clashplus.io/"
+      ],
+      "notes": "已阅读项目官网，页面名称与该产品一致，核对范围为官方入口。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Mihomo"
+    ],
+    "superseded_urls": [
+      "https://apps.apple.com/us/app/clash-plus-smart-proxy-tool/id6774378761"
+    ]
+  },
+  {
+    "id": "clashbar",
+    "name": "ClashBar",
+    "kind": "client",
+    "summary": "ClashBar 是面向 macOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "macOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/Sitoi/ClashBar"
+    ],
+    "repository": "https://github.com/Sitoi/ClashBar",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/clashbar",
+      "https://github.com/Sitoi/ClashBar",
+      "https://api.github.com/repositories/1154074882",
+      "https://github.com/Sitoi/ClashBar/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/Sitoi/ClashBar",
+        "https://api.github.com/repositories/1154074882",
+        "https://github.com/Sitoi/ClashBar/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1154074882 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 1154074882,
+    "superseded_urls": []
+  },
+  {
+    "id": "clashbox",
+    "name": "ClashBox",
+    "kind": "client",
+    "summary": "ClashBox 是面向 HarmonyOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [
+      "ClashNEXT"
+    ],
+    "platforms": [
+      "HarmonyOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/xiaobaigroup/ClashBox"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/clashbox",
+      "https://github.com/xiaobaigroup/ClashBox",
+      "https://api.github.com/repositories/937008603",
+      "https://github.com/xiaobaigroup/ClashBox/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "platforms"
+      ],
+      "evidence_urls": [
+        "https://github.com/xiaobaigroup/ClashBox",
+        "https://api.github.com/repositories/937008603",
+        "https://github.com/xiaobaigroup/ClashBox/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 937008603 确认当前仓库及归档标记。项目资料明确列出 HarmonyOS NEXT。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "鸿蒙原生"
+    ],
+    "repository_identity": 937008603,
+    "superseded_urls": []
+  },
+  {
+    "id": "clashfest",
+    "name": "ClashFest",
+    "kind": "client",
+    "summary": "ClashFest 是面向 Android 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/Nemu-x/ClashFest"
+    ],
+    "repository": "https://github.com/Nemu-x/ClashFest",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/clashfest",
+      "https://github.com/Nemu-x/ClashFest",
+      "https://api.github.com/repositories/1201296081",
+      "https://github.com/Nemu-x/ClashFest/blob/feat/init-clashfest/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/Nemu-x/ClashFest",
+        "https://api.github.com/repositories/1201296081",
+        "https://github.com/Nemu-x/ClashFest/blob/feat/init-clashfest/README.md"
+      ],
+      "notes": "GitHub 项目编号 1201296081 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Android TV"
+    ],
+    "repository_identity": 1201296081,
+    "superseded_urls": []
+  },
+  {
+    "id": "clashmac",
+    "name": "ClashMac",
+    "kind": "client",
+    "summary": "ClashMac 是面向 macOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "macOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/666OS/ClashMac"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/clashmac",
+      "https://github.com/666OS/ClashMac",
+      "https://api.github.com/repositories/1105733943",
+      "https://github.com/666OS/ClashMac/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls"
+      ],
+      "evidence_urls": [
+        "https://github.com/666OS/ClashMac",
+        "https://api.github.com/repositories/1105733943",
+        "https://github.com/666OS/ClashMac/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1105733943 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "原生 macOS"
+    ],
+    "repository_identity": 1105733943,
+    "superseded_urls": []
+  },
+  {
+    "id": "clashn",
+    "name": "ClashN",
+    "kind": "client",
+    "summary": "ClashN 是面向 Windows 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/2dust/clashN"
+    ],
+    "repository": "https://github.com/2dust/clashN",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/clashn",
+      "https://github.com/2dust/clashN",
+      "https://api.github.com/repositories/476687679",
+      "https://github.com/2dust/clashN/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/2dust/clashN",
+        "https://api.github.com/repositories/476687679",
+        "https://github.com/2dust/clashN/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 476687679 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 476687679,
+    "superseded_urls": []
+  },
+  {
+    "id": "clashtui",
+    "name": "ClashTui",
+    "kind": "client",
+    "summary": "ClashTui 是面向 Linux、Windows、macOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Linux",
+      "Windows",
+      "macOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/JohanChane/clashtui"
+    ],
+    "repository": "https://github.com/JohanChane/clashtui",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/clashtui",
+      "https://github.com/JohanChane/clashtui",
+      "https://api.github.com/repositories/720305309",
+      "https://github.com/JohanChane/clashtui/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/JohanChane/clashtui",
+        "https://api.github.com/repositories/720305309",
+        "https://github.com/JohanChane/clashtui/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 720305309 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "终端界面"
+    ],
+    "repository_identity": 720305309,
+    "superseded_urls": []
+  },
+  {
+    "id": "clashx-meta",
+    "name": "ClashX Meta",
+    "kind": "client",
+    "summary": "ClashX Meta 是面向 macOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "macOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/MetaCubeX/ClashX.Meta"
+    ],
+    "repository": "https://github.com/MetaCubeX/ClashX.Meta",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/clashx-meta",
+      "https://github.com/MetaCubeX/ClashX.Meta",
+      "https://api.github.com/repositories/502510490",
+      "https://github.com/MetaCubeX/ClashX.Meta/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/MetaCubeX/ClashX.Meta",
+        "https://api.github.com/repositories/502510490",
+        "https://github.com/MetaCubeX/ClashX.Meta/blob/master/README.md"
+      ],
+      "notes": "GitHub 项目编号 502510490 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 502510490,
+    "superseded_urls": []
+  },
+  {
+    "id": "connect-now",
+    "name": "Connect Now",
+    "kind": "client",
+    "summary": "Connect Now 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://apps.apple.com/us/app/connect-now/id6749354119"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/connect-now",
+      "https://apps.apple.com/app/connect-now/id6749354119",
+      "https://apps.apple.com/us/app/connect-now/id6749354119"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/connect-now/id6749354119"
+      ],
+      "notes": "按美国 App Store 应用 ID 6749354119 核对开发者商店条目和发行者 PASU LIMITED。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Mihomo"
+    ],
+    "superseded_urls": [
+      "https://apps.apple.com/app/connect-now/id6749354119"
+    ]
+  },
+  {
+    "id": "dash-vpn",
+    "name": "Dash VPN",
+    "kind": "client",
+    "summary": "Dash VPN 是面向 iOS、macOS 的代理客户端。",
+    "aliases": [
+      "Dash VPN for Outline & VLESS"
+    ],
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://getdashvpn.com/"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/dash-vpn",
+      "https://apps.apple.com/us/app/dash-vpn-for-outline-vless/id6758860923",
+      "https://getdashvpn.com/"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls"
+      ],
+      "evidence_urls": [
+        "https://getdashvpn.com/"
+      ],
+      "notes": "已阅读项目官网，页面名称与该产品一致，核对范围为官方入口。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "多协议"
+    ],
+    "superseded_urls": [
+      "https://apps.apple.com/us/app/dash-vpn-for-outline-vless/id6758860923"
+    ]
+  },
+  {
+    "id": "everywhere",
+    "name": "Everywhere",
+    "kind": "client",
+    "summary": "Everywhere 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/NodePassProject/Everywhere"
+    ],
+    "repository": "https://github.com/NodePassProject/Everywhere",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/everywhere",
+      "https://github.com/NodePassProject/Everywhere",
+      "https://api.github.com/repositories/1231464982",
+      "https://github.com/NodePassProject/Everywhere/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/NodePassProject/Everywhere",
+        "https://api.github.com/repositories/1231464982",
+        "https://github.com/NodePassProject/Everywhere/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1231464982 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "三核心"
+    ],
+    "repository_identity": 1231464982,
+    "superseded_urls": []
+  },
+  {
+    "id": "flclash-patched",
+    "name": "FlClash Patched",
+    "kind": "client",
+    "summary": "FlClash Patched 是面向 Android、iOS、Windows、macOS、Linux 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/chenx-dust/FlClash-Patched"
+    ],
+    "repository": "https://github.com/chenx-dust/FlClash-Patched",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/flclash-patched",
+      "https://github.com/chenx-dust/FlClash-Patched",
+      "https://api.github.com/repositories/1245615783",
+      "https://github.com/chenx-dust/FlClash-Patched/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/chenx-dust/FlClash-Patched",
+        "https://api.github.com/repositories/1245615783",
+        "https://github.com/chenx-dust/FlClash-Patched/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1245615783 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "FlClash 分支"
+    ],
+    "repository_identity": 1245615783,
+    "superseded_urls": []
+  },
+  {
+    "id": "flowz",
+    "name": "FlowZ",
+    "kind": "client",
+    "summary": "FlowZ 是面向 Windows、macOS 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/dododook/FlowZ"
+    ],
+    "repository": "https://github.com/dododook/FlowZ",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/flowz",
+      "https://github.com/dododook/FlowZ",
+      "https://api.github.com/repositories/1157697280",
+      "https://github.com/dododook/FlowZ/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/dododook/FlowZ",
+        "https://api.github.com/repositories/1157697280",
+        "https://github.com/dododook/FlowZ/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1157697280 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "sing-box"
+    ],
+    "repository_identity": 1157697280,
+    "superseded_urls": []
+  },
+  {
+    "id": "flyclash",
+    "name": "Diodos",
+    "kind": "client",
+    "summary": "Diodos 是 FlyClash 仓库迁移后的桌面客户端。Android 版由项目单独发布。",
+    "aliases": [
+      "FlyClash",
+      "GtxFury/FlyClash"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "macOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/Devi766/Diodos"
+    ],
+    "repository": "https://github.com/Devi766/Diodos",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/flyclash",
+      "https://github.com/GtxFury/FlyClash",
+      "https://github.com/Devi766/Diodos",
+      "https://api.github.com/repositories/963602293",
+      "https://github.com/Devi766/Diodos/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository",
+        "name",
+        "summary"
+      ],
+      "evidence_urls": [
+        "https://github.com/Devi766/Diodos",
+        "https://api.github.com/repositories/963602293",
+        "https://github.com/Devi766/Diodos/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 963602293 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 963602293,
+    "superseded_urls": [
+      "https://github.com/GtxFury/FlyClash"
+    ]
+  },
+  {
+    "id": "happ-proxy",
+    "name": "Happ Proxy",
+    "kind": "client",
+    "summary": "Happ Proxy 是面向 Android、iOS、Windows、macOS 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://github.com/Happ-proxy/happ-desktop"
+    ],
+    "repository": "https://github.com/Happ-proxy/happ-desktop",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/happ-proxy",
+      "https://github.com/Happ-proxy/happ-desktop",
+      "https://api.github.com/repositories/920984934",
+      "https://github.com/Happ-proxy/happ-desktop/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/Happ-proxy/happ-desktop",
+        "https://api.github.com/repositories/920984934",
+        "https://github.com/Happ-proxy/happ-desktop/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 920984934 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "四端通用"
+    ],
+    "repository_identity": 920984934,
+    "superseded_urls": []
+  },
+  {
+    "id": "hey",
+    "name": "Hey",
+    "kind": "client",
+    "summary": "Hey 是面向 HarmonyOS 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "HarmonyOS"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://github.com/popsiclelmlm/Hey"
+    ],
+    "repository": "https://github.com/popsiclelmlm/Hey",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/hey",
+      "https://github.com/popsiclelmlm/Hey",
+      "https://api.github.com/repositories/1256383958",
+      "https://github.com/popsiclelmlm/Hey/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository",
+        "platforms"
+      ],
+      "evidence_urls": [
+        "https://github.com/popsiclelmlm/Hey",
+        "https://api.github.com/repositories/1256383958",
+        "https://github.com/popsiclelmlm/Hey/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1256383958 确认当前仓库及归档标记。项目资料明确列出 HarmonyOS NEXT。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "鸿蒙原生"
+    ],
+    "repository_identity": 1256383958,
+    "superseded_urls": []
+  },
+  {
+    "id": "incy",
+    "name": "incy",
+    "kind": "client",
+    "summary": "incy 是面向 Android、iOS、macOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "Android",
+      "iOS",
+      "macOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://incy.cc/"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/incy",
+      "https://incy.cc/"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls"
+      ],
+      "evidence_urls": [
+        "https://incy.cc/"
+      ],
+      "notes": "已阅读项目官网，页面名称与该产品一致，核对范围为官方入口。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "跨平台"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "irbox",
+    "name": "IRBox",
+    "kind": "client",
+    "summary": "IRBox 是面向 Windows、macOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/frank-vpl/IRBox"
+    ],
+    "repository": "https://github.com/frank-vpl/IRBox",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/irbox",
+      "https://github.com/frank-vpl/IRBox",
+      "https://api.github.com/repositories/1158541291",
+      "https://github.com/frank-vpl/IRBox/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/frank-vpl/IRBox",
+        "https://api.github.com/repositories/1158541291",
+        "https://github.com/frank-vpl/IRBox/blob/master/README.md"
+      ],
+      "notes": "GitHub 项目编号 1158541291 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "多协议"
+    ],
+    "repository_identity": 1158541291,
+    "superseded_urls": []
+  },
+  {
+    "id": "jamjams",
+    "name": "Jamjams",
+    "kind": "client",
+    "summary": "Jamjams 是面向 iOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://jamjamsapp.com/"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/jamjams",
+      "https://apps.apple.com/us/app/jamjams/id6477182037",
+      "https://jamjamsapp.com/"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls"
+      ],
+      "evidence_urls": [
+        "https://jamjamsapp.com/"
+      ],
+      "notes": "已阅读项目官网，页面名称与该产品一致，核对范围为官方入口。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "多协议"
+    ],
+    "superseded_urls": [
+      "https://apps.apple.com/us/app/jamjams/id6477182037"
+    ]
+  },
+  {
+    "id": "karing-harmony-hap",
+    "name": "Karing Harmony HAP",
+    "kind": "client",
+    "summary": "Karing Harmony HAP 是面向 HarmonyOS 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [
+      "Karing 鸿蒙第三方移植"
+    ],
+    "platforms": [
+      "HarmonyOS"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/karing-harmony-hap",
+      "https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap",
+      "https://api.github.com/repositories/1262134570",
+      "https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls"
+      ],
+      "evidence_urls": [
+        "https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap",
+        "https://api.github.com/repositories/1262134570",
+        "https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1262134570 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "第三方移植 · Beta"
+    ],
+    "repository_identity": 1262134570,
+    "superseded_urls": []
+  },
+  {
+    "id": "kumoapp",
+    "name": "KumoApp",
+    "kind": "client",
+    "summary": "KumoApp 是面向 macOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [
+      "ProjectKumo/KumoApp"
+    ],
+    "platforms": [
+      "macOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/AstraFoundry/KumoApp"
+    ],
+    "repository": "https://github.com/AstraFoundry/KumoApp",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/kumoapp",
+      "https://github.com/ProjectKumo/KumoApp",
+      "https://github.com/AstraFoundry/KumoApp",
+      "https://api.github.com/repositories/1233572903",
+      "https://github.com/AstraFoundry/KumoApp/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/AstraFoundry/KumoApp",
+        "https://api.github.com/repositories/1233572903",
+        "https://github.com/AstraFoundry/KumoApp/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1233572903 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 1233572903,
+    "superseded_urls": [
+      "https://github.com/ProjectKumo/KumoApp"
+    ]
+  },
+  {
+    "id": "kunbox",
+    "name": "KunBox",
+    "kind": "client",
+    "summary": "KunBox 是面向 Android 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/roseforljh/KunBox"
+    ],
+    "repository": "https://github.com/roseforljh/KunBox",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/kunbox",
+      "https://github.com/roseforljh/KunBox",
+      "https://api.github.com/repositories/1117835787",
+      "https://github.com/roseforljh/KunBox/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/roseforljh/KunBox",
+        "https://api.github.com/repositories/1117835787",
+        "https://github.com/roseforljh/KunBox/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1117835787 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Android"
+    ],
+    "repository_identity": 1117835787,
+    "superseded_urls": []
+  },
+  {
+    "id": "linkclashx",
+    "name": "LinkClashX",
+    "kind": "client",
+    "summary": "LinkClashX 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://apps.apple.com/us/app/linkclashx/id6757075299"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/linkclashx",
+      "https://apps.apple.com/us/app/linkclashx/id6757075299"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/linkclashx/id6757075299"
+      ],
+      "notes": "按美国 App Store 应用 ID 6757075299 核对开发者商店条目和发行者 Installer Digital Technology OU。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Mihomo"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "loon-lite",
+    "name": "Loon Lite",
+    "kind": "client",
+    "summary": "Loon Lite 是面向 iOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/loon-lite/id6444029612"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/loon-lite",
+      "https://apps.apple.com/app/loon-lite/id6444029612",
+      "https://apps.apple.com/us/app/loon-lite/id6444029612"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/loon-lite/id6444029612"
+      ],
+      "notes": "按美国 App Store 应用 ID 6444029612 核对开发者商店条目和发行者 Loon Lab Limited。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "superseded_urls": [
+      "https://apps.apple.com/app/loon-lite/id6444029612"
+    ]
+  },
+  {
+    "id": "meow",
+    "name": "Meow",
+    "kind": "client",
+    "summary": "Meow 是面向 iOS 的代理客户端。",
+    "aliases": [
+      "Meow - Smart VPN"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/meow-rs/meow-ios",
+      "https://apps.apple.com/us/app/meow-smart-vpn/id6778303404"
+    ],
+    "repository": "https://github.com/meow-rs/meow-ios",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/meow",
+      "https://github.com/meow-rs/meow-ios",
+      "https://api.github.com/repositories/1213325027",
+      "https://github.com/meow-rs/meow-ios/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/meow-rs/meow-ios",
+        "https://api.github.com/repositories/1213325027",
+        "https://github.com/meow-rs/meow-ios/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1213325027 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "meow-rs"
+    ],
+    "repository_identity": 1213325027,
+    "superseded_urls": []
+  },
+  {
+    "id": "mikubox-for-android",
+    "name": "MikuBox for Android",
+    "kind": "client",
+    "summary": "MikuBox for Android 是面向 Android 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/HatsuneMikuUwU/MikuBoxForAndroid"
+    ],
+    "repository": "https://github.com/HatsuneMikuUwU/MikuBoxForAndroid",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/mikubox-for-android",
+      "https://github.com/HatsuneMikuUwU/MikuBoxForAndroid",
+      "https://api.github.com/repositories/1076138240",
+      "https://github.com/HatsuneMikuUwU/MikuBoxForAndroid/blob/UwU/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/HatsuneMikuUwU/MikuBoxForAndroid",
+        "https://api.github.com/repositories/1076138240",
+        "https://github.com/HatsuneMikuUwU/MikuBoxForAndroid/blob/UwU/README.md"
+      ],
+      "notes": "GitHub 项目编号 1076138240 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 1076138240,
+    "superseded_urls": []
+  },
+  {
+    "id": "monadbox",
+    "name": "MonadBox",
+    "kind": "client",
+    "summary": "MonadBox 是面向 Android 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/MonadBoxLab/MonadBox"
+    ],
+    "repository": "https://github.com/MonadBoxLab/MonadBox",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/monadbox",
+      "https://github.com/MonadBoxLab/MonadBox",
+      "https://api.github.com/repositories/1202533060",
+      "https://github.com/MonadBoxLab/MonadBox/blob/Monad/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/MonadBoxLab/MonadBox",
+        "https://api.github.com/repositories/1202533060",
+        "https://github.com/MonadBoxLab/MonadBox/blob/Monad/README.md"
+      ],
+      "notes": "GitHub 项目编号 1202533060 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "平板适配"
+    ],
+    "repository_identity": 1202533060,
+    "superseded_urls": []
+  },
+  {
+    "id": "nekobox-by-starifly",
+    "name": "NekoBox by starifly",
+    "kind": "client",
+    "summary": "NekoBox by starifly 是面向 Android 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/starifly/NekoBoxForAndroid"
+    ],
+    "repository": "https://github.com/starifly/NekoBoxForAndroid",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/nekobox-by-starifly",
+      "https://github.com/starifly/NekoBoxForAndroid",
+      "https://api.github.com/repositories/913241012",
+      "https://github.com/starifly/NekoBoxForAndroid/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/starifly/NekoBoxForAndroid",
+        "https://api.github.com/repositories/913241012",
+        "https://github.com/starifly/NekoBoxForAndroid/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 913241012 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "社区分支"
+    ],
+    "repository_identity": 913241012,
+    "superseded_urls": []
+  },
+  {
+    "id": "nekobox-for-harmony",
+    "name": "NekoBox for Harmony",
+    "kind": "client",
+    "summary": "NekoBox for Harmony 是面向 HarmonyOS 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [
+      "NekoBox4Harmony"
+    ],
+    "platforms": [
+      "HarmonyOS"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/xiaoli8571/NekoBox4Harmony"
+    ],
+    "repository": "https://github.com/xiaoli8571/NekoBox4Harmony",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/nekobox-for-harmony",
+      "https://github.com/xiaoli8571/NekoBox4Harmony",
+      "https://api.github.com/repositories/1350745271",
+      "https://github.com/xiaoli8571/NekoBox4Harmony/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository",
+        "platforms"
+      ],
+      "evidence_urls": [
+        "https://github.com/xiaoli8571/NekoBox4Harmony",
+        "https://api.github.com/repositories/1350745271",
+        "https://github.com/xiaoli8571/NekoBox4Harmony/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1350745271 确认当前仓库及归档标记。项目资料明确列出 HarmonyOS NEXT。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "鸿蒙原生"
+    ],
+    "repository_identity": 1350745271,
+    "superseded_urls": []
+  },
+  {
+    "id": "nekobox-for-pc",
+    "name": "NekoBox for PC",
+    "kind": "client",
+    "summary": "NekoBox for PC 是面向 Windows、Linux 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [
+      "NyameBox"
+    ],
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/qr243vbi/nekobox"
+    ],
+    "repository": "https://github.com/qr243vbi/nekobox",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/nekobox-for-pc",
+      "https://github.com/qr243vbi/nekobox",
+      "https://api.github.com/repositories/1111296261",
+      "https://github.com/qr243vbi/nekobox/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/qr243vbi/nekobox",
+        "https://api.github.com/repositories/1111296261",
+        "https://github.com/qr243vbi/nekobox/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1111296261 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "NyameBox"
+    ],
+    "repository_identity": 1111296261,
+    "superseded_urls": []
+  },
+  {
+    "id": "nekoray",
+    "name": "Nekoray",
+    "kind": "client",
+    "summary": "Nekoray 是面向 Windows、Linux 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/MatsuriDayo/nekoray"
+    ],
+    "repository": "https://github.com/MatsuriDayo/nekoray",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/nekoray",
+      "https://github.com/MatsuriDayo/nekoray/releases/latest",
+      "https://github.com/MatsuriDayo/nekoray",
+      "https://api.github.com/repositories/488177011",
+      "https://github.com/MatsuriDayo/nekoray/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/MatsuriDayo/nekoray",
+        "https://api.github.com/repositories/488177011",
+        "https://github.com/MatsuriDayo/nekoray/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 488177011 确认当前仓库及归档标记。仓库已归档。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "archived",
+      "evidence_url": "https://api.github.com/repositories/488177011"
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 488177011,
+    "superseded_urls": [
+      "https://github.com/MatsuriDayo/nekoray/releases/latest"
+    ]
+  },
+  {
+    "id": "netch",
+    "name": "Netch",
+    "kind": "client",
+    "summary": "Netch 是面向 Windows 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "Windows"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/netchx/netch"
+    ],
+    "repository": "https://github.com/netchx/netch",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/netch",
+      "https://github.com/netchx/netch",
+      "https://api.github.com/repositories/193681686",
+      "https://github.com/netchx/netch/blob/v2/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/netchx/netch",
+        "https://api.github.com/repositories/193681686",
+        "https://github.com/netchx/netch/blob/v2/README.md"
+      ],
+      "notes": "GitHub 项目编号 193681686 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 193681686,
+    "superseded_urls": []
+  },
+  {
+    "id": "nextin",
+    "name": "Nextin",
+    "kind": "client",
+    "summary": "Nextin 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://apps.apple.com/us/app/nextin/id6754002454"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/nextin",
+      "https://apps.apple.com/us/app/nextin/id6754002454"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/nextin/id6754002454"
+      ],
+      "notes": "按美国 App Store 应用 ID 6754002454 核对开发者商店条目和发行者 NEXTIN INC。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Clash Meta"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "onebox",
+    "name": "OneBox",
+    "kind": "client",
+    "summary": "OneBox 是面向 Windows、macOS、Linux 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/OneOhCloud/OneBox"
+    ],
+    "repository": "https://github.com/OneOhCloud/OneBox",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/onebox",
+      "https://github.com/OneOhCloud/OneBox",
+      "https://api.github.com/repositories/947866420",
+      "https://github.com/OneOhCloud/OneBox/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/OneOhCloud/OneBox",
+        "https://api.github.com/repositories/947866420",
+        "https://github.com/OneOhCloud/OneBox/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 947866420 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "sing-box"
+    ],
+    "repository_identity": 947866420,
+    "superseded_urls": []
+  },
+  {
+    "id": "onlynet",
+    "name": "OnlyNet -VPN Client",
+    "kind": "client",
+    "summary": "OnlyNet 是面向 iOS 的代理客户端。",
+    "aliases": [
+      "OnlyNet -VPN Client",
+      "OnlyNet"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/onlynet-vpn-client/id6502987522"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/onlynet",
+      "https://apps.apple.com/us/app/onlynet-vpn-client/id6502987522"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/onlynet-vpn-client/id6502987522"
+      ],
+      "notes": "按美国 App Store 应用 ID 6502987522 核对开发者商店条目和发行者 HNET TECHNOLOGY PTY LTD。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "规则代理"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "openvxs",
+    "name": "OpenVXS VPN",
+    "kind": "client",
+    "summary": "OpenVXS 是面向 iOS 的代理客户端。",
+    "aliases": [
+      "OpenVXS VPN",
+      "OpenVXS"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/openvxs-vpn/id6757167153"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/openvxs",
+      "https://apps.apple.com/us/app/openvxs-vpn/id6757167153"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/openvxs-vpn/id6757167153"
+      ],
+      "notes": "按美国 App Store 应用 ID 6757167153 核对开发者商店条目和发行者 Intime Infotech Inc。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "面板客户端"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "orbit-x",
+    "name": "Orbit X",
+    "kind": "client",
+    "summary": "Orbit X 是面向 iOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/orbit-x/id6762544103"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/orbit-x",
+      "https://apps.apple.com/us/app/orbit-x/id6762544103"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/orbit-x/id6762544103"
+      ],
+      "notes": "按美国 App Store 应用 ID 6762544103 核对开发者商店条目和发行者 ADOPT AMERICA NETWORK。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "规则代理"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "outline",
+    "name": "Outline",
+    "kind": "client",
+    "summary": "Outline 是面向 iOS 的代理客户端。",
+    "aliases": [
+      "Outline App",
+      "Jigsaw-Code/outline-apps"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/OutlineFoundation/outline-apps",
+      "https://getoutline.org/"
+    ],
+    "repository": "https://github.com/OutlineFoundation/outline-apps",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/outline",
+      "https://github.com/OutlineFoundation/outline-apps",
+      "https://api.github.com/repositories/125118418",
+      "https://github.com/OutlineFoundation/outline-apps/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/OutlineFoundation/outline-apps",
+        "https://api.github.com/repositories/125118418",
+        "https://github.com/OutlineFoundation/outline-apps/blob/master/README.md"
+      ],
+      "notes": "GitHub 项目编号 125118418 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Outline"
+    ],
+    "repository_identity": 125118418,
+    "superseded_urls": []
+  },
+  {
+    "id": "pandora-box",
+    "name": "Pandora Box",
+    "kind": "client",
+    "summary": "Pandora Box 是面向 Windows、macOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/snakem982/Pandora-Box"
+    ],
+    "repository": "https://github.com/snakem982/Pandora-Box",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/pandora-box",
+      "https://github.com/snakem982/Pandora-Box",
+      "https://api.github.com/repositories/715654254",
+      "https://github.com/snakem982/Pandora-Box/blob/v3/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/snakem982/Pandora-Box",
+        "https://api.github.com/repositories/715654254",
+        "https://github.com/snakem982/Pandora-Box/blob/v3/README.md"
+      ],
+      "notes": "GitHub 项目编号 715654254 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 715654254,
+    "superseded_urls": []
+  },
+  {
+    "id": "panvell",
+    "name": "PanVell",
+    "kind": "client",
+    "summary": "PanVell 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://apps.apple.com/us/app/panvell/id6780153714"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/panvell",
+      "https://apps.apple.com/us/app/panvell/id6780153714"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/panvell/id6780153714"
+      ],
+      "notes": "按美国 App Store 应用 ID 6780153714 核对开发者商店条目和发行者 REIFENG SHARE LIMITED。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "ClashMeta"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "pharos-pro",
+    "name": "Pharos Pro",
+    "kind": "client",
+    "summary": "Pharos Pro 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [
+      "水滴"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://apps.apple.com/us/app/pharos-pro/id1456610173"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/pharos-pro",
+      "https://apps.apple.com/app/pharos-pro/id1456610173",
+      "https://apps.apple.com/us/app/pharos-pro/id1456610173"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/pharos-pro/id1456610173"
+      ],
+      "notes": "按美国 App Store 应用 ID 1456610173 核对开发者商店条目和发行者 Kuaizhu Technology Limited Co., Ltd。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "superseded_urls": [
+      "https://apps.apple.com/app/pharos-pro/id1456610173"
+    ]
+  },
+  {
+    "id": "potatso",
+    "name": "Potatso",
+    "kind": "client",
+    "summary": "Potatso 是面向 iOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://potatso.com/"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/potatso",
+      "https://apps.apple.com/us/app/potatso/id1239860606",
+      "https://potatso.com/"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls"
+      ],
+      "evidence_urls": [
+        "https://potatso.com/"
+      ],
+      "notes": "已阅读项目官网，页面名称与该产品一致，核对范围为官方入口。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "规则代理"
+    ],
+    "superseded_urls": [
+      "https://apps.apple.com/us/app/potatso/id1239860606"
+    ]
+  },
+  {
+    "id": "rabbithole",
+    "name": "RabbitHole – VPN client",
+    "kind": "client",
+    "summary": "RabbitHole 是面向 iOS、macOS 的代理客户端。",
+    "aliases": [
+      "RabbitHole – VPN client",
+      "RabbitHole"
+    ],
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/rabbithole",
+      "https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629"
+      ],
+      "notes": "按美国 App Store 应用 ID 6683309629 核对开发者商店条目和发行者 RABBIT HOLE STUDIO LTD。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "规则代理"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "satelite",
+    "name": "Satelite",
+    "kind": "client",
+    "summary": "Satelite 是面向 macOS、Windows 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [
+      "Satelite Proxy"
+    ],
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/zn0wii/satelite-proxy"
+    ],
+    "repository": "https://github.com/zn0wii/satelite-proxy",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/satelite",
+      "https://github.com/zn0wii/satelite-proxy",
+      "https://api.github.com/repositories/1322755694",
+      "https://github.com/zn0wii/satelite-proxy/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/zn0wii/satelite-proxy",
+        "https://api.github.com/repositories/1322755694",
+        "https://github.com/zn0wii/satelite-proxy/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1322755694 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "多内核桌面"
+    ],
+    "repository_identity": 1322755694,
+    "superseded_urls": []
+  },
+  {
+    "id": "shadowsocks-android",
+    "name": "Shadowsocks Android",
+    "kind": "client",
+    "summary": "Shadowsocks Android 是面向 Android 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/shadowsocks/shadowsocks-android"
+    ],
+    "repository": "https://github.com/shadowsocks/shadowsocks-android",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/shadowsocks-android",
+      "https://github.com/shadowsocks/shadowsocks-android",
+      "https://api.github.com/repositories/7190986",
+      "https://github.com/shadowsocks/shadowsocks-android/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/shadowsocks/shadowsocks-android",
+        "https://api.github.com/repositories/7190986",
+        "https://github.com/shadowsocks/shadowsocks-android/blob/master/README.md"
+      ],
+      "notes": "GitHub 项目编号 7190986 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 7190986,
+    "superseded_urls": []
+  },
+  {
+    "id": "ship",
+    "name": "Ship - Fastly Network Tool",
+    "kind": "client",
+    "summary": "Ship 是面向 iOS 的代理客户端。",
+    "aliases": [
+      "Ship - Fastly Network Tool",
+      "Ship"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/ship-fastly-network-tool/id6736895153"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/ship",
+      "https://apps.apple.com/us/app/ship-fastly-network-tool/id6736895153"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/ship-fastly-network-tool/id6736895153"
+      ],
+      "notes": "按美国 App Store 应用 ID 6736895153 核对开发者商店条目和发行者 Shenzhen Star Umbrella Technology Co., Ltd.。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "网络调试"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "sing-box-for-apple",
+    "name": "Sing-box for Apple",
+    "kind": "client",
+    "summary": "Sing-box for Apple 是面向 iOS、macOS 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/Elziy/sing-box-for-apple"
+    ],
+    "repository": "https://github.com/Elziy/sing-box-for-apple",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/sing-box-for-apple",
+      "https://github.com/Elziy/sing-box-for-apple",
+      "https://api.github.com/repositories/844339130",
+      "https://github.com/Elziy/sing-box-for-apple/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/Elziy/sing-box-for-apple",
+        "https://api.github.com/repositories/844339130",
+        "https://github.com/Elziy/sing-box-for-apple/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 844339130 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 844339130,
+    "superseded_urls": []
+  },
+  {
+    "id": "sing-box-windows",
+    "name": "Sing-Box Windows",
+    "kind": "client",
+    "summary": "Sing-Box Windows 是面向 Windows、macOS 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/xinggaoya/sing-box-windows"
+    ],
+    "repository": "https://github.com/xinggaoya/sing-box-windows",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/sing-box-windows",
+      "https://github.com/xinggaoya/sing-box-windows",
+      "https://api.github.com/repositories/885943866",
+      "https://github.com/xinggaoya/sing-box-windows/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/xinggaoya/sing-box-windows",
+        "https://api.github.com/repositories/885943866",
+        "https://github.com/xinggaoya/sing-box-windows/blob/master/README.md"
+      ],
+      "notes": "GitHub 项目编号 885943866 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 885943866,
+    "superseded_urls": []
+  },
+  {
+    "id": "singboard-for-mac",
+    "name": "Singboard for Mac",
+    "kind": "client",
+    "summary": "Singboard for Mac 是面向 macOS 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [],
+    "platforms": [
+      "macOS"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/okunvei/singboard_for_mac"
+    ],
+    "repository": "https://github.com/okunvei/singboard_for_mac",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/singboard-for-mac",
+      "https://github.com/okunvei/singboard_for_mac",
+      "https://api.github.com/repositories/1195136216",
+      "https://github.com/okunvei/singboard_for_mac/blob/ForMac/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/okunvei/singboard_for_mac",
+        "https://api.github.com/repositories/1195136216",
+        "https://github.com/okunvei/singboard_for_mac/blob/ForMac/README.md"
+      ],
+      "notes": "GitHub 项目编号 1195136216 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "macOS"
+    ],
+    "repository_identity": 1195136216,
+    "superseded_urls": []
+  },
+  {
+    "id": "singcast",
+    "name": "SingCast",
+    "kind": "client",
+    "summary": "SingCast 是面向 Android、Windows、macOS、Linux 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [
+      "原 Clash for Flutter"
+    ],
+    "platforms": [
+      "Android",
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/mapleafgo/singcast",
+      "https://mapleafgo.github.io/singcast/"
+    ],
+    "repository": "https://github.com/mapleafgo/singcast",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/singcast",
+      "https://github.com/mapleafgo/singcast",
+      "https://api.github.com/repositories/307047753",
+      "https://github.com/mapleafgo/singcast/blob/singcast/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/mapleafgo/singcast",
+        "https://api.github.com/repositories/307047753",
+        "https://github.com/mapleafgo/singcast/blob/singcast/README.md"
+      ],
+      "notes": "GitHub 项目编号 307047753 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "sing-box"
+    ],
+    "repository_identity": 307047753,
+    "superseded_urls": []
+  },
+  {
+    "id": "sparkle",
+    "name": "Sparkle",
+    "kind": "client",
+    "summary": "Sparkle 是面向 Windows、macOS、Linux 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/xishang0128/sparkle"
+    ],
+    "repository": "https://github.com/xishang0128/sparkle",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/sparkle",
+      "https://github.com/xishang0128/sparkle",
+      "https://api.github.com/repositories/838206019",
+      "https://github.com/xishang0128/sparkle/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/xishang0128/sparkle",
+        "https://api.github.com/repositories/838206019",
+        "https://github.com/xishang0128/sparkle/blob/master/README.md"
+      ],
+      "notes": "GitHub 项目编号 838206019 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 838206019,
+    "superseded_urls": []
+  },
+  {
+    "id": "stelliberty",
+    "name": "Stelliberty",
+    "kind": "client",
+    "summary": "Stelliberty 是面向 Windows、macOS、Linux 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/Kindness-Kismet/stelliberty"
+    ],
+    "repository": "https://github.com/Kindness-Kismet/stelliberty",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/stelliberty",
+      "https://github.com/Kindness-Kismet/Stelliberty",
+      "https://github.com/Kindness-Kismet/stelliberty",
+      "https://api.github.com/repositories/1101683503",
+      "https://github.com/Kindness-Kismet/stelliberty/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/Kindness-Kismet/stelliberty",
+        "https://api.github.com/repositories/1101683503",
+        "https://github.com/Kindness-Kismet/stelliberty/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1101683503 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "跨平台"
+    ],
+    "repository_identity": 1101683503,
+    "superseded_urls": [
+      "https://github.com/Kindness-Kismet/Stelliberty"
+    ]
+  },
+  {
+    "id": "sudodroid",
+    "name": "Sudodroid",
+    "kind": "client",
+    "summary": "Sudodroid 是面向 Android 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/SUDOKU-ASCII/sudoku-android"
+    ],
+    "repository": "https://github.com/SUDOKU-ASCII/sudoku-android",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/sudodroid",
+      "https://github.com/SUDOKU-ASCII/sudoku-android",
+      "https://api.github.com/repositories/1105809450",
+      "https://github.com/SUDOKU-ASCII/sudoku-android/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/SUDOKU-ASCII/sudoku-android",
+        "https://api.github.com/repositories/1105809450",
+        "https://github.com/SUDOKU-ASCII/sudoku-android/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1105809450 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 1105809450,
+    "superseded_urls": []
+  },
+  {
+    "id": "sudoku-desktop",
+    "name": "Sudoku Desktop",
+    "kind": "client",
+    "summary": "Sudoku Desktop 是面向 Windows、macOS、Linux 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/SUDOKU-ASCII/sudoku-desktop"
+    ],
+    "repository": "https://github.com/SUDOKU-ASCII/sudoku-desktop",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/sudoku-desktop",
+      "https://github.com/SUDOKU-ASCII/sudoku-desktop",
+      "https://api.github.com/repositories/1169918726",
+      "https://github.com/SUDOKU-ASCII/sudoku-desktop/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/SUDOKU-ASCII/sudoku-desktop",
+        "https://api.github.com/repositories/1169918726",
+        "https://github.com/SUDOKU-ASCII/sudoku-desktop/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1169918726 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 1169918726,
+    "superseded_urls": []
+  },
+  {
+    "id": "susi-connect",
+    "name": "susi connect",
+    "kind": "client",
+    "summary": "susi connect 是面向 iOS、macOS 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://apps.apple.com/us/app/susi-connect/id6759531907"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/susi-connect",
+      "https://apps.apple.com/us/app/susi-connect/id6759531907"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/susi-connect/id6759531907"
+      ],
+      "notes": "按美国 App Store 应用 ID 6759531907 核对开发者商店条目和发行者 Artem Sharifullin PR Beograd。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Xray"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "swell-proxy",
+    "name": "Swell Proxy",
+    "kind": "client",
+    "summary": "Swell Proxy 是面向 Windows 的代理客户端；参考目录标注使用 sing-box 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows"
+    ],
+    "ecosystems": [
+      "sing-box"
+    ],
+    "official_urls": [
+      "https://github.com/yaog6700-bit/Swell-Proxy"
+    ],
+    "repository": "https://github.com/yaog6700-bit/Swell-Proxy",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/swell-proxy",
+      "https://github.com/yaog6700-bit/Swell-Proxy",
+      "https://api.github.com/repositories/1251098217",
+      "https://github.com/yaog6700-bit/Swell-Proxy/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/yaog6700-bit/Swell-Proxy",
+        "https://api.github.com/repositories/1251098217",
+        "https://github.com/yaog6700-bit/Swell-Proxy/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1251098217 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "WinUI"
+    ],
+    "repository_identity": 1251098217,
+    "superseded_urls": []
+  },
+  {
+    "id": "tunna",
+    "name": "Tunna",
+    "kind": "client",
+    "summary": "Tunna 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://apps.apple.com/us/app/tunna/id6471652937"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/tunna",
+      "https://apps.apple.com/app/tunna/id6471652937",
+      "https://apps.apple.com/us/app/tunna/id6471652937"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/tunna/id6471652937"
+      ],
+      "notes": "按美国 App Store 应用 ID 6471652937 核对开发者商店条目和发行者 One-Two Development, LLC。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "superseded_urls": [
+      "https://apps.apple.com/app/tunna/id6471652937"
+    ]
+  },
+  {
+    "id": "v2rage",
+    "name": "v2RAGE",
+    "kind": "client",
+    "summary": "v2RAGE 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://v2rage.com/"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/v2rage",
+      "https://apps.apple.com/us/app/v2rage/id6761075402",
+      "https://v2rage.com/"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls"
+      ],
+      "evidence_urls": [
+        "https://v2rage.com/"
+      ],
+      "notes": "已阅读项目官网，页面名称与该产品一致，核对范围为官方入口。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "自备节点"
+    ],
+    "superseded_urls": [
+      "https://apps.apple.com/us/app/v2rage/id6761075402"
+    ]
+  },
+  {
+    "id": "v2rayu",
+    "name": "V2rayU",
+    "kind": "client",
+    "summary": "V2rayU 是面向 macOS 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "macOS"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://github.com/yanue/V2rayU"
+    ],
+    "repository": "https://github.com/yanue/V2rayU",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/v2rayu",
+      "https://github.com/yanue/V2rayU",
+      "https://api.github.com/repositories/152742185",
+      "https://github.com/yanue/V2rayU/blob/rm/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/yanue/V2rayU",
+        "https://api.github.com/repositories/152742185",
+        "https://github.com/yanue/V2rayU/blob/rm/README.md"
+      ],
+      "notes": "GitHub 项目编号 152742185 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 152742185,
+    "superseded_urls": []
+  },
+  {
+    "id": "voxiproxytun",
+    "name": "VoxiProxyTun",
+    "kind": "client",
+    "summary": "VoxiProxyTun 是面向 iOS、macOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/voxiproxytun/id6768408266"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/voxiproxytun",
+      "https://apps.apple.com/us/app/voxiproxytun/id6768408266"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/voxiproxytun/id6768408266"
+      ],
+      "notes": "按美国 App Store 应用 ID 6768408266 核对开发者商店条目和发行者 A NETWORK TECHNOLOGIES, TOO。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "订阅管理"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "vpnet",
+    "name": "VPNET",
+    "kind": "client",
+    "summary": "VPNET 是面向 iOS 的代理客户端。",
+    "aliases": [
+      "VPNET — Fast Proxy Client"
+    ],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://vpnet-client.com/"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/vpnet",
+      "https://apps.apple.com/us/app/vpnet-fast-proxy-client/id6756558545",
+      "https://vpnet-client.com/"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls"
+      ],
+      "evidence_urls": [
+        "https://vpnet-client.com/"
+      ],
+      "notes": "已阅读项目官网，页面名称与该产品一致，核对范围为官方入口。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "自备节点"
+    ],
+    "superseded_urls": [
+      "https://apps.apple.com/us/app/vpnet-fast-proxy-client/id6756558545"
+    ]
+  },
+  {
+    "id": "vproxy",
+    "name": "Vproxy",
+    "kind": "client",
+    "summary": "Vproxy 是面向 Android、iOS、Windows、macOS 的代理客户端。",
+    "aliases": [
+      "VX"
+    ],
+    "platforms": [
+      "Android",
+      "iOS",
+      "Windows",
+      "macOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/5VNetwork/VX"
+    ],
+    "repository": "https://github.com/5VNetwork/VX",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/vproxy",
+      "https://github.com/5VNetwork/VX",
+      "https://api.github.com/repositories/974891469",
+      "https://github.com/5VNetwork/VX/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/5VNetwork/VX",
+        "https://api.github.com/repositories/974891469",
+        "https://github.com/5VNetwork/VX/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 974891469 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "四端通用"
+    ],
+    "repository_identity": 974891469,
+    "superseded_urls": []
+  },
+  {
+    "id": "vpsus",
+    "name": "VPSUS",
+    "kind": "client",
+    "summary": "VPSUS 是面向 iOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/vpsus/id6761466149"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/vpsus",
+      "https://apps.apple.com/us/app/vpsus/id6761466149"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/vpsus/id6761466149"
+      ],
+      "notes": "按美国 App Store 应用 ID 6761466149 核对开发者商店条目和发行者 D.T. TOUR P.C.。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "自备配置"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "wisp",
+    "name": "Wisp",
+    "kind": "client",
+    "summary": "Wisp 是面向 iOS、macOS 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [
+      "Wisp VPN — Vless Xray Reality"
+    ],
+    "platforms": [
+      "iOS",
+      "macOS"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://getwisp.top/"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/wisp",
+      "https://apps.apple.com/us/app/wisp-vpn-vless-xray-reality/id6767654269",
+      "https://getwisp.top/"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls"
+      ],
+      "evidence_urls": [
+        "https://getwisp.top/"
+      ],
+      "notes": "已阅读项目官网，页面名称与该产品一致，核对范围为官方入口。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Xray"
+    ],
+    "superseded_urls": [
+      "https://apps.apple.com/us/app/wisp-vpn-vless-xray-reality/id6767654269"
+    ]
+  },
+  {
+    "id": "xray-connect",
+    "name": "XRay Connect",
+    "kind": "client",
+    "summary": "XRay Connect 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://apps.apple.com/us/app/xray-connect/id6746749546"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/xray-connect",
+      "https://apps.apple.com/us/app/xray-connect/id6746749546"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/xray-connect/id6746749546"
+      ],
+      "notes": "按美国 App Store 应用 ID 6746749546 核对开发者商店条目和发行者 SYSTEM ART DESIGN LLC。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Xray"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "xray-gui",
+    "name": "Xray GUI",
+    "kind": "client",
+    "summary": "Xray GUI 是面向 Android 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://github.com/SaeedDev94/Xray"
+    ],
+    "repository": "https://github.com/SaeedDev94/Xray",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/xray-gui",
+      "https://github.com/SaeedDev94/Xray",
+      "https://api.github.com/repositories/666542599",
+      "https://github.com/SaeedDev94/Xray/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/SaeedDev94/Xray",
+        "https://api.github.com/repositories/666542599",
+        "https://github.com/SaeedDev94/Xray/blob/master/README.md"
+      ],
+      "notes": "GitHub 项目编号 666542599 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 666542599,
+    "superseded_urls": []
+  },
+  {
+    "id": "xrayclient",
+    "name": "XRayClient",
+    "kind": "client",
+    "summary": "XRayClient 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://apps.apple.com/us/app/xrayclient/id6738344532"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/xrayclient",
+      "https://apps.apple.com/us/app/xrayclient/id6738344532"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/xrayclient/id6738344532"
+      ],
+      "notes": "按美国 App Store 应用 ID 6738344532 核对开发者商店条目和发行者 MAKING-APP, TOO。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Xray"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "xrayui",
+    "name": "XrayUI",
+    "kind": "client",
+    "summary": "XrayUI 是面向 Windows 的代理客户端；参考目录标注使用 Xray 核心。",
+    "aliases": [],
+    "platforms": [
+      "Windows"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://github.com/PhoenixNil/XrayUI-dev"
+    ],
+    "repository": "https://github.com/PhoenixNil/XrayUI-dev",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/xrayui",
+      "https://github.com/PhoenixNil/XrayUI-dev",
+      "https://api.github.com/repositories/1211594461",
+      "https://github.com/PhoenixNil/XrayUI-dev/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/PhoenixNil/XrayUI-dev",
+        "https://api.github.com/repositories/1211594461",
+        "https://github.com/PhoenixNil/XrayUI-dev/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 1211594461 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "WinUI"
+    ],
+    "repository_identity": 1211594461,
+    "superseded_urls": []
+  },
+  {
+    "id": "xtunnel",
+    "name": "XTunnel",
+    "kind": "client",
+    "summary": "XTunnel 是面向 iOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/xtunnel/id6741881458"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/xtunnel",
+      "https://apps.apple.com/us/app/xtunnel/id6741881458"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/xtunnel/id6741881458"
+      ],
+      "notes": "按美国 App Store 应用 ID 6741881458 核对开发者商店条目和发行者 Ami Innotech Limited。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "规则代理"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "yumebox",
+    "name": "YumeBox",
+    "kind": "client",
+    "summary": "YumeBox 是面向 Android 的代理客户端；参考目录标注使用 Mihomo 核心。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Mihomo"
+    ],
+    "official_urls": [
+      "https://github.com/YumeYucca/YumeBox"
+    ],
+    "repository": "https://github.com/YumeYucca/YumeBox",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/yumebox",
+      "https://github.com/YumeYucca/YumeBox",
+      "https://api.github.com/repositories/1031102671",
+      "https://github.com/YumeYucca/YumeBox/blob/Moe/docs/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/YumeYucca/YumeBox",
+        "https://api.github.com/repositories/1031102671",
+        "https://github.com/YumeYucca/YumeBox/blob/Moe/docs/README.md"
+      ],
+      "notes": "GitHub 项目编号 1031102671 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [],
+    "repository_identity": 1031102671,
+    "superseded_urls": []
+  },
+  {
+    "id": "vpn",
+    "name": "Изи VPN",
+    "kind": "client",
+    "summary": "Изи VPN 是面向 iOS 的代理客户端。",
+    "aliases": [],
+    "platforms": [
+      "iOS"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://apps.apple.com/us/app/%D0%B8%D0%B7%D0%B8-vpn/id6746414734"
+    ],
+    "repository": null,
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/vpn",
+      "https://apps.apple.com/us/app/%D0%B8%D0%B7%D0%B8-vpn/id6746414734"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "name"
+      ],
+      "evidence_urls": [
+        "https://apps.apple.com/us/app/%D0%B8%D0%B7%D0%B8-vpn/id6746414734"
+      ],
+      "notes": "按美国 App Store 应用 ID 6746414734 核对开发者商店条目和发行者 Easy Dev。其他地区的上架状态需分别核对。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "VLESS Reality"
+    ],
+    "superseded_urls": []
+  },
+  {
+    "id": "dae",
+    "name": "dae",
+    "kind": "core",
+    "summary": "面向 Linux 的透明代理核心，参考目录将其归入 eBPF 相关工具。",
+    "aliases": [],
+    "platforms": [
+      "Linux"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/daeuniverse/dae"
+    ],
+    "repository": "https://github.com/daeuniverse/dae",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/dae",
+      "https://github.com/daeuniverse/dae",
+      "https://api.github.com/repositories/592283952",
+      "https://github.com/daeuniverse/dae/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/daeuniverse/dae",
+        "https://api.github.com/repositories/592283952",
+        "https://github.com/daeuniverse/dae/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 592283952 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "eBPF 代理"
+    ],
+    "repository_identity": 592283952,
+    "superseded_urls": []
+  },
+  {
+    "id": "akashaproxy",
+    "name": "akashaProxy",
+    "kind": "deployment",
+    "summary": "akashaProxy 是 Android Root 环境的代理部署与管理工具。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Mihomo",
+      "Android Root"
+    ],
+    "official_urls": [
+      "https://github.com/akashaProxy/akashaProxy"
+    ],
+    "repository": "https://github.com/akashaProxy/akashaProxy",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/akashaproxy",
+      "https://github.com/akashaProxy/akashaProxy",
+      "https://api.github.com/repositories/723641271",
+      "https://github.com/akashaProxy/akashaProxy/blob/master/readme.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/akashaProxy/akashaProxy",
+        "https://api.github.com/repositories/723641271",
+        "https://github.com/akashaProxy/akashaProxy/blob/master/readme.md"
+      ],
+      "notes": "GitHub 项目编号 723641271 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "需要 Root"
+    ],
+    "repository_identity": 723641271,
+    "superseded_urls": []
+  },
+  {
+    "id": "box-for-android",
+    "name": "Box for Android",
+    "kind": "deployment",
+    "summary": "Box for Android 是 Android Root 环境的代理部署与管理工具。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Mihomo",
+      "Android Root"
+    ],
+    "official_urls": [
+      "https://github.com/boxproxy/box"
+    ],
+    "repository": "https://github.com/boxproxy/box",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/box-for-android",
+      "https://github.com/boxproxy/box",
+      "https://api.github.com/repositories/1021309496",
+      "https://github.com/boxproxy/box/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/boxproxy/box",
+        "https://api.github.com/repositories/1021309496",
+        "https://github.com/boxproxy/box/blob/master/README.md"
+      ],
+      "notes": "GitHub 项目编号 1021309496 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "需要 Root"
+    ],
+    "repository_identity": 1021309496,
+    "superseded_urls": []
+  },
+  {
+    "id": "box-for-root",
+    "name": "Box for Root",
+    "kind": "deployment",
+    "summary": "Box for Root 是 Android Root 环境的代理部署与管理工具。",
+    "aliases": [
+      "BFR"
+    ],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Android Root"
+    ],
+    "official_urls": [
+      "https://github.com/taamarin/box_for_magisk"
+    ],
+    "repository": "https://github.com/taamarin/box_for_magisk",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/box-for-root",
+      "https://github.com/taamarin/box_for_magisk",
+      "https://api.github.com/repositories/561890229",
+      "https://github.com/taamarin/box_for_magisk/blob/master/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/taamarin/box_for_magisk",
+        "https://api.github.com/repositories/561890229",
+        "https://github.com/taamarin/box_for_magisk/blob/master/README.md"
+      ],
+      "notes": "GitHub 项目编号 561890229 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "需要 Root"
+    ],
+    "repository_identity": 561890229,
+    "superseded_urls": []
+  },
+  {
+    "id": "box4magisk",
+    "name": "Box4Magisk",
+    "kind": "deployment",
+    "summary": "Box4Magisk 是 Android Root 环境的代理部署与管理工具。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Android Root"
+    ],
+    "official_urls": [
+      "https://github.com/CHIZI-0618/box4magisk"
+    ],
+    "repository": "https://github.com/CHIZI-0618/box4magisk",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/box4magisk",
+      "https://github.com/CHIZI-0618/box4magisk",
+      "https://api.github.com/repositories/560259188",
+      "https://github.com/CHIZI-0618/box4magisk/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/CHIZI-0618/box4magisk",
+        "https://api.github.com/repositories/560259188",
+        "https://github.com/CHIZI-0618/box4magisk/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 560259188 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "需要 Root"
+    ],
+    "repository_identity": 560259188,
+    "superseded_urls": []
+  },
+  {
+    "id": "clash-mix",
+    "name": "Clash MIX",
+    "kind": "deployment",
+    "summary": "Clash MIX 是 Android Root 环境的代理部署与管理工具。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Mihomo",
+      "Android Root"
+    ],
+    "official_urls": [
+      "https://github.com/AXEVO/Clash-MIX"
+    ],
+    "repository": "https://github.com/AXEVO/Clash-MIX",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/clash-mix",
+      "https://github.com/AXEVO/Clash-MIX",
+      "https://api.github.com/repositories/611344135"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/AXEVO/Clash-MIX",
+        "https://api.github.com/repositories/611344135"
+      ],
+      "notes": "GitHub 项目编号 611344135 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "需要 Root"
+    ],
+    "repository_identity": 611344135,
+    "superseded_urls": []
+  },
+  {
+    "id": "surfing",
+    "name": "Surfing",
+    "kind": "deployment",
+    "summary": "Surfing 是 Android Root 环境的代理部署与管理工具。",
+    "aliases": [],
+    "platforms": [
+      "Android"
+    ],
+    "ecosystems": [
+      "Mihomo",
+      "Android Root"
+    ],
+    "official_urls": [
+      "https://github.com/GitMetaio/Surfing"
+    ],
+    "repository": "https://github.com/GitMetaio/Surfing",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/surfing",
+      "https://github.com/GitMetaio/Surfing",
+      "https://api.github.com/repositories/683736636",
+      "https://github.com/GitMetaio/Surfing/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/GitMetaio/Surfing",
+        "https://api.github.com/repositories/683736636",
+        "https://github.com/GitMetaio/Surfing/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 683736636 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "需要 Root"
+    ],
+    "repository_identity": 683736636,
+    "superseded_urls": []
+  },
+  {
+    "id": "daed",
+    "name": "daed",
+    "kind": "panel",
+    "summary": "用于管理 dae 的 Web 界面，参考目录列出 Linux 和 OpenWrt 平台。",
+    "aliases": [],
+    "platforms": [
+      "Linux",
+      "OpenWrt"
+    ],
+    "ecosystems": [],
+    "official_urls": [
+      "https://github.com/daeuniverse/daed"
+    ],
+    "repository": "https://github.com/daeuniverse/daed",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/daed",
+      "https://github.com/daeuniverse/daed",
+      "https://api.github.com/repositories/608729942",
+      "https://github.com/daeuniverse/daed/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/daeuniverse/daed",
+        "https://api.github.com/repositories/608729942",
+        "https://github.com/daeuniverse/daed/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 608729942 确认当前仓库及归档标记。仓库已归档。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "archived",
+      "evidence_url": "https://api.github.com/repositories/608729942"
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "eBPF 代理"
+    ],
+    "repository_identity": 608729942,
+    "superseded_urls": []
+  },
+  {
+    "id": "v2raya",
+    "name": "v2rayA",
+    "kind": "panel",
+    "summary": "通过 Web 界面管理代理配置的工具，参考目录列出 Linux 和 OpenWrt 平台。",
+    "aliases": [],
+    "platforms": [
+      "Linux",
+      "OpenWrt"
+    ],
+    "ecosystems": [
+      "Xray"
+    ],
+    "official_urls": [
+      "https://github.com/v2rayA/v2rayA"
+    ],
+    "repository": "https://github.com/v2rayA/v2rayA",
+    "discovery_sources": [
+      "https://huarun.win/",
+      "https://huarun.win/apps/v2raya",
+      "https://github.com/v2rayA/v2rayA",
+      "https://api.github.com/repositories/216103835",
+      "https://github.com/v2rayA/v2rayA/blob/main/README.md"
+    ],
+    "verification": {
+      "status": "primary_reviewed",
+      "checked_at": "2026-12-01",
+      "reviewed_fields": [
+        "official_urls",
+        "repository"
+      ],
+      "evidence_urls": [
+        "https://github.com/v2rayA/v2rayA",
+        "https://api.github.com/repositories/216103835",
+        "https://github.com/v2rayA/v2rayA/blob/main/README.md"
+      ],
+      "notes": "GitHub 项目编号 216103835 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。"
+    },
+    "maintenance": {
+      "status": "unknown",
+      "evidence_url": null
+    },
+    "compatibility": {
+      "supported_models": null,
+      "notes": null
+    },
+    "tags": [
+      "Web GUI"
+    ],
+    "repository_identity": 216103835,
+    "superseded_urls": []
   }
 ]

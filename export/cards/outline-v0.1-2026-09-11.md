@@ -2,18 +2,18 @@
 
 条目 ID：outline  
 类型：客户端  
-资料状态：目录线索待核验  
+资料状态：已读第一方资料  
 记录日期：2026-09-11
 
 Outline 是面向 iOS 的代理客户端。
 
-别名线索：Outline App
+别名线索：Outline App、Jigsaw-Code/outline-apps
 平台线索（具体范围见核验说明）：iOS
 生态线索（具体范围见核验说明）：未记录
 
 ## 核验范围
 
-仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。参考目录仅列 iOS；这里只保留采集平台线索，不代表项目仅支持 iOS，需查第一方资料补齐。
+GitHub 项目编号 125118418 确认当前仓库及归档标记。 本次按所列字段核验。设备适配、性能和实际连接未作真机测试。
 
 
 价格、版本、热度等来源快照保留在结构化数据的 source_claims/source_claim_sets 中，未自动提升为已核验结论。
@@ -30,7 +30,10 @@ Outline 是面向 iOS 的代理客户端。
 ## 来源
 
 - [来源 1 · getoutline.org](https://getoutline.org/)
-- [来源 2 · github.com](https://github.com/Jigsaw-Code/outline-apps)
+- [来源 2 · github.com](https://github.com/OutlineFoundation/outline-apps)
 - [来源 3 · huarun.win](https://huarun.win/)
 - [来源 4 · huarun.win](https://huarun.win/apps/outline)
-- [来源 5 · apps.apple.com](https://apps.apple.com/us/app/outline-app/id1356177741)
+- [来源 5 · api.github.com](https://api.github.com/repositories/125118418)
+- [来源 6 · github.com](https://github.com/OutlineFoundation/outline-apps/blob/master/README.md)
+- [来源 7 · apps.apple.com](https://apps.apple.com/us/app/outline-app/id1356177741)
+- [来源 8 · github.com](https://github.com/Jigsaw-Code/outline-apps)

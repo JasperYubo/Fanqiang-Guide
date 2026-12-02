@@ -74,7 +74,7 @@ def normalize(r,origin):
     assert r['official_urls'] or r['discovery_sources'],r['id']
     r['ingest_files']=[origin]
     r['schema_version']='0.1'
-    r['updated_at']=DATE
+    r['updated_at']=max(DATE,r['verification'].get('checked_at',DATE))
     if key(r['name'])=='singbox' and r['kind']=='core':
         r['identity_notes']=['本条建模为 sing-box 核心平台。原参考目录混合核心与官方图形客户端信息，不能据平台数组推断各系统都有同等功能的 GUI；具体客户端应独立核验。']
     if r['id']=='shadow-tls':
@@ -92,6 +92,8 @@ def merge(a,b,log):
     r['verification_history']=a.get('verification_history',[a['verification']])+b.get('verification_history',[b['verification']])
     for f in ('aliases','official_urls','discovery_sources','tags','ingest_files'):
         r[f]=unique(a[f]+b[f])
+    if preferred.get('superseded_urls'):
+        r['official_urls'] = [url for url in r['official_urls'] if url not in preferred['superseded_urls']]
     # Do not silently carry reference-only platform/core claims into a reviewed record.
     if rank(a)==rank(b):
         for f in ('platforms','ecosystems'):r[f]=unique(a[f]+b[f])

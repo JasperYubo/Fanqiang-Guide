@@ -134,6 +134,12 @@
       ]
     },
     {
+      "full_name": "AstraFoundry/KumoApp",
+      "entity_ids": [
+        "kumoapp"
+      ]
+    },
+    {
       "full_name": "AXEVO/Clash-MIX",
       "entity_ids": [
         "clash-mix"
@@ -143,6 +149,12 @@
       "full_name": "bannedbook/fanqiang",
       "entity_ids": [
         "bannedbook-fanqiang"
+      ]
+    },
+    {
+      "full_name": "blackmatrix7/ios_rule_script",
+      "entity_ids": [
+        "blackmatrix7-rules"
       ]
     },
     {
@@ -176,12 +188,6 @@
       ]
     },
     {
-      "full_name": "chen08209/FlClash",
-      "entity_ids": [
-        "flclash"
-      ]
-    },
-    {
       "full_name": "chenx-dust/FlClash-Patched",
       "entity_ids": [
         "flclash-patched"
@@ -197,6 +203,12 @@
       "full_name": "clash-verge-rev/clash-verge-rev",
       "entity_ids": [
         "clash-verge-rev"
+      ]
+    },
+    {
+      "full_name": "concord-net/FlClash",
+      "entity_ids": [
+        "flclash"
       ]
     },
     {
@@ -227,6 +239,12 @@
       "full_name": "danoctavian/awesome-anti-censorship",
       "entity_ids": [
         "awesome-anti-censorship"
+      ]
+    },
+    {
+      "full_name": "Devi766/Diodos",
+      "entity_ids": [
+        "flyclash"
       ]
     },
     {
@@ -416,12 +434,6 @@
       ]
     },
     {
-      "full_name": "GtxFury/FlyClash",
-      "entity_ids": [
-        "flyclash"
-      ]
-    },
-    {
       "full_name": "guardianproject/orbot",
       "entity_ids": [
         "orbot"
@@ -542,12 +554,6 @@
       ]
     },
     {
-      "full_name": "Jigsaw-Code/outline-apps",
-      "entity_ids": [
-        "outline"
-      ]
-    },
-    {
       "full_name": "JohanChane/clashtui",
       "entity_ids": [
         "clashtui"
@@ -569,6 +575,12 @@
       "full_name": "juanfont/headscale",
       "entity_ids": [
         "headscale"
+      ]
+    },
+    {
+      "full_name": "JuckyLee668/v2rayH",
+      "entity_ids": [
+        "v2rayh"
       ]
     },
     {
@@ -596,7 +608,7 @@
       ]
     },
     {
-      "full_name": "Kindness-Kismet/Stelliberty",
+      "full_name": "Kindness-Kismet/stelliberty",
       "entity_ids": [
         "stelliberty"
       ]
@@ -830,6 +842,12 @@
       ]
     },
     {
+      "full_name": "OutlineFoundation/outline-apps",
+      "entity_ids": [
+        "outline"
+      ]
+    },
+    {
       "full_name": "OutlineFoundation/outline-server",
       "entity_ids": [
         "outline-server"
@@ -860,9 +878,9 @@
       ]
     },
     {
-      "full_name": "ProjectKumo/KumoApp",
+      "full_name": "ProjectClash/Clash-Client",
       "entity_ids": [
-        "kumoapp"
+        "clash-by-hako"
       ]
     },
     {
@@ -1022,6 +1040,12 @@
       ]
     },
     {
+      "full_name": "SukkaW/Surge",
+      "entity_ids": [
+        "sukka-ruleset"
+      ]
+    },
+    {
       "full_name": "taamarin/box_for_magisk",
       "entity_ids": [
         "box-for-root"
@@ -1061,12 +1085,6 @@
       "full_name": "tindy2013/subconverter",
       "entity_ids": [
         "subconverter"
-      ]
-    },
-    {
-      "full_name": "TokenPLS/Hako-Client",
-      "entity_ids": [
-        "clash-by-hako"
       ]
     },
     {
@@ -1241,6 +1259,12 @@
       "full_name": "Yawning/obfs4",
       "entity_ids": [
         "obfs4"
+      ]
+    },
+    {
+      "full_name": "YukiCoco/ToMoon",
+      "entity_ids": [
+        "tomoon"
       ]
     },
     {
