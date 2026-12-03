@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_run": {
-    "checked_at": "2026-12-02T17:28:35Z",
+    "checked_at": "2026-12-03T21:35:09Z",
     "feed_count": 4,
     "ok_count": 4,
     "error_count": 0
@@ -11,83 +11,83 @@
       "source_id": "free-nodes",
       "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
       "format": "base64_uri",
-      "checked_at": "2026-12-02T17:28:35Z",
+      "checked_at": "2026-12-03T21:35:09Z",
       "status": "ok",
       "error_code": null,
-      "last_success_at": "2026-12-02T17:28:35Z",
-      "content_changed_at": "2026-12-02T17:28:35Z",
-      "sha256": "2ee58f3d84bad46e694e2a84181704ba7c05a3427d56344b5f63c1e6e0375a1b",
-      "byte_count": 3952,
-      "valid_count": 16,
-      "unique_count": 16,
-      "duplicate_count": 0,
+      "last_success_at": "2026-12-03T21:35:09Z",
+      "content_changed_at": "2026-12-03T21:35:09Z",
+      "sha256": "7f8d410ae3fa6c65a17f80e5b49c1b163cd89bc245b29c878ce953a0c266fa2b",
+      "byte_count": 6768,
+      "valid_count": 24,
+      "unique_count": 23,
+      "duplicate_count": 1,
       "rejected_count": 0,
       "protocol_counts": {
+        "hysteria2": 1,
         "ss": 10,
-        "vless": 6
+        "vless": 12
       }
     },
     "monosans-all": {
       "source_id": "monosans",
       "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/all.txt",
       "format": "plain_uri",
-      "checked_at": "2026-12-02T17:28:35Z",
+      "checked_at": "2026-12-03T21:35:09Z",
       "status": "ok",
       "error_code": null,
-      "last_success_at": "2026-12-02T17:28:35Z",
-      "content_changed_at": "2026-12-02T17:28:35Z",
-      "sha256": "52d856f31bfb7dbcfd0587edc8e9b4627490377e87ec04f4200c58dfa85b4b76",
-      "byte_count": 58862,
-      "valid_count": 2184,
-      "unique_count": 2184,
+      "last_success_at": "2026-12-03T21:35:09Z",
+      "content_changed_at": "2026-12-03T21:35:09Z",
+      "sha256": "ef136b3a3bfaae561eb114b5d8e3513c5ddbbb639d38de593d19aeb3208356e9",
+      "byte_count": 54721,
+      "valid_count": 2024,
+      "unique_count": 2024,
       "duplicate_count": 0,
       "rejected_count": 0,
       "protocol_counts": {
-        "http": 1674,
-        "socks4": 363,
-        "socks5": 147
+        "http": 1474,
+        "socks4": 381,
+        "socks5": 169
       }
     },
     "pawdroid-sub": {
       "source_id": "pawdroid",
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
       "format": "base64_uri",
-      "checked_at": "2026-12-02T17:28:35Z",
+      "checked_at": "2026-12-03T21:35:09Z",
       "status": "ok",
       "error_code": null,
-      "last_success_at": "2026-12-02T17:28:35Z",
-      "content_changed_at": "2026-12-02T17:28:35Z",
-      "sha256": "d207ed760bed1fcc22d04b4d236639b52f68ffb64d441615f5d99e1f3cbf0bf5",
-      "byte_count": 2332,
-      "valid_count": 7,
-      "unique_count": 7,
+      "last_success_at": "2026-12-03T21:35:09Z",
+      "content_changed_at": "2026-12-03T21:35:09Z",
+      "sha256": "3fec58163da1f09dc3f27fdf6ea2de341700961a65d5e82a1cf55ba9e416a3e3",
+      "byte_count": 3492,
+      "valid_count": 10,
+      "unique_count": 10,
       "duplicate_count": 0,
       "rejected_count": 0,
       "protocol_counts": {
-        "ss": 4,
-        "vless": 2,
-        "vmess": 1
+        "ss": 3,
+        "vless": 7
       }
     },
     "v2ray-aggregator-eternity": {
       "source_id": "v2ray-aggregator",
       "url": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity",
       "format": "base64_uri",
-      "checked_at": "2026-12-02T17:28:35Z",
+      "checked_at": "2026-12-03T21:35:09Z",
       "status": "ok",
       "error_code": null,
-      "last_success_at": "2026-12-02T17:28:35Z",
-      "content_changed_at": "2026-12-02T17:28:35Z",
-      "sha256": "63cff5dcfb3ad4ea839627cf2bc222458e9f45007602ef22c2d3062273cd32ed",
-      "byte_count": 45604,
+      "last_success_at": "2026-12-03T21:35:09Z",
+      "content_changed_at": "2026-12-03T21:35:09Z",
+      "sha256": "de9151da15cf64c09e7aacf5f9e8006355f0247621c72b6d5ec8403e31a17e72",
+      "byte_count": 40720,
       "valid_count": 200,
       "unique_count": 200,
       "duplicate_count": 0,
       "rejected_count": 0,
       "protocol_counts": {
-        "ss": 174,
-        "trojan": 1,
-        "vmess": 25
+        "ss": 182,
+        "trojan": 3,
+        "vmess": 15
       }
     }
   }
