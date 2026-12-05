@@ -116,5 +116,5 @@ def iterate(P,page,guides,date):
     robots='User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /agent-auth/\n\nUser-agent: Google-Extended\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /agent-auth/\n\n'
     for bot in ['GPTBot','ClaudeBot','Applebot-Extended','Bytespider','CCBot','meta-externalagent','Amazonbot']:
         robots+='User-agent: '+bot+'\nDisallow: /\n\n'
-    robots+='Sitemap: '+SITE+'/sitemap.xml\nSitemap: '+SITE+'/sitemap-answers.xml\nAgentmap: '+SITE+'/.well-known/ai-catalog.json\n';put(P,'robots.txt',robots)
+    robots+='Sitemap: '+SITE+'/sitemap.xml\nAgentmap: '+SITE+'/.well-known/ai-catalog.json\n';put(P,'robots.txt',robots)
     put(P.parent,'verification/integration-summary-v1.3.json',json.dumps({'catalog':results,'comparison_rows':len(rows),'merlin_examples':len(picks),'new_html_routes':routes},ensure_ascii=False,indent=2))

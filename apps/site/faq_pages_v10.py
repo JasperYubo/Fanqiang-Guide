@@ -101,14 +101,23 @@ def equivalent_key(entry):
     return json.dumps({key: entry[key] for key in keys}, ensure_ascii=False, sort_keys=True)
 
 
+def _clean_heading(value):
+    value = re.sub(r"翻墙与科学上网与", "翻墙、科学上网与", value)
+    value = re.sub(r"代理节点与订阅与", "代理节点、订阅与", value)
+    value = re.sub(r"DNS 与 TUN与", "DNS、TUN 与 ", value)
+    value = re.sub(r"Clash 相关项目与DNS 与 TUN", "Clash 相关项目与 DNS/TUN", value)
+    value = re.sub(r" {2,}", " ", value)
+    return value.strip()
+
+
 def title(entry):
     if entry.get("display_title"):
-        return entry["display_title"]
+        return _clean_heading(entry["display_title"])
     value = entry["canonical_question"]
     labels = re.search(r"[（(]([^()（）]+)[）)](?=[？?]?$)", value)
     scope = labels[1] if labels else "、".join(FACETS.get(f, f) for f in entry["facets"] if FACETS.get(f, f) not in value)
     if not scope:
-        return value
+        return _clean_heading(value)
     scope = scope.replace("服务端资料", "服务端").replace("代理节点", "节点").replace("代理服务", "节点服务").replace("订阅地址", "订阅格式")
     base = value[:labels.start()] + value[labels.end():] if labels else value
     patterns = [
@@ -116,14 +125,14 @@ def title(entry):
         (r"^(.+?)出现(.+?)问题时", lambda m: m[1] + m[2] + "问题：" + scope + "相关资料怎么核对？"),
         (r"^如何按设备和需求选择(.+?)[？?]?$", lambda m: m[1].rstrip("？?") + "怎么选：" + scope + "需要核对什么？"),
         (r"^(.+?)是什么，主要用于什么", lambda m: m[1] + "是什么？" + scope + "相关概念"),
-        (r"^(.+?)从哪里下载", lambda m: m[1] + "下载：" + scope + "官方资料在哪里？"),
+        (r"^(.+?)(?:应该|应当|可以|要|该)?从哪里下载", lambda m: m[1] + "下载：" + scope + "官方资料在哪里？"),
         (r"^(.+?)的官方项目和资料入口在哪里", lambda m: m[1] + "官方资料：" + scope + "入口在哪里？"),
     ]
     for pattern, render in patterns:
         match = re.search(pattern, base)
         if match:
-            return render(match)
-    return "关于" + scope + "，" + base
+            return _clean_heading(render(match))
+    return _clean_heading("关于" + scope + "，" + base)
 
 
 def mdtext(value):
@@ -155,22 +164,72 @@ def related(entry, entries):
     return result
 
 
-def render_answer(entry, entries, page):
+def _answer_context(entry, context_lookup):
+    if not context_lookup:
+        return "", ""
+    esc = html.escape
+    lib_by_id, guides_by_slug = context_lookup
+    html_items, md_items = [], []
+    for eid in entry.get("entities", []):
+        item = lib_by_id.get(eid)
+        if not item:
+            continue
+        name = str(item.get("name", "")).strip()
+        summary = str(item.get("summary", "")).strip()
+        if not name or not summary or "model" in (name + summary).lower():
+            continue
+        plats = [str(p) for p in item.get("platforms", []) if str(p) and "model" not in str(p).lower()]
+        plat_note = f"（适用平台：{'、'.join(plats)}）" if plats else ""
+        html_items.append(f"<li><strong>{esc(name)}</strong>{esc(plat_note)}：{esc(summary)}</li>")
+        md_items.append(f"- **{mdtext(name)}**{mdtext(plat_note)}：{mdtext(summary)}")
+    seen_slugs = set()
+    for slug, ents in GUIDE_ENTITIES.items():
+        if "model" in slug or slug in seen_slugs or not (set(entry.get("entities", [])) & set(ents)):
+            continue
+        g = guides_by_slug.get(slug)
+        if not g:
+            continue
+        st = str(g.get("short_title", "")).strip()
+        sm = str(g.get("summary", "")).strip()
+        if not st or not sm or "model" in (st + sm).lower():
+            continue
+        seen_slugs.add(slug)
+        html_items.append(f'<li>延伸专题：<a href="/guides/{esc(slug, quote=True)}.html">{esc(st)}</a>，{esc(sm)}</li>')
+        md_items.append(f"- 延伸专题：[{mdtext(st)}]({SITE}/guides/{slug}.html)，{mdtext(sm)}")
+        if len(seen_slugs) == 3:
+            break
+    if not html_items:
+        return "", ""
+    return (
+        "<section><h2>工具定位与延伸专题</h2><ul>" + "".join(html_items) + "</ul></section>",
+        "\n\n## 工具定位与延伸专题\n\n" + "\n".join(md_items) + "\n",
+    )
+
+
+def render_answer(entry, entries, page, context_lookup=None):
     esc = html.escape
     path, canonical = route(entry), SITE + "/answers/" + entry["representative"] + "/"
     heading = title(entry)
     autosetup_context = setup_context(entry)
     autosetup_html = render_autosetup_callout(autosetup_context) if autosetup_context else ""
+    context_html, context_md = _answer_context(entry, context_lookup)
     sources = "<ul>" + "".join(f'<li><a href="{esc(s["url"], quote=True)}">{esc(s["title"])}</a> · 核对：{esc(s["checked_at"][:10])}</li>' for s in entry["sources"]) + "</ul>"
     sections = "".join(("<h2>" + esc(s["title"]) + "</h2>" if s["title"] else "") + '<p style="white-space:pre-wrap">' + esc(s["content"]) + "</p>" for s in entry["sections"])
     related_entries = related(entry, entries)
     links = "<ul>" + "".join(f'<li><a href="{canonical_route(e)}">{esc(title(e))}</a></li>' for e in related_entries) + "</ul>"
-    body = f'<main id="main" class="wrap guide-main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">翻墙指南</a><span>/</span><a href="/answers/">常见问题</a></nav><article><header class="guide-header"><h1>{esc(heading)}</h1><p class="guide-meta">资料核对：<time datetime="{esc(entry["checked_at_utc"], quote=True)}">{esc(entry["checked_at_utc"][:10])}</time> · <a href="{path}index.md">Markdown</a></p></header><div class="guide-body"><p style="white-space:pre-wrap">{esc(entry["short_answer"])}</p>{sections}{autosetup_html}<section><h2>来源与核对日期</h2>{sources}</section>' + (f'<section><h2>相关问题</h2>{links}</section>' if related_entries else "") + '<p>需要继续配置自己的设备？<a href="/ai/#device-setup">让自己的 AI 获取工程书</a>，完成安装、排错与验证。</p><p><a href="/answers/">浏览全部常见问题</a></p></div></article></main>'
+    body = f'<main id="main" class="wrap guide-main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">翻墙指南</a><span>/</span><a href="/answers/">常见问题</a></nav><article><header class="guide-header"><h1>{esc(heading)}</h1><p class="guide-meta">资料核对：<time datetime="{esc(entry["checked_at_utc"], quote=True)}">{esc(entry["checked_at_utc"][:10])}</time> · <a href="{path}index.md">Markdown</a></p></header><div class="guide-body"><p style="white-space:pre-wrap">{esc(entry["short_answer"])}</p>{sections}{context_html}{autosetup_html}<section><h2>来源与核对日期</h2>{sources}</section>' + (f'<section><h2>相关问题</h2>{links}</section>' if related_entries else "") + '<p>需要继续配置自己的设备？<a href="/ai/#device-setup">让自己的 AI 获取工程书</a>，完成安装、排错与验证。</p><p><a href="/answers/">浏览全部常见问题</a></p></div></article></main>'
     schemas = [{"@type": "Article", "@id": canonical + "#article", "url": canonical, "headline": heading, "description": entry["short_answer"], "inLanguage": "zh-CN", "dateModified": entry["checked_at_utc"], "mainEntityOfPage": canonical, "author": {"@type": "Organization", "name": "Fanqiang Guide", "url": SITE + "/"}, "citation": [s["url"] for s in entry["sources"]]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "翻墙指南", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "常见问题", "item": SITE + "/answers/"}, {"@type": "ListItem", "position": 3, "name": heading, "item": canonical}]}]
-    rendered = page(heading + " | Fanqiang Guide", entry["short_answer"], canonical[len(SITE):], body, schemas, path + "index.md").replace('content="website"', 'content="article"', 1)
+    meta_desc = entry["short_answer"]
+    if len(meta_desc) < 65:
+        src_titles = "、".join(s["title"] for s in entry["sources"][:2] if "model" not in s["title"].lower())
+        if src_titles:
+            meta_desc = meta_desc.rstrip("。；") + f"。附 {src_titles} 一手核对来源与适用条件。"
+    rendered = page(heading + " | Fanqiang Guide", meta_desc, canonical[len(SITE):], body, schemas, path + "index.md").replace('content="website"', 'content="article"', 1)
     markdown = "# " + mdtext(heading) + "\n\n" + mdtext(entry["short_answer"]) + "\n\n资料核对：" + entry["checked_at_utc"][:10] + "\n"
     for section in entry["sections"]:
         markdown += ("\n## " + mdtext(section["title"]) + "\n" if section["title"] else "") + "\n" + mdtext(section["content"]) + "\n"
+    if context_md:
+        markdown += context_md
     if autosetup_context:
         markdown += autosetup_markdown(autosetup_context)
     markdown += "\n## 来源与核对日期\n\n" + "\n".join(f'- [{mdtext(s["title"])}]({s["url"]}) · 核对：{s["checked_at"][:10]}' for s in entry["sources"])
@@ -336,7 +395,7 @@ def add_answer_discovery(public, entries, categories, names):
     home = (
         '<section class="section wrap faq-discovery" id="faq-discovery" aria-labelledby="faq-discovery-title">'
         '<div class="faq-discovery-inner"><div><p class="mini-label">公开问答 / 官方参考</p>'
-        '<h2 id="faq-discovery-title">翻墙与科学上网<span class="faq-title-tail">常见问题</span></h2>'
+        '<h2 id="faq-discovery-title">按工具与主题<span class="faq-title-tail">查阅问答</span></h2>'
         '<p>按工具和主题查答案，沿出处核对官方资料。</p></div>'
         '<a class="button button-primary" href="/answers/">浏览全部问答 ↗</a></div>'
         + topics + '</section>'
@@ -407,9 +466,18 @@ def build_faq_pages(public, source, page):
                 target.unlink()
         if directory.is_dir() and not any(directory.iterdir()):
             directory.rmdir()
+    context_lookup = None
+    lib_file, guides_file = public / "data/library.json", public / "data/guides.json"
+    if lib_file.is_file() and guides_file.is_file():
+        lib_items = json.loads(lib_file.read_text(encoding="utf-8")).get("items", [])
+        guide_topics = json.loads(guides_file.read_text(encoding="utf-8")).get("topics", [])
+        context_lookup = (
+            {item["id"]: item for item in lib_items if isinstance(item, dict) and "id" in item},
+            {g["slug"]: g for g in guide_topics if isinstance(g, dict) and "slug" in g},
+        )
     categories = defaultdict(list)
     for entry in entries:
-        rendered, markdown = render_answer(entry, entries, page)
+        rendered, markdown = render_answer(entry, entries, page, context_lookup=context_lookup)
         write(public, "answers/" + entry["faq_id"] + "/index.html", rendered)
         write(public, "answers/" + entry["faq_id"] + "/index.md", markdown)
         for entity in entry["entities"] or ["general"]:
@@ -424,13 +492,15 @@ def build_faq_pages(public, source, page):
         items = sorted(categories[entity], key=lambda e: (e["intent"], title(e), e["faq_id"]))
         cards = "".join(category_answer(entry) for entry in items)
         body = f'<main id="main" class="wrap guide-main"><nav class="breadcrumbs"><a href="/answers/">常见问题</a></nav><h1>{html.escape(heading)}</h1><p class="guide-summary">直接阅读相关问题的审核答案，沿每条来源核对资料；问题标题链接到独立答案。</p><div class="guide-body">{cards}</div></main>'
-        write(public, path.strip("/") + "/index.html", structured_html(page(heading + " | Fanqiang Guide", heading, path, body, [{"@type": "CollectionPage", "name": heading, "url": SITE + path}], path + "index.md")))
+        entity_desc = f"{heading}与官方参考资料：整理 {len(items)} 条已核对问答，涵盖安装下载、适用平台、配置要点与一手出处。"
+        write(public, path.strip("/") + "/index.html", structured_html(page(heading + " | Fanqiang Guide", entity_desc, path, body, [{"@type": "CollectionPage", "name": heading, "url": SITE + path}], path + "index.md")))
         write(public, path.strip("/") + "/index.md", "# " + mdtext(heading) + "\n\n" + "\n\n".join(category_markdown(entry) for entry in items) + "\n\n[全部常见问题](" + SITE + "/answers/)")
         dates[SITE + path] = max(e["checked_at_utc"] for e in items)
     links = "<ul>" + "".join(f'<li><a href="/answers/entity/{entity}/">{html.escape(names[entity])}</a>（{len(categories[entity])}）</li>' for entity in sorted(categories, key=lambda e: names[e].casefold())) + "</ul>"
     heading = "常见问题与官方参考"
     body = f'<main id="main" class="wrap guide-main"><nav class="breadcrumbs"><a href="/">翻墙指南</a></nav><h1>{heading}</h1><p class="guide-summary">按工具和主题查阅问题答案，沿来源阅读官方资料。</p>{links}</main>'
-    write(public, "answers/index.html", structured_html(page(heading + " | Fanqiang Guide", "按工具和主题阅读常见问题答案及官方来源。", "/answers/", body, [{"@type": "CollectionPage", "name": heading, "url": SITE + "/answers/"}], "/answers/index.md")))
+    answers_index_desc = f"翻墙与科学上网常见问题汇总：按 {len(categories)} 类客户端、路由器固件、代理核心与订阅协议查阅 {len(representatives)} 条已核对问答及官方来源。"
+    write(public, "answers/index.html", structured_html(page(heading + " | Fanqiang Guide", answers_index_desc, "/answers/", body, [{"@type": "CollectionPage", "name": heading, "url": SITE + "/answers/"}], "/answers/index.md")))
     write(public, "answers/index.md", "# " + heading + "\n\n按工具和主题查阅问题答案，沿来源阅读官方资料。\n\n" + "\n".join(f'- [{mdtext(names[entity])}]({SITE}/answers/entity/{entity}/)' for entity in sorted(categories)))
     if newest:
         dates[SITE + "/answers/"] = newest
