@@ -421,7 +421,7 @@ def build_research_pages(public, metadata_path, page):
     body = ('<main id="main" class="wrap guide-main"><nav class="breadcrumbs"><a href="/">翻墙指南</a><span>研究成果</span></nav>'
             '<header class="guide-header"><p class="mini-label">RESEARCH / 开放技术文档</p><h1>研究成果与技术报告</h1>'
             '<p class="guide-summary">' + intro + '</p><p class="guide-meta">作者、版本、DOI、完整正文和参考文献在每篇报告中分别列出。</p></header>'
-            '<div class="guide-body">' + listing + '</div>'
+            '<div class="guide-body">' + listing + '<section id="datasets-and-software"><h2>开放数据集与软件归档（Zenodo DOI）</h2><ul><li><strong>开放数据集</strong>：<a href="/guides/library.html">代理工具与开源项目资料库（314 条核验记录）</a> · <a href="https://doi.org/10.5281/zenodo.24876802">10.5281/zenodo.24876802</a></li><li><strong>开放数据集</strong>：<a href="/guides/merlin-models.html">华硕梅林、GNUton 与 KoolCenter 路由器硬件兼容数据集（58 条型号记录）</a> · <a href="https://doi.org/10.5281/zenodo.24876806">10.5281/zenodo.24876806</a></li><li><strong>软件源码归档</strong>：<a href="/ai/">Fanqiang Guide MCP 知识服务、纯英文工程书与自愈服务器助手（v2.7.0）</a> · <a href="https://doi.org/10.5281/zenodo.24876810">10.5281/zenodo.24876810</a></li></ul></section>' + '</div>'
             '<p>这些成果以技术报告或技术说明发布。DOI 提供稳定标识，搜索平台的收录与引用统计由各平台独立决定。</p></main>')
     schemas = [{"@type": "CollectionPage", "name": "Fanqiang Guide 研究成果", "url": INDEX,
                 "hasPart": [{"@type": "Report", "name": item["title"], "url": SITE + "/research/" + item["slug"] + "/"} for item in records]}]
@@ -430,6 +430,7 @@ def build_research_pages(public, metadata_path, page):
     for item in records:
         markdown += "## [" + item["title"] + "](" + SITE + "/research/" + item["slug"] + "/)\n\n" + item["abstract"] + "\n\n"
         markdown += "DOI：https://doi.org/" + item["doi"] + "\n\n"
+    markdown += '## 开放数据集与软件归档\n\n- [代理工具与开源项目资料库（314 条核验记录）](https://fanqiang.guide/guides/library.html) · DOI：https://doi.org/10.5281/zenodo.24876802\n- [华硕梅林、GNUton 与 KoolCenter 路由器硬件兼容数据集](https://fanqiang.guide/guides/merlin-models.html) · DOI：https://doi.org/10.5281/zenodo.24876806\n- [Fanqiang Guide MCP 知识服务、工程书与自愈服务器助手（v2.7.0）](https://fanqiang.guide/ai/) · DOI：https://doi.org/10.5281/zenodo.24876810\n\n'
     write(public, "research/index.md", markdown)
     root = ET.fromstring((public / "sitemap.xml").read_bytes())
     ET.register_namespace("", NS)
