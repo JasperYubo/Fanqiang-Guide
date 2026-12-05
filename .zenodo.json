@@ -1,7 +1,7 @@
 {
-  "title": "Fanqiang Guide: MCP Knowledge Service and Device Setup Engineering Books",
+  "title": "Fanqiang Guide: MCP Knowledge Service, Device Setup Engineering Books, and Self-Healing VPS Assistant",
   "upload_type": "software",
-  "description": "<p>华润（Fanqiang Guide）的公开知识服务与配套实现，包括 MCP 检索接口、设备配置工程书、梅林路由器插件包匹配和本地网络诊断。</p><p>本元数据描述仓库未来单独归档的软件快照。方法与协议由系列独立技术出版物说明；软件作为其补充材料，相关 DOI 列于 related_identifiers。具体归档版本应在发布软件快照时绑定相应源码、版本与验证记录。</p>",
+  "description": "<p>华润（Fanqiang Guide）的公开知识服务与配套实现，包括 MCP 检索接口、设备配置纯英文 iLang 工程书、自有 VPS 自愈维护助手、梅林路由器插件包匹配与浏览器零留存泄露自检。</p><p>方法、数据集与软件归档由 11 项独立 Zenodo DOI 标识组成，相关标识全部列于 related_identifiers。</p>",
   "creators": [
     {
       "name": "Zhu, Long Quan",
@@ -66,6 +66,47 @@
       "identifier": "10.5281/zenodo.23963555",
       "relation": "isSupplementTo",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24876796",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24876798",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24876802",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24876806",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://fanqiang.guide/",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://fanqiang.guide/ai/",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://fanqiang.guide/server/",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jasperyubo.github.io/Fanqiang-Guide/",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
     }
-  ]
+  ],
+  "version": "2.7.0"
 }

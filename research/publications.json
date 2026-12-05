@@ -210,6 +210,18 @@
           "slug": "local-diagnostics-consent",
           "doi": "10.5281/zenodo.23961045",
           "relation": "isSupplementedBy"
+        },
+        {
+          "slug": "server-self-healing-ops",
+          "doi": "10.5281/zenodo.24876796",
+          "relation": "isSupplementedBy",
+          "title": "面向自有 VPS 的自愈网络运维与隔离容器升级验收协议"
+        },
+        {
+          "slug": "client-leak-purity-measurement",
+          "doi": "10.5281/zenodo.24876798",
+          "relation": "isSupplementedBy",
+          "title": "浏览器侧零留存的出口 IP 属性、DNS 解析与 WebRTC 地址泄露测量规范"
         }
       ]
     },
@@ -740,6 +752,18 @@
           "slug": "fanqiang-guide-system",
           "doi": "10.5281/zenodo.23961021",
           "relation": "isSupplementTo"
+        },
+        {
+          "slug": "server-self-healing-ops",
+          "doi": "10.5281/zenodo.24876796",
+          "relation": "isSupplementedBy",
+          "title": "面向自有 VPS 的自愈网络运维与隔离容器升级验收协议"
+        },
+        {
+          "slug": "client-leak-purity-measurement",
+          "doi": "10.5281/zenodo.24876798",
+          "relation": "isSupplementedBy",
+          "title": "浏览器侧零留存的出口 IP 属性、DNS 解析与 WebRTC 地址泄露测量规范"
         }
       ]
     },
@@ -1131,6 +1155,263 @@
           "description": "包含源码、运行说明、合成输入、单元测试与本次 Linux 执行证据。"
         }
       ]
+    },
+    {
+      "slug": "server-self-healing-ops",
+      "title": "面向自有 VPS 的自愈网络运维与隔离容器升级验收协议",
+      "title_en": "Self-Healing VPS Network Maintenance and Isolated-Container Upgrade Acceptance Protocol",
+      "type": "technicalnote",
+      "abstract": "个人自建海外 VPS 节点在长期运行中面临三类常见失效：公网入站 IPv4 遭受阻断后的全套重装损耗、证书续签与解析切换不同步导致的握手中断，以及自动更新直接覆盖运行态配置引发的不可逆断联。本文以华润（Fanqiang Guide）服务器助手的实现为对象，提出一种由固定域名锚定、分层故障证据判定、云厂商官方换址接口发现和隔离容器升级门禁组成的自愈维护协议。系统将节点身份绑定于用户自持域名与 DNS-01 证书，把配置就绪、入站不可达与恢复成功拆为独立状态机；仅当多区域探测确认旧入站失效且新公网 IPv4 通过双栈 TLS 与应用层核验后，才原子切换解析。软件升级先在隔离 Linux 环境通过全新安装与旧版保留凭据升级双重回归，再进入主机每 6 小时轮询通道。",
+      "abstract_en": "Self-hosted VPS proxy deployments routinely fail along three axes: destructive full reinstalls after inbound IPv4 blocking, desynchronized TLS renewal and DNS cutovers, and in-place auto-updates that corrupt live credentials. We present a self-healing maintenance and upgrade acceptance protocol implemented in the Fanqiang Guide Server Assistant. Endpoint identity is anchored to a user-owned domain and ACME DNS-01 certificates while separating configuration readiness, confirmed reachability failure, and post-switch verification into distinct state transitions. Inbound DNS records update only after candidate IPv4 addresses pass external TLS and transport checks. Every release must pass both fresh-install and credential-preserving upgrade tests inside an isolated Linux container before reaching the six-hour host update channel.",
+      "sections": [
+        {
+          "id": "problem-statement",
+          "title": "1 问题界定与传统手搓面板失效模式",
+          "paragraphs": [
+            "在自建网络服务场景中，多数用户采用交互式一键脚本或可视化管理面板完成首次部署。首次连通后，客户端订阅直接硬编码单台 VPS 的当前公网 IPv4 地址，证书签发依赖入站 80 端口的 HTTP-01 验证，日常排障依赖人工 SSH 登录读取散落的日志。",
+            "当公网入站地址遭遇端口阻断、路由黑洞或宿主机迁移时，硬编码地址的客户端立即失效。若用户在焦虑中直接销毁重建实例或重跑安装脚本，原有的用户白名单、传输层密钥、链式出口配置与历史排障上下文随之丢失，形成高损耗的重复配置循环。",
+            "本文解决的核心工程问题是：如何在保留用户对服务器、域名与云账户完全控制权的前提下，让驻留本机的轻量代理按可审计的状态门禁完成证书维护、换址恢复与无损版本演进。"
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "2 固定域名锚定与本地驻留代理边界",
+          "paragraphs": [
+            "协议以用户自持的 Cloudflare 托管域名作为持久连接标识，证书统一通过 ACME DNS-01 质询签发与续期[1,2]。这样即使公网 80 端口未开放、上游处于橙云代理或入站 IP 正在切换，TLS 1.3 证书生命周期仍独立于当前入站可达性运行[3]。",
+            "本机维护代理由轻量运行时 PicoClaw 与受限工具集构成，仅在目标 Debian 12 x86_64 实例本地持有最小权限环境文件。所有敏感凭据（包括 Cloudflare 令牌、DeepSeek 接口密钥与可选上游链式出口凭据）仅在服务器终端隐藏输入并落盘于 600 权限配置，绝不上传至公共知识服务。",
+            "当发生故障查询时，本机代理优先通过只读 MCP 接口检索华润公共知识库的已核验排障条目与工程书[4,5]，资料不足时再受限调用外部搜索接口，并在任何修复动作后重新测量本地监听、证书有效期与外部握手结果。"
+          ]
+        },
+        {
+          "id": "ip-recovery-state-machine",
+          "title": "3 分层换址状态机与人工协同回退",
+          "paragraphs": [
+            "自动更换公网 IP 属于具有计费与中断后果的外部写操作，协议严禁凭单次超时或未核实的接口猜测触发换址。系统显式区分三个状态：一是凭据与配额就绪状态，二是经外部多点探测确认的入站阻断状态，三是新地址接纳后的端到端恢复状态。",
+            "在厂商适配阶段，代理先检索目标云服务商的官方接口文档，核对账户权限、区域配额、弹性地址计费规则与每日操作上限。只有当官方 API 能力、用户明确授权与阻断证据同时齐备时，才执行自动分配与绑定。",
+            "对于仅提供网页控制台或工单换址的厂商，协议自动退化为结构化人工协同模式：保留本机全部节点配置、证书与白名单不动，指导用户完成面板换址后通过确认指令提交新公网 IPv4，待双路径 TLS 与传输层探测全部通过后再同步更新 DNS 记录[2]。"
+          ]
+        },
+        {
+          "id": "chain-egress-and-isolation",
+          "title": "4 链式出口约束与故障闭锁原则",
+          "paragraphs": [
+            "针对云机房原生出口 IP 信誉度低、频繁触发目标站点人机验证或地区限制的问题，协议支持在服务端挂载用户自备的 SOCKS5 或 HTTP CONNECT 链式上游出口，按路由策略分流目标请求。",
+            "为防止上游住宅或家宽出口瞬时断线时流量静默回退至机房直连出口而暴露机房特征，协议实施严格闭锁规则：已绑定链式出口的策略分支在探测失败时直接返回明确错误并触发告警，绝不悄悄降级为裸机直连，且每次切换后强制复核实际观测到的外部出口地址。"
+          ]
+        },
+        {
+          "id": "upgrade-acceptance-gate",
+          "title": "5 隔离容器双轨升级门禁与复现范围",
+          "paragraphs": [
+            "自动化运维软件若缺乏发布前回归门禁，一次脚本缺陷即可导致存量节点集体失联。因此协议规定：任何候选源码提交在进入自动更新清单前，必须在隔离 Linux 容器内连续通过两条端到端验收轨迹。",
+            "第一条轨迹验证空白系统的全新安装、服务自启动、配置初始化与健康探针；第二条轨迹模拟真实旧版实例的原地升级，逐字节核验原有节点配置、访问白名单、API 密钥与会话记忆在升级前后零丢失、零意外重启。",
+            "本文所述机制已在华润生产发布流水线中持续运行并通过 349 项服务端单元与集成测试验证。需要指出的是，云厂商侧的换址耗时、DNS 递归缓存收敛速度以及目标跨境链路的吞吐表现仍受制于具体运营商环境，不能由容器验收结果直接外推。"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "1",
+          "title": "Automatic Certificate Management Environment (ACME) (RFC 8555)",
+          "authors": "Barnes, R.; Hoffman-Andrews, J.; McCarney, D.; Kasten, J.",
+          "year": 2019,
+          "doi": "10.17487/RFC8555",
+          "url": "https://www.rfc-editor.org/info/rfc8555/",
+          "relation": "cites"
+        },
+        {
+          "id": "2",
+          "title": "Domain Names - Implementation and Specification (RFC 1035)",
+          "authors": "Mockapetris, P.",
+          "year": 1987,
+          "doi": "10.17487/RFC1035",
+          "url": "https://www.rfc-editor.org/info/rfc1035/",
+          "relation": "cites"
+        },
+        {
+          "id": "3",
+          "title": "The Transport Layer Security (TLS) Protocol Version 1.3 (RFC 8446)",
+          "authors": "Rescorla, E.",
+          "year": 2018,
+          "doi": "10.17487/RFC8446",
+          "url": "https://www.rfc-editor.org/info/rfc8446/",
+          "relation": "cites"
+        },
+        {
+          "id": "4",
+          "title": "华润（Fanqiang Guide）：面向 AI 设备配置的知识组织、执行协议与诊断体系",
+          "authors": "Zhu, Long Quan",
+          "year": 2026,
+          "doi": "10.5281/zenodo.23961021",
+          "url": "https://doi.org/10.5281/zenodo.23961021",
+          "relation": "cites"
+        },
+        {
+          "id": "5",
+          "title": "iLang Protocol Specification (v5.1.3)",
+          "authors": "Zhu, Long Quan",
+          "year": 2026,
+          "doi": "10.5281/zenodo.21821452",
+          "url": "https://doi.org/10.5281/zenodo.21821452",
+          "relation": "cites"
+        }
+      ],
+      "version": "1.0",
+      "publication_date": "2026-12-05",
+      "creators": [
+        {
+          "name": "Zhu, Long Quan",
+          "orcid": "0009-0004-4540-8082",
+          "affiliation": "iLang Inc."
+        }
+      ],
+      "license": "MIT",
+      "pdf": "research/server-self-healing-ops/paper.pdf",
+      "source_commit": "de4add368ef5357bf5281d5649869fae74a21550",
+      "related_publications": [
+        {
+          "slug": "fanqiang-guide-system",
+          "doi": "10.5281/zenodo.23961021",
+          "relation": "isSupplementTo",
+          "title": "华润（Fanqiang Guide）：面向 AI 设备配置的知识组织、执行协议与诊断体系"
+        },
+        {
+          "slug": "local-diagnostics-consent",
+          "doi": "10.5281/zenodo.23961045",
+          "relation": "isSupplementTo",
+          "title": "本地网络诊断的有限测量与主动提交协议"
+        }
+      ],
+      "doi": "10.5281/zenodo.24876796",
+      "record_url": "https://zenodo.org/records/24876796"
+    },
+    {
+      "slug": "client-leak-purity-measurement",
+      "title": "浏览器侧零留存的出口 IP 属性、DNS 解析与 WebRTC 地址泄露测量规范",
+      "title_en": "Zero-Retention Browser-Side Measurement of Egress IP Attributes, DNS Resolution, and WebRTC Address Exposure",
+      "type": "technicalnote",
+      "abstract": "代理客户端显示已连接并不等同于浏览器流量的出口属性、域名解析路径与实时通信通道均处于受控状态。分流规则覆盖不全、浏览器安全 DNS 绕行、双栈 IPv6 抢占以及 WebRTC STUN 候选地址收集，经常在用户无感知的情况下暴露真实运营商地址或触发目标服务的机房风控拦截。本文提出一套纯浏览器侧执行、本站服务端零数据留存的分层自检测量规范，分别观测国内外分流出口 IPv4 与 IPv6、自治系统归属（ASN 与托管机房属性）、WebRTC ICE 本地与反射候选地址暴露情况，并给出结论判定边界：单次页面测量仅反映当前浏览器进程与瞬时路由表状态，不能外推操作系统全局套接字、命令行工具或热点下游设备的流量路径。",
+      "abstract_en": "An active proxy indicator on a client device does not guarantee consistent egress identity, DNS routing, or WebRTC address containment inside web browsers. Split-tunnel gaps, browser-level DNS-over-HTTPS overrides, dual-stack IPv6 preemption, and WebRTC ICE candidate gathering frequently expose residential ISP addresses or route sensitive sessions through flagged datacenter ASNs. This technical note specifies a zero-retention browser-side diagnostic protocol that independently observes domestic versus international HTTP egress endpoints, IPv4/IPv6 dual-stack behavior, ASN hosting traits, and local WebRTC ICE candidate exposure while enforcing strict interpretive boundaries between browser-tab observations and system-wide or tethered traffic.",
+      "sections": [
+        {
+          "id": "motivation",
+          "title": "1 表面连通假象与四类常见泄露源",
+          "paragraphs": [
+            "在实际排障中，大量用户遇到海外人工智能服务频繁封禁账号、搜索引擎反复弹出人机验证或即时通讯软件无法建立连接，往往误判为节点带宽不足。事实上，这类故障的核心诱因通常是出口身份混杂与旁路地址泄露。",
+            "常见泄露路径主要包括四类：第一，客户端仅开启系统 HTTP 代理而未接管 UDP 或虚拟网卡（TUN），导致浏览器 WebRTC 通过 STUN 报文直接读取本机网卡与公网反射地址[1,2]；第二，系统同时存在未受代理接管的公网 IPv6 默认路由，双栈竞速（Happy Eyeballs）优先直连暴露本地地址；第三，浏览器内置加密 DNS 与客户端 Fake-IP 或远程解析策略冲突[3,4]；第四，出口节点本身位于高风险商业数据中心段（IDC ASN），在高频业务场景下触发风控。",
+            "现有第三方检测网站大多夹杂商业指纹追踪脚本，或将多种不确定的黑名单评分包装成单一百分比，误导用户得出超出测量证据的结论。因此需要一套透明、零服务端留存且明确声明测量边界的前端自检规范。"
+          ]
+        },
+        {
+          "id": "measurement-dimensions",
+          "title": "2 四维浏览器侧观测模型",
+          "paragraphs": [
+            "本规范在用户浏览器沙箱内通过四项正交观测刻画当前会话状态：一是海外目标出口观测，确认访问境外端点时实际呈现的公网地址、地理位置与自治系统编号（ASN）；二是国内分流对照观测，验证绕行大陆规则是否生效，防止全局代理导致国内服务降速或异常风控。",
+            "三是双栈优先级与协议族检查，区分当前会话实际采用 IPv4 还是 IPv6 出站，识别仅代理 IPv4 而遗漏 IPv6 直连的典型配置缺陷；四是本地无网络外发的 RTCPeerConnection 候选收集与公开 STUN 反射对照，检测 host、srflx 等候选行是否包含非预期内网或真实宽带公网地址[1,2]。",
+            "针对出口纯净度评估，规范基于公开自治系统注册属性区分住宅宽带（ISP）与云托管机房（Hosting / Datacenter），并提示用户结合目标站点的实际挑战行为综合判断，不把静态数据库标签伪装成实时风控裁决。"
+          ]
+        },
+        {
+          "id": "privacy-zero-retention",
+          "title": "3 零留存隐私架构与数据最小化",
+          "paragraphs": [
+            "遵循 RFC 6973 数据最小化与用户知情原则[5]，自检组件采用纯静态前端脚本实现。除加载静态网页本身的常规边缘访问外，华润主站不设立任何收集测试结果的后端接收接口，不在服务端数据库或日志中汇总用户的真实宽带 IP、代理节点 IP 或浏览器指纹。",
+            "所有候选解析、分流比对与风险提示均在用户本地浏览器内存中即时计算生成；若用户希望将自检结果交给自己的 AI 继续修改客户端配置，页面仅生成一段可预览、可手动隐去敏感地址八位组的结构化诊断摘要供用户自主复制[6]。"
+          ]
+        },
+        {
+          "id": "interpretation-boundaries",
+          "title": "4 判定边界与修复验证闭环",
+          "paragraphs": [
+            "为防止过度推断，规范强制展示三项解释边界：其一，浏览器标签页通过自检仅证明当前浏览器遵循系统代理或扩展分流，不能证明终端命令行（如 Git、Docker、WSL2）或独立桌面客户端已经走代理；其二，手机本机浏览器通过自检不能证明无线热点下游设备没有泄露；其三，ASN 类型仅反映地址段归属，同一机房段在不同目标服务上的可用性仍需按目标业务实测。",
+            "修复动作完成后（如启用客户端 TUN 严格路由、禁用 IPv6 旁路、将浏览器 WebRTC IP 处理策略调整为仅走代理或挂载链式纯净出口），用户应在同一页面重跑四维观测并对比前后变化，形成可复核的闭环证据。"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "1",
+          "title": "WebRTC IP Address Handling Requirements (RFC 8828)",
+          "authors": "Uberti, J.; Shpount, R.",
+          "year": 2021,
+          "doi": "10.17487/RFC8828",
+          "url": "https://www.rfc-editor.org/info/rfc8828/",
+          "relation": "cites"
+        },
+        {
+          "id": "2",
+          "title": "Interactive Connectivity Establishment (ICE): A Protocol for Network Address Translator (NAT) Traversal (RFC 8445)",
+          "authors": "Keranen, A.; Holmberg, C.; Rosenberg, J.",
+          "year": 2018,
+          "doi": "10.17487/RFC8445",
+          "url": "https://www.rfc-editor.org/info/rfc8445/",
+          "relation": "cites"
+        },
+        {
+          "id": "3",
+          "title": "DNS Queries over HTTPS (DoH) (RFC 8484)",
+          "authors": "Hoffman, P.; McManus, P.",
+          "year": 2018,
+          "doi": "10.17487/RFC8484",
+          "url": "https://www.rfc-editor.org/info/rfc8484/",
+          "relation": "cites"
+        },
+        {
+          "id": "4",
+          "title": "Specification for DNS over Transport Layer Security (TLS) (RFC 7858)",
+          "authors": "Hu, Z.; Zhu, L.; Heidemann, J.; Mankin, A.; Wessels, D.; Hoffman, P.",
+          "year": 2016,
+          "doi": "10.17487/RFC7858",
+          "url": "https://www.rfc-editor.org/info/rfc7858/",
+          "relation": "cites"
+        },
+        {
+          "id": "5",
+          "title": "Privacy Considerations for Internet Protocols (RFC 6973)",
+          "authors": "Cooper, A.; Tschofenig, H.; Aboba, B.; Peterson, J.; Morris, J.; Hansen, M.; Smith, R.",
+          "year": 2013,
+          "doi": "10.17487/RFC6973",
+          "url": "https://www.rfc-editor.org/info/rfc6973/",
+          "relation": "cites"
+        },
+        {
+          "id": "6",
+          "title": "本地网络诊断的有限测量与主动提交协议",
+          "authors": "Zhu, Long Quan",
+          "year": 2026,
+          "doi": "10.5281/zenodo.23961045",
+          "url": "https://doi.org/10.5281/zenodo.23961045",
+          "relation": "cites"
+        }
+      ],
+      "version": "1.0",
+      "publication_date": "2026-12-05",
+      "creators": [
+        {
+          "name": "Zhu, Long Quan",
+          "orcid": "0009-0004-4540-8082",
+          "affiliation": "iLang Inc."
+        }
+      ],
+      "license": "MIT",
+      "pdf": "research/client-leak-purity-measurement/paper.pdf",
+      "source_commit": "de4add368ef5357bf5281d5649869fae74a21550",
+      "related_publications": [
+        {
+          "slug": "fanqiang-guide-system",
+          "doi": "10.5281/zenodo.23961021",
+          "relation": "isSupplementTo",
+          "title": "华润（Fanqiang Guide）：面向 AI 设备配置的知识组织、执行协议与诊断体系"
+        },
+        {
+          "slug": "local-diagnostics-consent",
+          "doi": "10.5281/zenodo.23961045",
+          "relation": "isSupplementTo",
+          "title": "本地网络诊断的有限测量与主动提交协议"
+        }
+      ],
+      "doi": "10.5281/zenodo.24876798",
+      "record_url": "https://zenodo.org/records/24876798"
     }
   ]
 }

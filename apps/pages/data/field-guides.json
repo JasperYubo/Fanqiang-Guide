@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01",
+  "version": "2026-12-05",
   "guides": [
     {
       "slug": "harmonyos-clients",
@@ -694,6 +694,3225 @@
           "acceptance": [
             "核对安装条件",
             "先查换址方式，再决定是否购买"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "ip-purity-dns-webrtc-check",
+      "title": "IP 纯净度、DNS 泄露与 WebRTC 泄露自检指南",
+      "short_title": "IP 纯净度与泄露自检",
+      "summary": "在浏览器本地实时检测境外出口 IP、机房或家宽属性、IPv6 双栈旁路与 WebRTC 地址泄露，零服务端留存并附一步修复方案。",
+      "keywords": [
+        "IP纯净度检测",
+        "IP纯净度",
+        "DNS泄露",
+        "WebRTC泄露",
+        "原生IP检测",
+        "纯净度",
+        "WebRTC",
+        "DNS泄露检测"
+      ],
+      "items": [
+        "sing-box",
+        "mihomo",
+        "clash-verge-rev",
+        "cloudflare-warp"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "为什么连上节点还会狂弹验证码或封 AI 账号",
+          "paragraphs": [
+            "客户端状态栏显示已连接，只说明本机和代理服务器握手成功，不代表浏览器出去的身份干净。实际排障中最常见的翻车原因有四类：出口落在万人共用的廉价机房段（Hosting ASN）、系统存在未受代理接管的公网 IPv6 直连抢跑、浏览器通过 WebRTC STUN 直接暴露局域网与宽带公网地址，以及国内运营商抢答引起的 DNS 污染。",
+            "直接点击本页上方的实时自检卡片，浏览器会在本地内存中分别探测海外出口归属、双栈协议族与 WebRTC 候选地址。本站不设后端收集接口，不记录你的真实宽带 IP 或节点地址。"
+          ],
+          "bullets": [
+            "先看海外出口类型：自治系统（ASN）标为 ISP 通常代表运营商宽带段，标为 Hosting 或 Cloud 代表商业数据中心机房段。",
+            "再看双栈一致性：若 IPv4 显示海外节点，但双栈探测显示国内运营商 IPv6，说明客户端只接管了 IPv4，访问双栈网站会直接漏出真实位置。",
+            "核对 WebRTC 候选：出现非预期的公网 srflx 地址，说明 UDP 穿透绕过了当前系统 HTTP 代理。"
+          ],
+          "sources": [
+            {
+              "label": "RFC 8828 WebRTC IP 处理规范",
+              "url": "https://www.rfc-editor.org/info/rfc8828/"
+            },
+            {
+              "label": "浏览器侧零留存泄露测量规范（本站研究）",
+              "url": "https://fanqiang.guide/research/client-leak-purity-measurement/"
+            }
+          ]
+        },
+        {
+          "heading": "三步堵死 WebRTC、IPv6 与 DNS 泄露",
+          "paragraphs": [
+            "发现泄露后不要盲目换机场或重装软件，按客户端代理层级逐项收口，五分钟内就能在自检卡片上看到修复结果。"
+          ],
+          "table": {
+            "columns": [
+              "故障现象",
+              "根因定位",
+              "一步到位修复动作"
+            ],
+            "rows": [
+              [
+                "WebRTC 漏出真实公网 IP",
+                "仅开系统 HTTP 代理未接管 UDP",
+                "开启客户端 TUN 虚拟网卡模式，或在 Chrome 设置隐私与安全里将 WebRTC 设为仅使用代理接口"
+              ],
+              [
+                "双栈探测显示国内 IPv6",
+                "本机有公网 IPv6 但节点仅支持 IPv4",
+                "在 Clash Verge Rev、v2rayN 或 sing-box 设置中关闭未配出口的 IPv6 直连，或在 TUN 中接管 inet6 路由"
+              ],
+              [
+                "海外域名解析出内网假地址或超时",
+                "系统 DNS 抢答或浏览器 DoH 冲突",
+                "关闭浏览器自带安全 DNS 绕行，统一由客户端 Fake-IP 或远程加密 DNS（如 1.1.1.1）解析"
+              ],
+              [
+                "机房 IP 频繁弹谷歌验证或拒登 AI",
+                "出口 ASN 属高密度数据中心",
+                "在服务端或客户端挂载 Cloudflare WARP 或独立家宽 SOCKS5 做链式落地出口"
+              ]
+            ]
+          },
+          "bullets": [
+            "每改完一项设置，刷新本页再点一次自检，对比前后出口地址与候选记录是否收敛。",
+            "手机端开热点给电脑用时，必须在下游电脑浏览器里单独跑一次自检，不能拿手机自己的结果代替。"
+          ],
+          "sources": [
+            {
+              "label": "Mihomo DNS 与 Fake-IP 官方文档",
+              "url": "https://wiki.metacubex.one/config/dns/"
+            },
+            {
+              "label": "sing-box TUN 入站配置手册",
+              "url": "https://sing-box.sagernet.org/configuration/inbound/tun/"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "第三方网站显示的 IP 纯净度百分比分数可以直接采信吗？",
+          "answer": "不能绝对采信。市面所谓风险百分比多由静态商业库拼凑，延迟往往数周。真正决定可用性的是自治系统属性（ISP 还是 Hosting）以及你在 Google 搜索、ChatGPT 登录时的实际挑战表现。",
+          "sources": [
+            {
+              "label": "浏览器侧零留存泄露测量规范",
+              "url": "https://fanqiang.guide/research/client-leak-purity-measurement/"
+            }
+          ]
+        },
+        {
+          "question": "开启 TUN 模式后浏览器自检全绿，代表终端命令行也不泄露了吗？",
+          "answer": "大多数情况下全局 TUN 会接管本机套接字，但若应用自己绑定物理网卡或走独立容器网桥仍可能绕行。涉及 Git、Docker 或 WSL2 时，建议在对应终端内执行 curl -4 ip.sb 单独复验。",
+          "sources": [
+            {
+              "label": "sing-box TUN 入站配置手册",
+              "url": "https://sing-box.sagernet.org/configuration/inbound/tun/"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "在浏览器本地实时检测境外出口 IP、机房或家宽属性、IPv6 双栈旁路与 WebRTC 地址泄露，零服务端留存并附一步修复方案。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "为什么连上节点还会狂弹验证码或封 AI 账号",
+          "三步堵死 WebRTC、IPv6 与 DNS 泄露"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "RFC 8828 WebRTC IP 处理规范",
+            "url": "https://www.rfc-editor.org/info/rfc8828/"
+          },
+          {
+            "label": "浏览器侧零留存泄露测量规范（本站研究）",
+            "url": "https://fanqiang.guide/research/client-leak-purity-measurement/"
+          },
+          {
+            "label": "Mihomo DNS 与 Fake-IP 官方文档",
+            "url": "https://wiki.metacubex.one/config/dns/"
+          },
+          {
+            "label": "sing-box TUN 入站配置手册",
+            "url": "https://sing-box.sagernet.org/configuration/inbound/tun/"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "为什么连上节点还会狂弹验证码或封 AI 账号",
+              "action": "客户端状态栏显示已连接，只说明本机和代理服务器握手成功，不代表浏览器出去的身份干净。实际排障中最常见的翻车原因有四类：出口落在万人共用的廉价机房段（Hosting ASN）、系统存在未受代理接管的公网 IPv6 直连抢跑、浏览器通过 WebRTC STUN 直接暴露局域网与宽带公网地址，以及国内运营商抢答引起的 DNS 污染。",
+              "output": "先看海外出口类型：自治系统（ASN）标为 ISP 通常代表运营商宽带段，标为 Hosting 或 Cloud 代表商业数据中心机房段。"
+            },
+            {
+              "when": "三步堵死 WebRTC、IPv6 与 DNS 泄露",
+              "action": "发现泄露后不要盲目换机场或重装软件，按客户端代理层级逐项收口，五分钟内就能在自检卡片上看到修复结果。",
+              "output": "每改完一项设置，刷新本页再点一次自检，对比前后出口地址与候选记录是否收敛。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "为什么连上节点还会狂弹验证码或封 AI 账号",
+            "三步堵死 WebRTC、IPv6 与 DNS 泄露"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tailscale-exit-node",
+      "title": "Tailscale 异地组网与自建 Exit Node 科学上网指南",
+      "short_title": "Tailscale 组网与出口",
+      "summary": "基于 WireGuard 零配置打通异地内网设备，并利用海外 VPS 开启 Exit Node 出口节点实现加密全局访问与常见断流规避。",
+      "keywords": [
+        "Tailscale",
+        "Exit Node",
+        "异地组网",
+        "Tailscale科学上网",
+        "DERP中继",
+        "组网",
+        "DERP"
+      ],
+      "items": [
+        "tailscale",
+        "sing-box"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "Tailscale 跟传统翻墙客户端有什么本质区别",
+          "paragraphs": [
+            "Tailscale 本质是基于 WireGuard 协议的零配置虚拟局域网工具，首要用途是让家里的 NAS、公司电脑与在外手机像处于同一路由器下一样安全互访。当你在一台海外 Linux VPS 上装好 Tailscale 并声明为出口节点（Exit Node）后，名下手机和电脑勾选该出口，就能把全部外网流量经这台 VPS 转发出去。",
+            "不过在国内网络环境下必须先认清一个物理限制：原生 WireGuard 的 UDP 握手特征非常明显，如果本机直接向海外 VPS 高频发大流量 UDP 包，极易遭遇运营商 QoS 限速甚至端口阻断，自动退化到官方公共 DERP 中继后带宽只有几兆。"
+          ],
+          "bullets": [
+            "适合场景：远程连回家中内网、低频安全办公访问、团队多设备统一固定海外出口 IP。",
+            "不适合直接硬扛的场景：晚高峰 4K 流媒体或大文件跨国直连，重度跨境流量更适合走 VLESS Reality 或 Hysteria2 专用传输层。"
+          ],
+          "sources": [
+            {
+              "label": "Tailscale Exit Nodes 官方文档",
+              "url": "https://tailscale.com/kb/1103/exit-nodes"
+            },
+            {
+              "label": "Tailscale DERP 中继机制说明",
+              "url": "https://tailscale.com/kb/1232/derp-servers"
+            }
+          ]
+        },
+        {
+          "heading": "海外 Linux 服务器三步开启 Exit Node",
+          "paragraphs": [
+            "准备一台你自己的海外 Linux VPS（例如 Debian 12 或 Ubuntu 24.04），按官方步骤先打开内核 IPv4 与 IPv6 转发，再启动广播并到网页控制台勾选批准。"
+          ],
+          "bullets": [
+            "第一步开启内核转发：把 net.ipv4.ip_forward = 1 与 net.ipv6.conf.all.forwarding = 1 写入 /etc/sysctl.d/99-tailscale.conf 并执行 sysctl -p /etc/sysctl.d/99-tailscale.conf。",
+            "第二步声明出口：在 VPS 终端运行 tailscale up --advertise-exit-node，登录自己的账号完成绑定。",
+            "第三步控制台放行与客户端连接：打开 Tailscale Admin Console，在对应机器菜单打开 Edit route settings 勾选 Use as exit node；随后在手机或电脑客户端菜单勾选 Use exit node 即可生效。",
+            "注意与本地代理软件共存：同时运行 Clash Verge Rev 或 v2rayN 的 TUN 模式时，两张虚拟网卡会抢默认路由表，用 Exit Node 时请先关掉另一款软件的 TUN 开关。"
+          ],
+          "sources": [
+            {
+              "label": "Tailscale Exit Nodes 官方文档",
+              "url": "https://tailscale.com/kb/1103/exit-nodes"
+            },
+            {
+              "label": "sing-box Tailscale 端点文档",
+              "url": "https://sing-box.sagernet.org/configuration/endpoint/tailscale/"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "勾选 Tailscale Exit Node 后国内网站变得极慢甚至打不开怎么办？",
+          "answer": "官方客户端开启 Exit Node 默认接管全部流量且不带大陆域名分流表。若需国内外分流，可在 sing-box 1.11 及以上版本中使用内置 Tailscale Endpoint 配合路由规则集按域名分流。",
+          "sources": [
+            {
+              "label": "sing-box Tailscale 端点文档",
+              "url": "https://sing-box.sagernet.org/configuration/endpoint/tailscale/"
+            }
+          ]
+        },
+        {
+          "question": "Tailscale 连接状态变成 Relay 速度只有几百 KB 怎么排查？",
+          "answer": "终端运行 tailscale status 与 tailscale netcheck 查看是否因防火墙或运营商阻断 UDP 退回了公共 DERP 中继。确认服务器 UDP 41641 入站放行，若直连仍被限速，改走 TLS 伪装类代理协议更稳。",
+          "sources": [
+            {
+              "label": "Tailscale DERP 中继机制说明",
+              "url": "https://tailscale.com/kb/1232/derp-servers"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "基于 WireGuard 零配置打通异地内网设备，并利用海外 VPS 开启 Exit Node 出口节点实现加密全局访问与常见断流规避。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "Tailscale 跟传统翻墙客户端有什么本质区别",
+          "海外 Linux 服务器三步开启 Exit Node"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Tailscale Exit Nodes 官方文档",
+            "url": "https://tailscale.com/kb/1103/exit-nodes"
+          },
+          {
+            "label": "Tailscale DERP 中继机制说明",
+            "url": "https://tailscale.com/kb/1232/derp-servers"
+          },
+          {
+            "label": "sing-box Tailscale 端点文档",
+            "url": "https://sing-box.sagernet.org/configuration/endpoint/tailscale/"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "Tailscale 跟传统翻墙客户端有什么本质区别",
+              "action": "Tailscale 本质是基于 WireGuard 协议的零配置虚拟局域网工具，首要用途是让家里的 NAS、公司电脑与在外手机像处于同一路由器下一样安全互访。当你在一台海外 Linux VPS 上装好 Tailscale 并声明为出口节点（Exit Node）后，名下手机和电脑勾选该出口，就能把全部外网流量经这台 VPS 转发出去。",
+              "output": "适合场景：远程连回家中内网、低频安全办公访问、团队多设备统一固定海外出口 IP。"
+            },
+            {
+              "when": "海外 Linux 服务器三步开启 Exit Node",
+              "action": "准备一台你自己的海外 Linux VPS（例如 Debian 12 或 Ubuntu 24.04），按官方步骤先打开内核 IPv4 与 IPv6 转发，再启动广播并到网页控制台勾选批准。",
+              "output": "第一步开启内核转发：把 net.ipv4.ip_forward = 1 与 net.ipv6.conf.all.forwarding = 1 写入 /etc/sysctl.d/99-tailscale.conf 并执行 sysctl -p /etc/sysctl.d/99-tailscale.conf。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "Tailscale 跟传统翻墙客户端有什么本质区别",
+            "海外 Linux 服务器三步开启 Exit Node"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "cloudflare-warp-guide",
+      "title": "Cloudflare WARP 与 WARP+ 使用及链式代理救脏 IP 指南",
+      "short_title": "Cloudflare WARP 指南",
+      "summary": "详解 Cloudflare WARP 直连限制与正确定位，教你在自建 VPS 或本地客户端把 WARP 当作干净链式落地出口，解除谷歌验证码与地区拦截。",
+      "keywords": [
+        "Cloudflare WARP",
+        "WARP+",
+        "1.1.1.1",
+        "wgcf",
+        "链式代理出口",
+        "WARP",
+        "洗白IP"
+      ],
+      "items": [
+        "cloudflare-warp",
+        "sing-box",
+        "xray-core"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "为什么国内直接装 1.1.1.1 客户端经常一直连接中",
+          "paragraphs": [
+            "Cloudflare WARP 是官方提供的免费加密网络服务，底层基于 WireGuard 与 MASQUE（HTTP/3 QUIC）协议。由于其默认公共入口端点在国内多数宽带与移动网络下已被重点干扰，手机或电脑裸连官方客户端经常卡在正在连接或频繁断流。",
+            "因此 2026 年最稳的用法不是拿 WARP 当第一跳翻墙梯子，而是拿它做第二跳「洗白出口」：先用你稳定的主力代理协议连上海外 VPS，再由 VPS 或客户端通过链式代理（Chain Proxy / Detour）走 WARP 出站。这样既保留了主力协议的抗封锁速度，又白捡了一个高信誉度的 Cloudflare 双栈出口 IP。"
+          ],
+          "bullets": [
+            "一秒解决自建廉价 VPS 狂弹 Google 人机验证、打不开 Reddit 或 OpenAI 报地区受限的问题。",
+            "为纯 IPv4 机器免费补齐海外 IPv6 访问能力，或为纯 IPv6 便宜机器补齐 IPv4 出站能力。"
+          ],
+          "sources": [
+            {
+              "label": "Cloudflare WARP 官方技术文档",
+              "url": "https://developers.cloudflare.com/warp-client/"
+            },
+            {
+              "label": "WARP 客户端下载页",
+              "url": "https://one.one.one.one/"
+            }
+          ]
+        },
+        {
+          "heading": "两种主流挂载方式：服务端局部出站与客户端链式分流",
+          "paragraphs": [
+            "千万不要在海外 VPS 上直接开启全局接管所有流量的 WARP 模式，否则服务器原本的公网 SSH 入站回包路径会被改乱，当场把你踢出 SSH 失联。"
+          ],
+          "bullets": [
+            "安全做法一（推荐）：在 VPS 本地把官方 warp-cli 设为 proxy 模式（warp-cli mode proxy，默认监听本地 127.0.0.1:40000 的 SOCKS5 端口），然后在 Xray、sing-box 或华润服务器助手的链式出口规则里，只把 Google、OpenAI、Netflix 等特定域名指向本地这个 SOCKS5 端口。",
+            "安全做法二：在桌面 Clash Verge Rev（Mihomo 内核）或手机 sing-box 客户端提取自己的 WARP WireGuard 密钥对，配置 dialer-proxy 或 detour 字段指向现有主力节点，实现在客户端本地完成两跳串联。"
+          ],
+          "sources": [
+            {
+              "label": "Cloudflare WARP Linux 模式说明",
+              "url": "https://developers.cloudflare.com/warp-client/get-started/linux/"
+            },
+            {
+              "label": "Mihomo dialer-proxy 链式代理文档",
+              "url": "https://wiki.metacubex.one/config/proxies/"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "付费升级 WARP+ 能解决国内裸连连不上的问题吗？",
+          "answer": "不能。WARP+ 主要提升通过 Cloudflare Argo 智能骨干网路由的跨国中转质量，但第一跳入口地址与握手协议和免费版相同，裸连受阻时付费同样连不上。",
+          "sources": [
+            {
+              "label": "Cloudflare WARP 官方技术文档",
+              "url": "https://developers.cloudflare.com/warp-client/"
+            }
+          ]
+        },
+        {
+          "question": "套了 Cloudflare WARP 后还能免风控用所有 AI 网站吗？",
+          "answer": "能显著消除廉价机房黑名单引起的 403 拦截，但由于共享 WARP 出口的用户基数大，对风控最严的订阅账单操作或主力长用账号，仍建议搭配独立静态住宅链式出口。",
+          "sources": [
+            {
+              "label": "Cloudflare WARP 官方技术文档",
+              "url": "https://developers.cloudflare.com/warp-client/"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "详解 Cloudflare WARP 直连限制与正确定位，教你在自建 VPS 或本地客户端把 WARP 当作干净链式落地出口，解除谷歌验证码与地区拦截。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "为什么国内直接装 1.1.1.1 客户端经常一直连接中",
+          "两种主流挂载方式：服务端局部出站与客户端链式分流"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Cloudflare WARP 官方技术文档",
+            "url": "https://developers.cloudflare.com/warp-client/"
+          },
+          {
+            "label": "WARP 客户端下载页",
+            "url": "https://one.one.one.one/"
+          },
+          {
+            "label": "Cloudflare WARP Linux 模式说明",
+            "url": "https://developers.cloudflare.com/warp-client/get-started/linux/"
+          },
+          {
+            "label": "Mihomo dialer-proxy 链式代理文档",
+            "url": "https://wiki.metacubex.one/config/proxies/"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "为什么国内直接装 1.1.1.1 客户端经常一直连接中",
+              "action": "Cloudflare WARP 是官方提供的免费加密网络服务，底层基于 WireGuard 与 MASQUE（HTTP/3 QUIC）协议。由于其默认公共入口端点在国内多数宽带与移动网络下已被重点干扰，手机或电脑裸连官方客户端经常卡在正在连接或频繁断流。",
+              "output": "一秒解决自建廉价 VPS 狂弹 Google 人机验证、打不开 Reddit 或 OpenAI 报地区受限的问题。"
+            },
+            {
+              "when": "两种主流挂载方式：服务端局部出站与客户端链式分流",
+              "action": "千万不要在海外 VPS 上直接开启全局接管所有流量的 WARP 模式，否则服务器原本的公网 SSH 入站回包路径会被改乱，当场把你踢出 SSH 失联。",
+              "output": "安全做法一（推荐）：在 VPS 本地把官方 warp-cli 设为 proxy 模式（warp-cli mode proxy，默认监听本地 127.0.0.1:40000 的 SOCKS5 端口），然后在 Xray、sing-box 或华润服务器助手的链式出口规则里，只把 Google、OpenAI、Netflix 等特定域名指向本地这个 SOCKS5 端口。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "为什么国内直接装 1.1.1.1 客户端经常一直连接中",
+            "两种主流挂载方式：服务端局部出站与客户端链式分流"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "ios-clients-comparison",
+      "title": "iOS 苹果客户端怎么选：Shadowrocket、Surge、Loon、Stash 与 Quantumult X 对比",
+      "short_title": "iOS 五大客户端对比",
+      "summary": "从价格买断制、核心协议支持、去广告重写能力与上手难度四个维度，帮 iPhone、iPad 与 Mac 用户一次选对工具。",
+      "keywords": [
+        "Loon",
+        "Surge",
+        "Stash",
+        "Quantumult X",
+        "iOS翻墙软件对比",
+        "苹果翻墙软件",
+        "圈X"
+      ],
+      "items": [
+        "shadowrocket",
+        "surge",
+        "loon",
+        "stash",
+        "quantumult-x",
+        "sing-box-for-apple",
+        "karing"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "一张表看清苹果端主流客户端定位与真实成本",
+          "paragraphs": [
+            "苹果生态由于系统网络扩展（Network Extension）内存上限严格且国区 App Store 下架了全部同类应用，用户必须先自备海外区 Apple ID 才能下载。不同软件的定价差距高达十几倍，绝大多数普通用户完全没必要跟风买最贵的进阶抓包工具。"
+          ],
+          "table": {
+            "columns": [
+              "客户端名称",
+              "计费模式（美区参考）",
+              "核心优势",
+              "最适合哪类人"
+            ],
+            "rows": [
+              [
+                "Shadowrocket（小火箭）",
+                "约 2.99 美元买断",
+                "协议更新极快，支持 VLESS Reality 与 Hysteria2，体积轻省电",
+                "90% 苹果用户的首选，买一次管够"
+              ],
+              [
+                "Stash",
+                "约 3.99 美元买断",
+                "原生兼容 Clash Mihomo YAML 配置与规则集，无需订阅转换",
+                "桌面端已经在用 Clash 配置、想手机直接通用的人"
+              ],
+              [
+                "Loon",
+                "约 5.99 美元买断",
+                "界面现代，JS 脚本插件生态丰富，兼顾颜值与去广告分流",
+                "喜欢精细折腾分流插件与重写脚本的进阶玩家"
+              ],
+              [
+                "Quantumult X（圈 X）",
+                "约 7.99 美元买断",
+                "老牌重写与分流标杆，UI 细腻，但新传输协议跟进节奏偏保守",
+                "偏爱经典分流体验且手头节点以主流协议为主的用户"
+              ],
+              [
+                "Surge",
+                "买断加年度功能订阅（数十至上百美元）",
+                "网络调试抓包、MITM、Mac 网关模式与混合路由天花板",
+                "专业前后端开发者、网络工程师与多设备重度玩家"
+              ],
+              [
+                "sing-box / Karing",
+                "免费开源（商店直装）",
+                "零软件购买成本，原生支持最新 sing-box 协议栈",
+                "已有海外 Apple ID 但不想绑卡充值买付费应用的用户"
+              ]
+            ]
+          },
+          "bullets": [
+            "只求稳定连上网刷推看视频：有卡买 Shadowrocket，不想绑卡直接装官方免费版 sing-box 或 Karing。",
+            "机场只给 Clash 订阅且不想折腾订阅转换：直接买 Stash。"
+          ],
+          "sources": [
+            {
+              "label": "Shadowrocket App Store 官方页",
+              "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+            },
+            {
+              "label": "Surge 官方技术手册",
+              "url": "https://manual.nssurge.com/"
+            },
+            {
+              "label": "Stash 官方文档",
+              "url": "https://stash.wiki/"
+            },
+            {
+              "label": "sing-box Apple 客户端文档",
+              "url": "https://sing-box.sagernet.org/clients/apple/"
+            }
+          ]
+        },
+        {
+          "heading": "协议兼容性与 iPad、Mac、Apple TV 一号多端核对",
+          "paragraphs": [
+            "选购前先看清你手里节点或自建服务器的协议类型。例如自建节点大量采用 VLESS XTLS-Vision-Reality 或 Hysteria2，务必确认目标客户端已完整支持，避免付完钱发现导不进去。"
+          ],
+          "bullets": [
+            "同一个美区 Apple ID 购买 Shadowrocket 或 Stash 后，可在自己名下的 iPhone、iPad 以及搭载 Apple Silicon（M 系列芯片）的 Mac 或兼容 tvOS 的 Apple TV 上按商店标注范围共享下载。",
+            "切勿为了省三美元去借用陌生人的账号登录系统设置页，免费开源的 sing-box 与 Karing 在美区商店零元即可正规入库。"
+          ],
+          "sources": [
+            {
+              "label": "Shadowrocket App Store 官方页",
+              "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+            },
+            {
+              "label": "Karing 官方仓库",
+              "url": "https://github.com/KaringX/karing"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "没有美国信用卡买不了小火箭，苹果手机有完全免费的正规开源客户端吗？",
+          "answer": "有。注册一个免绑卡的美区 Apple ID 后，直接在 App Store 搜索安装 sing-box VT 或 Karing，两者均为开源免费上架应用，完整支持 Reality 与 Hysteria2。",
+          "sources": [
+            {
+              "label": "sing-box Apple 客户端文档",
+              "url": "https://sing-box.sagernet.org/clients/apple/"
+            }
+          ]
+        },
+        {
+          "question": "Surge 比小火箭贵十几倍，网速会更快吗？",
+          "answer": "在相同网络、相同服务器节点和相同协议下，吞吐速度取决于线路质量而非客户端售价。Surge 溢价主要在专业级请求抓包、脚本调试与复杂企业网络策略。",
+          "sources": [
+            {
+              "label": "Surge 官方技术手册",
+              "url": "https://manual.nssurge.com/"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "从价格买断制、核心协议支持、去广告重写能力与上手难度四个维度，帮 iPhone、iPad 与 Mac 用户一次选对工具。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "一张表看清苹果端主流客户端定位与真实成本",
+          "协议兼容性与 iPad、Mac、Apple TV 一号多端核对"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Shadowrocket App Store 官方页",
+            "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+          },
+          {
+            "label": "Surge 官方技术手册",
+            "url": "https://manual.nssurge.com/"
+          },
+          {
+            "label": "Stash 官方文档",
+            "url": "https://stash.wiki/"
+          },
+          {
+            "label": "sing-box Apple 客户端文档",
+            "url": "https://sing-box.sagernet.org/clients/apple/"
+          },
+          {
+            "label": "Karing 官方仓库",
+            "url": "https://github.com/KaringX/karing"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "一张表看清苹果端主流客户端定位与真实成本",
+              "action": "苹果生态由于系统网络扩展（Network Extension）内存上限严格且国区 App Store 下架了全部同类应用，用户必须先自备海外区 Apple ID 才能下载。不同软件的定价差距高达十几倍，绝大多数普通用户完全没必要跟风买最贵的进阶抓包工具。",
+              "output": "只求稳定连上网刷推看视频：有卡买 Shadowrocket，不想绑卡直接装官方免费版 sing-box 或 Karing。"
+            },
+            {
+              "when": "协议兼容性与 iPad、Mac、Apple TV 一号多端核对",
+              "action": "选购前先看清你手里节点或自建服务器的协议类型。例如自建节点大量采用 VLESS XTLS-Vision-Reality 或 Hysteria2，务必确认目标客户端已完整支持，避免付完钱发现导不进去。",
+              "output": "同一个美区 Apple ID 购买 Shadowrocket 或 Stash 后，可在自己名下的 iPhone、iPad 以及搭载 Apple Silicon（M 系列芯片）的 Mac 或兼容 tvOS 的 Apple TV 上按商店标注范围共享下载。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "一张表看清苹果端主流客户端定位与真实成本",
+            "协议兼容性与 iPad、Mac、Apple TV 一号多端核对"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "us-apple-id-shadowrocket",
+      "title": "美区 Apple ID 零风险注册充值与购买正版小火箭指南",
+      "short_title": "美区 Apple ID 与买小火箭",
+      "summary": "手把手教你用国内手机号零成本自建独立美区 Apple ID、通过苹果官网礼品卡安全充值购买正版 Shadowrocket，彻底避开共享号锁机勒索骗局。",
+      "keywords": [
+        "美区Apple ID",
+        "美区Apple ID注册",
+        "小火箭购买",
+        "小火箭共享账号",
+        "Apple礼品卡充值",
+        "买小火箭",
+        "美区ID",
+        "礼品卡"
+      ],
+      "items": [
+        "shadowrocket",
+        "sing-box-for-apple"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "头号红线：绝对不要在手机「设置」里登录任何共享 Apple ID",
+          "paragraphs": [
+            "每天都有大量新手在电商平台或网页花几块钱买所谓「小火箭成品共享号」，然后直接在 iPhone 系统设置顶部的 iCloud 入口登录。不法分子一旦在后台开启「查找我的 iPhone」并设为丢失模式，你的整台手机当场变砖，屏幕直接弹出微信转账几百元解锁的勒索信息。",
+            "记住铁律：账号必须是你自己邮箱注册、自己改密掌控的独立美区 ID；即便临时在苹果桌面切换商店账号下载应用，也只能在桌面蓝色的 App Store 图标内右上角头像处退出重登，绝不触碰系统设置里的 iCloud 主账号。"
+          ],
+          "bullets": [
+            "如果在网页端注册美区账号暂时不想充值，先下免费开源的 sing-box 或 Karing 一样能用，完全没必要碰黑产共享号。",
+            "认准正版 Shadowrocket 开发者署名为 Shadow Launch Technology Limited，图标为蓝色底白色小火箭，谨防国区山寨同名付费壳应用。"
+          ],
+          "sources": [
+            {
+              "label": "Apple 官方创建 Apple Account 指南",
+              "url": "https://support.apple.com/zh-cn/108647"
+            },
+            {
+              "label": "Shadowrocket App Store 官方页",
+              "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+            }
+          ]
+        },
+        {
+          "heading": "十分钟零绑卡自建美区 Apple ID 与官方礼品卡充值",
+          "paragraphs": [
+            "注册全程支持中国大陆加 86 手机号接收短信验证码，只需准备一个从未注册过苹果账号的干净邮箱。"
+          ],
+          "bullets": [
+            "第一步网页建号：用浏览器无痕模式打开 account.apple.com 创建新账号，国家或地区直接选美国（United States），出生日期务必填满 18 周岁以上，绑定干净邮箱和自己的国内手机号。",
+            "第二步激活免税州账单地址：打开手机 App Store（勿进系统设置），退出原账号后登录新美区号，随便点下载一个免费应用触发首次商店检查；付款方式保持 None（无），街道城市邮编填写美国五个免消费税州之一（如俄勒冈州 Oregon、特拉华州 Delaware），否则买 2.99 美元软件会被额外收税导致 3 美元余额不够。",
+            "第三步官方礼品卡充值：若没有外币卡，可在苹果美国官网（apple.com/shop/buy-giftcard/giftcard）用国内双币信用卡或支付宝官方出境小程序购买 3 至 5 美元正规 Apple Gift Card 发到自己邮箱，回到 App Store 点 Redeem Gift Card 兑换余额即可直接买断正版小火箭。"
+          ],
+          "sources": [
+            {
+              "label": "Apple 官方创建 Apple Account 指南",
+              "url": "https://support.apple.com/zh-cn/108647"
+            },
+            {
+              "label": "Apple 官方兑换礼品卡说明",
+              "url": "https://support.apple.com/en-us/118242"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "刚注册好的美区 Apple ID 一兑换礼品卡就提示账号被停用怎么避免？",
+          "answer": "新号刚落地切勿立刻兑换来路不明的低价黑卡。注册时保持网络环境稳定，先正常登录 App Store 下载一两个免费应用养一两天，且只使用苹果美国官网或支付宝官方渠道自购的一手礼品卡。",
+          "sources": [
+            {
+              "label": "Apple 官方兑换礼品卡说明",
+              "url": "https://support.apple.com/en-us/118242"
+            }
+          ]
+        },
+        {
+          "question": "用美区号下载完小火箭后切回国区主号，以后更新软件还要重新付钱吗？",
+          "answer": "不用重新付钱。应用绑定在购买它的美区 ID 名下，日常切回国区号完全不影响使用；遇到版本更新弹出密码框时，输入当初那个美区 ID 的密码即可免费更新。",
+          "sources": [
+            {
+              "label": "Shadowrocket App Store 官方页",
+              "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "手把手教你用国内手机号零成本自建独立美区 Apple ID、通过苹果官网礼品卡安全充值购买正版 Shadowrocket，彻底避开共享号锁机勒索骗局。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "头号红线：绝对不要在手机「设置」里登录任何共享 Apple ID",
+          "十分钟零绑卡自建美区 Apple ID 与官方礼品卡充值"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Apple 官方创建 Apple Account 指南",
+            "url": "https://support.apple.com/zh-cn/108647"
+          },
+          {
+            "label": "Shadowrocket App Store 官方页",
+            "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+          },
+          {
+            "label": "Apple 官方兑换礼品卡说明",
+            "url": "https://support.apple.com/en-us/118242"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "头号红线：绝对不要在手机「设置」里登录任何共享 Apple ID",
+              "action": "每天都有大量新手在电商平台或网页花几块钱买所谓「小火箭成品共享号」，然后直接在 iPhone 系统设置顶部的 iCloud 入口登录。不法分子一旦在后台开启「查找我的 iPhone」并设为丢失模式，你的整台手机当场变砖，屏幕直接弹出微信转账几百元解锁的勒索信息。",
+              "output": "如果在网页端注册美区账号暂时不想充值，先下免费开源的 sing-box 或 Karing 一样能用，完全没必要碰黑产共享号。"
+            },
+            {
+              "when": "十分钟零绑卡自建美区 Apple ID 与官方礼品卡充值",
+              "action": "注册全程支持中国大陆加 86 手机号接收短信验证码，只需准备一个从未注册过苹果账号的干净邮箱。",
+              "output": "第一步网页建号：用浏览器无痕模式打开 account.apple.com 创建新账号，国家或地区直接选美国（United States），出生日期务必填满 18 周岁以上，绑定干净邮箱和自己的国内手机号。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "头号红线：绝对不要在手机「设置」里登录任何共享 Apple ID",
+            "十分钟零绑卡自建美区 Apple ID 与官方礼品卡充值"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "flclash-karing-singbox-clients",
+      "title": "新一代跨平台客户端指南：FlClash、Karing、Clash Party 与 sing-box",
+      "short_title": "FlClash、Karing 与新一代客户端",
+      "summary": "盘点 2025 至 2026 年搜索量暴涨的四大新一代跨平台客户端，按界面易用度、占用内存与协议兼容性给出选择与架构核对表。",
+      "keywords": [
+        "FlClash",
+        "Karing",
+        "Clash Party",
+        "Mihomo Party",
+        "sing-box客户端",
+        "跨平台客户端"
+      ],
+      "items": [
+        "flclash",
+        "karing",
+        "clash-party",
+        "sing-box",
+        "clash-verge-rev"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "为什么越来越多人从老客户端切到 FlClash 和 Karing",
+          "paragraphs": [
+            "早期客户端往往一个系统一套操作逻辑：电脑用 v2rayN、安卓用 v2rayNG、Mac 又得换另一款。以 Flutter 或跨端框架构建的新一代客户端把 Windows、macOS、Linux 和 Android（乃至 iOS）统一成了一套完全一致的交互界面，同时内置最新 Mihomo 或 sing-box 核心。",
+            "选择时不要贪多同时装三四个，先看你手里的订阅格式和目标系统，挑一款长期活跃维护的开源主仓即可。"
+          ],
+          "table": {
+            "columns": [
+              "项目名称",
+              "底层核心",
+              "支持平台",
+              "突出特点与选包要点"
+            ],
+            "rows": [
+              [
+                "FlClash",
+                "Mihomo（Clash Meta）",
+                "Windows、macOS、Linux、Android",
+                "Material You 自适应颜值高，支持多端 WebDAV 同步配置，安卓与桌面体验高度统一"
+              ],
+              [
+                "Karing",
+                "sing-box 定制增强",
+                "Windows、macOS、iOS、Android、tvOS",
+                "针对新手做了极简一键连开关，兼容 Clash、V2Ray、Sub-Store 等几乎所有订阅格式"
+              ],
+              [
+                "Clash Party（原 Mihomo Party）",
+                "Mihomo",
+                "Windows、macOS、Linux",
+                "桌面端深度调优，内置覆写脚本市场、Sub-Store 集成与一键开启 TUN 服务"
+              ],
+              [
+                "sing-box 官方客户端",
+                "sing-box 原生",
+                "iOS、macOS、Android、Windows",
+                "核心作者官方出品，协议标准最纯粹，苹果商店免费上架，适合原生 JSON 配置用户"
+              ]
+            ]
+          },
+          "bullets": [
+            "安卓与电脑想用同一套清爽界面：优先试 FlClash。",
+            "苹果全家桶加安卓混合且有多家不同格式订阅：优先试 Karing。"
+          ],
+          "sources": [
+            {
+              "label": "FlClash 官方 GitHub 仓库",
+              "url": "https://github.com/chen08209/FlClash"
+            },
+            {
+              "label": "Karing 官方 GitHub 仓库",
+              "url": "https://github.com/KaringX/karing"
+            },
+            {
+              "label": "Clash Party 官方仓库",
+              "url": "https://github.com/mihomo-party-org/clash-party"
+            },
+            {
+              "label": "sing-box 官方文档",
+              "url": "https://sing-box.sagernet.org/"
+            }
+          ]
+        },
+        {
+          "heading": "从 GitHub Releases 下载正确架构安装包的核对口诀",
+          "paragraphs": [
+            "点进 GitHub Releases 页面往往列出十几个安装包，选错 CPU 架构会导致安装报错或靠转译运行白白耗电。"
+          ],
+          "bullets": [
+            "Windows 普通台式机和主流笔记本选 amd64 或 x64 的 setup.exe；骁龙芯片 Surface 选 arm64。",
+            "Mac 电脑点左上角苹果标看芯片：M1、M2、M3、M4 芯片一律选 arm64 或 apple-silicon 的 dmg，老款 Intel 芯片选 amd64 或 x64。",
+            "安卓手机近年新机全部选 arm64-v8a.apk，老旧电视盒子才有可能用到 armeabi-v7a.apk。"
+          ],
+          "sources": [
+            {
+              "label": "FlClash Releases 发布页",
+              "url": "https://github.com/chen08209/FlClash/releases"
+            },
+            {
+              "label": "Karing Releases 发布页",
+              "url": "https://github.com/KaringX/karing/releases"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "搜索 Mihomo Party 为什么跳到了 Clash Party 仓库？是李鬼软件吗？",
+          "answer": "不是李鬼，该项目由原组织 mihomo-party-org 正式更名为 Clash Party。核对仓库归属组织与历史提交链一致即可放心从其官方 Releases 下载。",
+          "sources": [
+            {
+              "label": "Clash Party 官方仓库",
+              "url": "https://github.com/mihomo-party-org/clash-party"
+            }
+          ]
+        },
+        {
+          "question": "Karing 能直接导入普通的 Clash YAML 订阅链接吗？",
+          "answer": "可以。Karing 内置了多格式配置解析层，支持直接粘贴 Clash、V2Ray、sing-box 与单节点分享链接并在本机转换运行。",
+          "sources": [
+            {
+              "label": "Karing 官方 GitHub 仓库",
+              "url": "https://github.com/KaringX/karing"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "盘点 2025 至 2026 年搜索量暴涨的四大新一代跨平台客户端，按界面易用度、占用内存与协议兼容性给出选择与架构核对表。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "为什么越来越多人从老客户端切到 FlClash 和 Karing",
+          "从 GitHub Releases 下载正确架构安装包的核对口诀"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "FlClash 官方 GitHub 仓库",
+            "url": "https://github.com/chen08209/FlClash"
+          },
+          {
+            "label": "Karing 官方 GitHub 仓库",
+            "url": "https://github.com/KaringX/karing"
+          },
+          {
+            "label": "Clash Party 官方仓库",
+            "url": "https://github.com/mihomo-party-org/clash-party"
+          },
+          {
+            "label": "sing-box 官方文档",
+            "url": "https://sing-box.sagernet.org/"
+          },
+          {
+            "label": "FlClash Releases 发布页",
+            "url": "https://github.com/chen08209/FlClash/releases"
+          },
+          {
+            "label": "Karing Releases 发布页",
+            "url": "https://github.com/KaringX/karing/releases"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "为什么越来越多人从老客户端切到 FlClash 和 Karing",
+              "action": "早期客户端往往一个系统一套操作逻辑：电脑用 v2rayN、安卓用 v2rayNG、Mac 又得换另一款。以 Flutter 或跨端框架构建的新一代客户端把 Windows、macOS、Linux 和 Android（乃至 iOS）统一成了一套完全一致的交互界面，同时内置最新 Mihomo 或 sing-box 核心。",
+              "output": "安卓与电脑想用同一套清爽界面：优先试 FlClash。"
+            },
+            {
+              "when": "从 GitHub Releases 下载正确架构安装包的核对口诀",
+              "action": "点进 GitHub Releases 页面往往列出十几个安装包，选错 CPU 架构会导致安装报错或靠转译运行白白耗电。",
+              "output": "Windows 普通台式机和主流笔记本选 amd64 或 x64 的 setup.exe；骁龙芯片 Surface 选 arm64。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "为什么越来越多人从老客户端切到 FlClash 和 Karing",
+            "从 GitHub Releases 下载正确架构安装包的核对口诀"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "clash-for-android-alternatives",
+      "title": "Clash for Android 删库停更避坑与安卓安全替代方案",
+      "short_title": "安卓停更避坑与替代客户端",
+      "summary": "提醒安卓用户远离搜索引擎里的假冒 Clash for Android 下载站，盘点 v2rayNG、FlClash、Clash Meta for Android、NekoBox 与 Hiddify 五款正规活跃替代品。",
+      "keywords": [
+        "Clash for Android",
+        "安卓翻墙软件",
+        "Clash Meta for Android",
+        "NekoBox",
+        "安卓梯子客户端",
+        "CFA停更",
+        "CMFA"
+      ],
+      "items": [
+        "v2rayng",
+        "flclash",
+        "clash-meta-for-android",
+        "nekobox-for-android",
+        "hiddify"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "紧急避坑：原版 Clash for Android 早已删库停更，搜出来的官网全是假的",
+          "paragraphs": [
+            "原版 Clash for Android（CFA）早在 2023 年底就与原版 Clash 核心一同归档删库，不仅彻底停止安全维护，而且不支持后来普及的 VLESS Reality、Hysteria2 等新一代抗封锁协议。",
+            "更危险的是，目前搜索引擎排在前几位的所谓「Clash for Android 中文官网」全都是抢注域名的第三方站点，部分篡改 APK 被植入剪贴板劫持（偷换加密货币收款地址）或后台远控木马。如果你手机里还装着停更数年的灰色猫咪旧图标版本，请备份好订阅链接后立即卸载。"
+          ],
+          "bullets": [
+            "正版开源代理软件几乎没有专门买搜索广告的中文推广页，唯一下载正源是项目各自的官方 GitHub Releases 或 Google Play 认证开发者页。",
+            "卸载旧客户端前，只在记事本里留存你自己的 https 订阅地址即可，千万别把旧版导出的未知配置文件直接搬过去。"
+          ],
+          "sources": [
+            {
+              "label": "Clash Meta for Android 官方仓库",
+              "url": "https://github.com/MetaCubeX/ClashMetaForAndroid"
+            },
+            {
+              "label": "v2rayNG 官方仓库",
+              "url": "https://github.com/2dust/v2rayNG"
+            }
+          ]
+        },
+        {
+          "heading": "2026 安卓手机五大正规开源替代客户端怎么挑",
+          "paragraphs": [
+            "下面五款全部代码公开、持续发版且支持最新主流协议，按你的订阅类型二选一即可。"
+          ],
+          "table": {
+            "columns": [
+              "安卓客户端",
+              "核心体系",
+              "最契合的使用习惯",
+              "安装包识别要点"
+            ],
+            "rows": [
+              [
+                "Clash Meta for Android（CMFA）",
+                "Mihomo",
+                "老 CFA 用户无缝平替，操作界面一模一样",
+                "选 meta-arm64-v8a-release.apk"
+              ],
+              [
+                "FlClash",
+                "Mihomo",
+                "追求现代高颜值卡片界面、兼顾平板与桌面同步",
+                "选 android-arm64-v8a.apk"
+              ],
+              [
+                "v2rayNG",
+                "Xray-core",
+                "使用 V2Ray 通用订阅、自建 VLESS Reality 单节点或链式路由",
+                "选 v2rayNG_版本_arm64-v8a.apk"
+              ],
+              [
+                "NekoBox for Android",
+                "sing-box",
+                "进阶玩家折腾多协议混合、插件与精细路由",
+                "认准 MatsuriDayo 官方组织发布页"
+              ],
+              [
+                "Hiddify",
+                "sing-box",
+                "不想看复杂参数，贴入链接点大圆钮一键连",
+                "支持安卓手机与安卓电视盒子遥控器"
+              ]
+            ]
+          },
+          "bullets": [
+            "华为、荣耀、小米、vivo 等国产系统安装 APK 时若弹出纯净模式或高风险无备案拦截，核对安装包来自上述官方 GitHub 仓库且 SHA256 一致后，关闭单次安装拦截放行即可；装完务必在电池设置中设为允许后台无限制运行，防止锁屏五分钟被杀后台断连。"
+          ],
+          "sources": [
+            {
+              "label": "FlClash 官方仓库",
+              "url": "https://github.com/chen08209/FlClash"
+            },
+            {
+              "label": "NekoBox for Android 官方仓库",
+              "url": "https://github.com/MatsuriDayo/NekoBoxForAndroid"
+            },
+            {
+              "label": "Hiddify App 官方仓库",
+              "url": "https://github.com/hiddify/hiddify-app"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "安卓手机连上代理后锁屏几分钟微信和外网就断流怎么解决？",
+          "answer": "这是国产安卓系统省电策略强杀后台 VPN 服务所致。进入系统设置的应用管理找到对应客户端，把省电策略改为「无限制」，并在多任务界面给该卡片加上后台小锁；同时在系统 VPN 设置中开启「始终开启的 VPN」。",
+          "sources": [
+            {
+              "label": "v2rayNG 官方仓库",
+              "url": "https://github.com/2dust/v2rayNG"
+            }
+          ]
+        },
+        {
+          "question": "桌面上的 NekoRay 现在还能继续用吗？",
+          "answer": "原 MatsuriDayo/nekoray 仓库已归档停更，桌面端用户建议改用持续活跃维护的 v2rayN、Clash Verge Rev 或 FlClash，安卓端则对应独立的 NekoBoxForAndroid 仓库。",
+          "sources": [
+            {
+              "label": "NekoBox for Android 官方仓库",
+              "url": "https://github.com/MatsuriDayo/NekoBoxForAndroid"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "提醒安卓用户远离搜索引擎里的假冒 Clash for Android 下载站，盘点 v2rayNG、FlClash、Clash Meta for Android、NekoBox 与 Hiddify 五款正规活跃替代品。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "紧急避坑：原版 Clash for Android 早已删库停更，搜出来的官网全是假的",
+          "2026 安卓手机五大正规开源替代客户端怎么挑"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Clash Meta for Android 官方仓库",
+            "url": "https://github.com/MetaCubeX/ClashMetaForAndroid"
+          },
+          {
+            "label": "v2rayNG 官方仓库",
+            "url": "https://github.com/2dust/v2rayNG"
+          },
+          {
+            "label": "FlClash 官方仓库",
+            "url": "https://github.com/chen08209/FlClash"
+          },
+          {
+            "label": "NekoBox for Android 官方仓库",
+            "url": "https://github.com/MatsuriDayo/NekoBoxForAndroid"
+          },
+          {
+            "label": "Hiddify App 官方仓库",
+            "url": "https://github.com/hiddify/hiddify-app"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "紧急避坑：原版 Clash for Android 早已删库停更，搜出来的官网全是假的",
+              "action": "原版 Clash for Android（CFA）早在 2023 年底就与原版 Clash 核心一同归档删库，不仅彻底停止安全维护，而且不支持后来普及的 VLESS Reality、Hysteria2 等新一代抗封锁协议。",
+              "output": "正版开源代理软件几乎没有专门买搜索广告的中文推广页，唯一下载正源是项目各自的官方 GitHub Releases 或 Google Play 认证开发者页。"
+            },
+            {
+              "when": "2026 安卓手机五大正规开源替代客户端怎么挑",
+              "action": "下面五款全部代码公开、持续发版且支持最新主流协议，按你的订阅类型二选一即可。",
+              "output": "华为、荣耀、小米、vivo 等国产系统安装 APK 时若弹出纯净模式或高风险无备案拦截，核对安装包来自上述官方 GitHub 仓库且 SHA256 一致后，关闭单次安装拦截放行即可；装完务必在电池设置中设为允许后台无限制运行，防止锁屏五分钟被杀后台断连。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "紧急避坑：原版 Clash for Android 早已删库停更，搜出来的官网全是假的",
+            "2026 安卓手机五大正规开源替代客户端怎么挑"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "proxy-no-internet-fix",
+      "title": "关了梯子上不了网、开了代理没网？系统代理残留与 TUN 排障急救",
+      "short_title": "断网与系统代理残留急救",
+      "summary": "三十秒修好 Windows 与 Mac 关掉客户端后全网断联、浏览器报代理服务器拒绝连接、系统时间偏差断流与 TUN 虚拟网卡启动失败。",
+      "keywords": [
+        "关了梯子上不了网",
+        "代理服务器拒绝连接",
+        "开了代理连不上网",
+        "系统代理残留",
+        "TUN模式打不开",
+        "上不了网",
+        "连不上网",
+        "ERR_PROXY_CONNECTION_FAILED"
+      ],
+      "items": [
+        "clash-verge-rev",
+        "v2rayn",
+        "sing-box",
+        "mihomo"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "故障一：关掉客户端或重启电脑后，连百度和国内网都打不开了",
+          "paragraphs": [
+            "浏览器弹出 ERR_PROXY_CONNECTION_FAILED（代理服务器出现问题或地址有误），但微信和 QQ 却能正常收发消息。原因非常简单：上次直接强退客户端或直接关机，软件没来得及把操作系统的全局代理开关拨回关闭，导致浏览器还在傻傻把所有网页请求发往本地已经停掉的 127.0.0.1:7897 或 10808 端口。"
+          ],
+          "bullets": [
+            "Windows 10 / 11 十秒钟修复：按 Win + I 打开系统「设置」进「网络和 Internet」点「代理」，在手动代理设置里把「使用代理服务器」开关拨到关闭并点保存，网页当场恢复。",
+            "macOS 十秒钟修复：打开「系统设置」进「网络」，点当前连接的 Wi-Fi 详情切到「代理」页签，把网页代理（HTTP）和安全网页代理（HTTPS）两个勾全部取消并点好。",
+            "养成防复发习惯：退出 Clash Verge Rev 或 v2rayN 前，先关掉界面里的「系统代理」开关，或者用任务栏托盘右键点「退出」让软件走完正常清理流程。"
+          ],
+          "sources": [
+            {
+              "label": "Clash Verge Rev 官方排障常见问题",
+              "url": "https://clash-verge-rev.github.io/faq/windows.html"
+            },
+            {
+              "label": "v2rayN 官方 Wiki 说明",
+              "url": "https://github.com/2dust/v2rayN/wiki"
+            }
+          ]
+        },
+        {
+          "heading": "故障二：开了代理节点延迟显示正常，但所有海外网页全超时",
+          "paragraphs": [
+            "客户端里测速有绿色毫秒数字（尤其是假连接延迟或 TCP 握手延迟），真打开网页却转圈失败，按下面四条顺序逐一秒查，九成当场定位："
+          ],
+          "bullets": [
+            "先对表（头号隐形杀手）：检查电脑右下角系统时间与真实北京时间误差是否超过 60 秒！TLS 1.3、VLESS Reality 和 VMess 对时钟极其敏感，主板电池没电或双系统切完时区错乱，会导致所有加密握手被服务端静默丢弃。去日期和时间设置点一次「立即同步」立解。",
+            "检查全局还是直连模式：看一眼客户端顶部的出站模式是不是误点成了 Direct（全局直连），正常日常分流应选 Rule（规则模式）。",
+            "排除多软件端口互抢：电脑后台同时挂着网易 UU 加速器、雷神加速器、Watt Toolkit（Steam++）或另一款代理软件时，LSP 网络栈或 TUN 路由会互相劫持，先彻底退干净其他网络工具再试。",
+            "重置损坏的 Windows 网络栈：管理员身份打开终端依次执行 netsh winsock reset 和 ipconfig /flushdns 后重启电脑。"
+          ],
+          "sources": [
+            {
+              "label": "Clash Verge Rev Windows 排障手册",
+              "url": "https://clash-verge-rev.github.io/faq/windows.html"
+            },
+            {
+              "label": "Xray Reality 时间同步要求说明",
+              "url": "https://xtls.github.io/config/transport.html"
+            }
+          ]
+        },
+        {
+          "heading": "故障三：开启 TUN（虚拟网卡）模式报错或灰色点不动",
+          "paragraphs": [
+            "创建系统级虚拟网卡必须拥有操作系统的管理员（Windows UAC）或 Root（macOS / Linux）权限。"
+          ],
+          "bullets": [
+            "在 Clash Verge Rev 中：先进入「设置」找到「服务模式（Service Mode）」，点击安装（Install）系统级守护服务并授权弹窗，服务小盾牌变绿后再开 TUN 就不再报错且开机无需每次输密码。",
+            "在 v2rayN 中：右键桌面图标选「以管理员身份运行」，再打开底部的启用 TUN 开关，且确认核心类型选在 sing-box 或 Mihomo。"
+          ],
+          "sources": [
+            {
+              "label": "Clash Verge Rev 服务模式说明",
+              "url": "https://clash-verge-rev.github.io/faq/windows.html"
+            },
+            {
+              "label": "v2rayN 官方仓库",
+              "url": "https://github.com/2dust/v2rayN"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "只有 Edge 或 Chrome 浏览器上不了外网，其他软件都正常是怎么回事？",
+          "answer": "检查浏览器是否装过 SwitchyOmega、ZeroOmega 或查词类代理扩展插件接管了浏览器独立代理设置。在地址栏输入 chrome://settings/system 查看代理控制权是否被某个扩展锁定。",
+          "sources": [
+            {
+              "label": "Clash Verge Rev Windows 排障手册",
+              "url": "https://clash-verge-rev.github.io/faq/windows.html"
+            }
+          ]
+        },
+        {
+          "question": "开了系统代理日常够用吗？什么情况下才必须开 TUN 模式？",
+          "answer": "只用浏览器看网页、刷视频开「系统代理」最省资源且兼容性最好；只有遇到不遵守系统代理的桌面软件（如 Telegram 默认模式、部分客户端游戏、命令行工具或 UWP 应用）时才需要打开 TUN 模式。",
+          "sources": [
+            {
+              "label": "Mihomo TUN 配置说明",
+              "url": "https://wiki.metacubex.one/config/inbound/tun/"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "三十秒修好 Windows 与 Mac 关掉客户端后全网断联、浏览器报代理服务器拒绝连接、系统时间偏差断流与 TUN 虚拟网卡启动失败。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "故障一：关掉客户端或重启电脑后，连百度和国内网都打不开了",
+          "故障二：开了代理节点延迟显示正常，但所有海外网页全超时",
+          "故障三：开启 TUN（虚拟网卡）模式报错或灰色点不动"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Clash Verge Rev 官方排障常见问题",
+            "url": "https://clash-verge-rev.github.io/faq/windows.html"
+          },
+          {
+            "label": "v2rayN 官方 Wiki 说明",
+            "url": "https://github.com/2dust/v2rayN/wiki"
+          },
+          {
+            "label": "Clash Verge Rev Windows 排障手册",
+            "url": "https://clash-verge-rev.github.io/faq/windows.html"
+          },
+          {
+            "label": "Xray Reality 时间同步要求说明",
+            "url": "https://xtls.github.io/config/transport.html"
+          },
+          {
+            "label": "Clash Verge Rev 服务模式说明",
+            "url": "https://clash-verge-rev.github.io/faq/windows.html"
+          },
+          {
+            "label": "v2rayN 官方仓库",
+            "url": "https://github.com/2dust/v2rayN"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "故障一：关掉客户端或重启电脑后，连百度和国内网都打不开了",
+              "action": "浏览器弹出 ERR_PROXY_CONNECTION_FAILED（代理服务器出现问题或地址有误），但微信和 QQ 却能正常收发消息。原因非常简单：上次直接强退客户端或直接关机，软件没来得及把操作系统的全局代理开关拨回关闭，导致浏览器还在傻傻把所有网页请求发往本地已经停掉的 127.0.0.1:7897 或 10808 端口。",
+              "output": "Windows 10 / 11 十秒钟修复：按 Win + I 打开系统「设置」进「网络和 Internet」点「代理」，在手动代理设置里把「使用代理服务器」开关拨到关闭并点保存，网页当场恢复。"
+            },
+            {
+              "when": "故障二：开了代理节点延迟显示正常，但所有海外网页全超时",
+              "action": "客户端里测速有绿色毫秒数字（尤其是假连接延迟或 TCP 握手延迟），真打开网页却转圈失败，按下面四条顺序逐一秒查，九成当场定位：",
+              "output": "先对表（头号隐形杀手）：检查电脑右下角系统时间与真实北京时间误差是否超过 60 秒！TLS 1.3、VLESS Reality 和 VMess 对时钟极其敏感，主板电池没电或双系统切完时区错乱，会导致所有加密握手被服务端静默丢弃。去日期和时间设置点一次「立即同步」立解。"
+            },
+            {
+              "when": "故障三：开启 TUN（虚拟网卡）模式报错或灰色点不动",
+              "action": "创建系统级虚拟网卡必须拥有操作系统的管理员（Windows UAC）或 Root（macOS / Linux）权限。",
+              "output": "在 Clash Verge Rev 中：先进入「设置」找到「服务模式（Service Mode）」，点击安装（Install）系统级守护服务并授权弹窗，服务小盾牌变绿后再开 TUN 就不再报错且开机无需每次输密码。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "故障一：关掉客户端或重启电脑后，连百度和国内网都打不开了",
+            "故障二：开了代理节点延迟显示正常，但所有海外网页全超时",
+            "故障三：开启 TUN（虚拟网卡）模式报错或灰色点不动"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "macos-damaged-app-fix",
+      "title": "Mac 安装 Clash Verge Rev 或 v2rayN 提示「已损坏无法打开」放行指南",
+      "short_title": "Mac 提示已损坏无法打开修复",
+      "summary": "解释苹果 macOS Gatekeeper 隔离属性原理，一行 xattr 命令无损放行开源未公证客户端，并避开下错 Intel 与 Apple Silicon 架构包。",
+      "keywords": [
+        "已损坏无法打开",
+        "Mac安装Clash",
+        "xattr -cr",
+        "macOS代理客户端",
+        "Gatekeeper放行",
+        "Mac已损坏",
+        "xattr"
+      ],
+      "items": [
+        "clash-verge-rev",
+        "v2rayn",
+        "flclash",
+        "sing-box-for-apple"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "安装包其实没坏：这是 macOS 对未付费苹果公证开源软件的默认拦截",
+          "paragraphs": [
+            "许多开源社区开发者没有每年向苹果缴纳 99 美元购买 Apple Developer 商业签名与公证（Notarization）。当你用 Safari 或 Chrome 从 GitHub 下载 dmg 安装包拖进「应用程序」文件夹后，macOS 会自动给这个应用贴上一条 com.apple.quarantine 隔离扩展属性，双击时直接吓唬你「已损坏，无法打开，你应该将它移到废纸篓」。",
+            "放行前必须守住一条铁底线：只有你亲手从项目官方 GitHub Releases 页面下载、核对过仓库名的正版包才允许手动去隔离；如果是从不明网盘或搜索引擎广告页下的包报损坏，直接删掉重去官方仓库下。"
+          ],
+          "bullets": [
+            "先核芯片架构：M1、M2、M3、M4 苹果自研芯片必须下载 aarch64 或 arm64 字样的 dmg；Intel 老款 Mac 下载 x64。装反了且没装 Rosetta 转译同样打不开。"
+          ],
+          "sources": [
+            {
+              "label": "Clash Verge Rev macOS 常见问题官方文档",
+              "url": "https://clash-verge-rev.github.io/faq/macos.html"
+            },
+            {
+              "label": "Apple 官方关于打开未公证应用的安全说明",
+              "url": "https://support.apple.com/zh-cn/102445"
+            }
+          ]
+        },
+        {
+          "heading": "十秒钟标准放行步骤（适配 macOS Sequoia 与新系统）",
+          "paragraphs": [
+            "先把 dmg 里的应用图标拖进「访达」左侧的「应用程序（Applications）」文件夹，千万别直接在虚拟磁盘窗口里双击运行。"
+          ],
+          "bullets": [
+            "方法一（终端一行命令，最干脆）：按 Command + 空格搜「终端（Terminal）」打开，输入 sudo xattr -r -d com.apple.quarantine 并在后面留一个空格，然后直接从「应用程序」文件夹把对应的软件图标拖进终端窗口自动补全路径，按回车输入你的 Mac 锁屏开机密码（输入时屏幕不显示星号属正常现象，输完直接回车），再双击软件秒开。",
+            "方法二（系统设置按钮放行）：在 macOS 15 Sequoia 及更新版本中，双击被拦后点「完成」（别点移到废纸篓），打开「系统设置」进「隐私与安全性」，拉到最底部安全性一栏点击「仍要打开」，验证指纹即可。"
+          ],
+          "sources": [
+            {
+              "label": "Clash Verge Rev macOS 常见问题官方文档",
+              "url": "https://clash-verge-rev.github.io/faq/macos.html"
+            },
+            {
+              "label": "Apple 官方安全放行步骤",
+              "url": "https://support.apple.com/zh-cn/102445"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "用终端清除了隔离属性后，后续在软件内升级新版本还要再敲一次命令吗？",
+          "answer": "如果是重新下载 dmg 覆盖安装未签名版本，浏览器会再次打上隔离标记，重跑一次同一条命令即可；若通过 Homebrew（且配方含 no-quarantine 参数）更新则自动免拦截。",
+          "sources": [
+            {
+              "label": "Clash Verge Rev macOS 常见问题官方文档",
+              "url": "https://clash-verge-rev.github.io/faq/macos.html"
+            }
+          ]
+        },
+        {
+          "question": "Mac 合盖休眠唤醒后偶发断网需要重连怎么处理？",
+          "answer": "优先使用客户端内置的系统服务模式（Service Mode）管理 TUN 或仅开系统代理，并升级至最新稳定版 Mihomo 或 sing-box 内核以自动监听网卡唤醒事件。",
+          "sources": [
+            {
+              "label": "Clash Verge Rev macOS 常见问题官方文档",
+              "url": "https://clash-verge-rev.github.io/faq/macos.html"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "解释苹果 macOS Gatekeeper 隔离属性原理，一行 xattr 命令无损放行开源未公证客户端，并避开下错 Intel 与 Apple Silicon 架构包。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "安装包其实没坏：这是 macOS 对未付费苹果公证开源软件的默认拦截",
+          "十秒钟标准放行步骤（适配 macOS Sequoia 与新系统）"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Clash Verge Rev macOS 常见问题官方文档",
+            "url": "https://clash-verge-rev.github.io/faq/macos.html"
+          },
+          {
+            "label": "Apple 官方关于打开未公证应用的安全说明",
+            "url": "https://support.apple.com/zh-cn/102445"
+          },
+          {
+            "label": "Apple 官方安全放行步骤",
+            "url": "https://support.apple.com/zh-cn/102445"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "安装包其实没坏：这是 macOS 对未付费苹果公证开源软件的默认拦截",
+              "action": "许多开源社区开发者没有每年向苹果缴纳 99 美元购买 Apple Developer 商业签名与公证（Notarization）。当你用 Safari 或 Chrome 从 GitHub 下载 dmg 安装包拖进「应用程序」文件夹后，macOS 会自动给这个应用贴上一条 com.apple.quarantine 隔离扩展属性，双击时直接吓唬你「已损坏，无法打开，你应该将它移到废纸篓」。",
+              "output": "先核芯片架构：M1、M2、M3、M4 苹果自研芯片必须下载 aarch64 或 arm64 字样的 dmg；Intel 老款 Mac 下载 x64。装反了且没装 Rosetta 转译同样打不开。"
+            },
+            {
+              "when": "十秒钟标准放行步骤（适配 macOS Sequoia 与新系统）",
+              "action": "先把 dmg 里的应用图标拖进「访达」左侧的「应用程序（Applications）」文件夹，千万别直接在虚拟磁盘窗口里双击运行。",
+              "output": "方法一（终端一行命令，最干脆）：按 Command + 空格搜「终端（Terminal）」打开，输入 sudo xattr -r -d com.apple.quarantine 并在后面留一个空格，然后直接从「应用程序」文件夹把对应的软件图标拖进终端窗口自动补全路径，按回车输入你的 Mac 锁屏开机密码（输入时屏幕不显示星号属正常现象，输完直接回车），再双击软件秒开。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "安装包其实没坏：这是 macOS 对未付费苹果公证开源软件的默认拦截",
+            "十秒钟标准放行步骤（适配 macOS Sequoia 与新系统）"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "vps-3xui-reality-vs-assistant",
+      "title": "VPS 自建节点方案对比：3x-ui、VLESS Reality、Hysteria2 与华润 AI 自动运维",
+      "short_title": "3x-ui、Reality 与自建方案对比",
+      "summary": "手握一台海外 VPS 该装可视化面板、手写配置还是用内置 AI 助手？客观对比协议抗封锁能力、面板暴露面风险与换 IP 运维成本。",
+      "keywords": [
+        "3x-ui",
+        "VLESS Reality",
+        "x-ui",
+        "自建节点",
+        "Hysteria2自建",
+        "Reality自建",
+        "Hysteria2"
+      ],
+      "items": [
+        "3x-ui",
+        "xray-core",
+        "sing-box",
+        "protocol-hysteria2"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "2026 自建主流协议怎么选：VLESS Reality 与 Hysteria2",
+          "paragraphs": [
+            "过去自建 Shadowsocks 裸奔或套粗糙伪装的时代已经翻篇。当前个人自建最稳的组合非常清晰：TCP 主力走 Xray 或 sing-box 的 VLESS + XTLS-Vision + Reality（借用高信誉目标站 TLS 1.3 握手特征，免买域名也能起步），弱网高丢包线路补充 Hysteria2（基于定制 QUIC 拥塞控制，晚高峰抢带宽能力极强，但必须自备正规域名证书并防运营商针对 UDP 限流）。"
+          ],
+          "table": {
+            "columns": [
+              "自建管理方式",
+              "代表工具",
+              "优点",
+              "长期运维痛点"
+            ],
+            "rows": [
+              [
+                "Web 可视化面板",
+                "3x-ui（MHSanaei 活跃分支）",
+                "点鼠标加多用户、设流量上限直观",
+                "面板 HTTP 端口本身若未藏在路径加 TLS 后极易被扫描识别；IP 被封后仍需人工迁机导配置"
+              ],
+              [
+                "纯命令行配置",
+                "Xray / sing-box 官方二进制",
+                "资源占用最低、攻击面最小",
+                "改 JSON 括号漏个逗号服务就挂，查日志、续证书、套家宽链式出口全靠自己记命令"
+              ],
+              [
+                "自有域名加本机 AI 助手",
+                "华润服务器助手（Debian 12 + PicoClaw）",
+                "DNS-01 自动签证书、固定域名不改客户端订阅、云厂商官方 API 自动换 IP、中文对话排错",
+                "需准备一个托管在 Cloudflare 的自有域名加 10 元 DeepSeek API 额度"
+              ]
+            ]
+          },
+          "bullets": [
+            "切记区分原版 x-ui 与 3x-ui：早期原版 vaxilu/x-ui 已停更多年且存在已知安全漏洞，若坚持用面板务必只选持续维护的 MHSanaei/3x-ui 并强制修改随机根路径、强密码与开启面板 TLS。"
+          ],
+          "sources": [
+            {
+              "label": "3x-ui 官方 GitHub 仓库",
+              "url": "https://github.com/MHSanaei/3x-ui"
+            },
+            {
+              "label": "Xray Reality 官方原理与配置文档",
+              "url": "https://xtls.github.io/config/transport.html"
+            },
+            {
+              "label": "Hysteria 2 官方部署文档",
+              "url": "https://v2.hysteria.network/zh/"
+            },
+            {
+              "label": "华润服务器助手安装与自愈架构说明",
+              "url": "https://fanqiang.guide/server/"
+            }
+          ]
+        },
+        {
+          "heading": "为什么固定自有域名比裸 IP 订阅省心十倍",
+          "paragraphs": [
+            "拿裸 IP 配 Reality 图一时省事，一旦赶上敏感期 IP 被阻断，你家里手机、电脑、平板、电视和路由器上的节点地址全得挨个手动改一遍。把连接入口锚定在你自己的 Cloudflare 域名上（默认仅灰云 DNS 解析），配合华润服务器助手在 Debian 12 本机驻留维护：即便后端 VPS 换了新公网 IP，只要 DNS 解析切过去，全家所有设备一行订阅都不用改自动恢复连接。"
+          ],
+          "bullets": [
+            "已经有干净的 Debian 12 x64 VPS？直接去本站「服务器助手」页复制一行安装命令，全程在自己终端本地输入凭据，每 6 小时经隔离容器门禁安全自更新。"
+          ],
+          "sources": [
+            {
+              "label": "华润服务器助手安装入口",
+              "url": "https://fanqiang.guide/server/"
+            },
+            {
+              "label": "面向自有 VPS 的自愈网络运维协议（本站 DOI 报告）",
+              "url": "https://fanqiang.guide/research/server-self-healing-ops/"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "VLESS Reality 借用别人大厂域名（SNI）随便填 microsoft.com 就行吗？",
+          "answer": "不建议盲填热门公共大站。理想的目标站（dest）应当与你的 VPS 同机房或同邻近区域、支持 TLS 1.3 与 H2、无重定向跳回且不在阻断名单内；偷懒乱填跨洲大站会导致握手延迟翻倍甚至特征异常。",
+          "sources": [
+            {
+              "label": "Xray Reality 官方原理与配置文档",
+              "url": "https://xtls.github.io/config/transport.html"
+            }
+          ]
+        },
+        {
+          "question": "装了 3x-ui 面板为什么刚搭好两天端口或 IP 就挂了？",
+          "answer": "最常见原因是直接用明文 HTTP 加默认端口在公网打开面板登录页，流量特征被主动探测直接标记。任何管理面板若不绑定本地回环（SSH 端口转发访问）或严格套上合法域名 TLS 与随机长路径，存活率都会大幅下降。",
+          "sources": [
+            {
+              "label": "3x-ui 官方安全配置文档",
+              "url": "https://github.com/MHSanaei/3x-ui"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "手握一台海外 VPS 该装可视化面板、手写配置还是用内置 AI 助手？客观对比协议抗封锁能力、面板暴露面风险与换 IP 运维成本。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "2026 自建主流协议怎么选：VLESS Reality 与 Hysteria2",
+          "为什么固定自有域名比裸 IP 订阅省心十倍"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "3x-ui 官方 GitHub 仓库",
+            "url": "https://github.com/MHSanaei/3x-ui"
+          },
+          {
+            "label": "Xray Reality 官方原理与配置文档",
+            "url": "https://xtls.github.io/config/transport.html"
+          },
+          {
+            "label": "Hysteria 2 官方部署文档",
+            "url": "https://v2.hysteria.network/zh/"
+          },
+          {
+            "label": "华润服务器助手安装与自愈架构说明",
+            "url": "https://fanqiang.guide/server/"
+          },
+          {
+            "label": "华润服务器助手安装入口",
+            "url": "https://fanqiang.guide/server/"
+          },
+          {
+            "label": "面向自有 VPS 的自愈网络运维协议（本站 DOI 报告）",
+            "url": "https://fanqiang.guide/research/server-self-healing-ops/"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "2026 自建主流协议怎么选：VLESS Reality 与 Hysteria2",
+              "action": "过去自建 Shadowsocks 裸奔或套粗糙伪装的时代已经翻篇。当前个人自建最稳的组合非常清晰：TCP 主力走 Xray 或 sing-box 的 VLESS + XTLS-Vision + Reality（借用高信誉目标站 TLS 1.3 握手特征，免买域名也能起步），弱网高丢包线路补充 Hysteria2（基于定制 QUIC 拥塞控制，晚高峰抢带宽能力极强，但必须自备正规域名证书并防运营商针对 UDP 限流）。",
+              "output": "切记区分原版 x-ui 与 3x-ui：早期原版 vaxilu/x-ui 已停更多年且存在已知安全漏洞，若坚持用面板务必只选持续维护的 MHSanaei/3x-ui 并强制修改随机根路径、强密码与开启面板 TLS。"
+            },
+            {
+              "when": "为什么固定自有域名比裸 IP 订阅省心十倍",
+              "action": "拿裸 IP 配 Reality 图一时省事，一旦赶上敏感期 IP 被阻断，你家里手机、电脑、平板、电视和路由器上的节点地址全得挨个手动改一遍。把连接入口锚定在你自己的 Cloudflare 域名上（默认仅灰云 DNS 解析），配合华润服务器助手在 Debian 12 本机驻留维护：即便后端 VPS 换了新公网 IP，只要 DNS 解析切过去，全家所有设备一行订阅都不用改自动恢复连接。",
+              "output": "已经有干净的 Debian 12 x64 VPS？直接去本站「服务器助手」页复制一行安装命令，全程在自己终端本地输入凭据，每 6 小时经隔离容器门禁安全自更新。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "2026 自建主流协议怎么选：VLESS Reality 与 Hysteria2",
+            "为什么固定自有域名比裸 IP 订阅省心十倍"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "vps-ip-blocked-check-fix",
+      "title": "VPS IP 被墙与端口被封怎么测、怎么救（TCP 与 ICMP 检测及动态换 IP）",
+      "short_title": "VPS IP 被封检测与换 IP",
+      "summary": "三分钟精准区分服务器宕机、单端口被封与整机 IP 被阻断，避免盲目销毁机器，教你低成本恢复或对接官方 API 自动换址。",
+      "keywords": [
+        "IP被墙",
+        "端口被封",
+        "VPS换IP",
+        "TCP阻断检测",
+        "动态IP恢复",
+        "被墙检测",
+        "换IP"
+      ],
+      "items": [
+        "xray-core",
+        "sing-box"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "先断症别瞎重装：一张矩阵分清到底封了哪一层",
+          "paragraphs": [
+            "节点突然连不上时，很多新手上来就重装系统，白白折腾一小时发现还是不通。其实只需对比「海外测速点」和「国内测速点」对 Ping（ICMP）与目标 TCP 端口（如 443 或 22）的响应，十秒钟就能确诊："
+          ],
+          "table": {
+            "columns": [
+              "海外 Ping / TCP",
+              "国内 Ping（ICMP）",
+              "国内 TCP（22 / 443）",
+              "真实诊断结论与对应解法"
+            ],
+            "rows": [
+              [
+                "均不通",
+                "不通",
+                "不通",
+                "VPS 本身宕机、欠费停机或宿主机故障，去云厂商后台重启或看工单"
+              ],
+              [
+                "海外全通",
+                "国内能 Ping 通",
+                "仅代理端口不通，22 能通",
+                "只是单端口被阻断或本机服务挂了！SSH 进去换个新监听端口或重启服务立解，无需换 IP"
+              ],
+              [
+                "海外全通",
+                "国内能 Ping 通",
+                "国内所有 TCP 端口全超时",
+                "典型 TCP 协议层阻断，外部无法直连，需换公网 IP 或临时套支持 CDN 的中转"
+              ],
+              [
+                "海外全通",
+                "国内完全不通",
+                "国内完全不通",
+                "整机 IPv4 被全面阻断，重装系统毫无意义，唯一根治是更换公网 IPv4（或经海外跳板救援）"
+              ]
+            ]
+          },
+          "bullets": [
+            "检测工具用法：可用 itdog.cn 或 ping.pe 对比国内外多地 TCP Ping（测端口连通性不能只看普通 ICMP Ping，因为很多云厂商安全组默认禁 Ping）。"
+          ],
+          "sources": [
+            {
+              "label": "面向自有 VPS 的自愈网络运维协议",
+              "url": "https://fanqiang.guide/research/server-self-healing-ops/"
+            },
+            {
+              "label": "华润 VPS 选机与换址核对指南",
+              "url": "https://fanqiang.guide/guides/vps-selection.html"
+            }
+          ]
+        },
+        {
+          "heading": "确诊 IP 被封后的三种正规恢复手段",
+          "paragraphs": [
+            "确认整机 IP 在国内不可达而海外全通后，按你购买的云厂商类型选择最低成本路径："
+          ],
+          "bullets": [
+            "支持弹性公网 IP（如 AWS Lightsail / EC2、阿里云国际、腾讯云国际、Hetzner Primary IP、Vultr、DigitalOcean）：直接在控制台或通过官方 API 申请一个新公网 IPv4 绑定到原实例并释放旧 IP，服务器里的系统和数据原封不动。",
+            "按小时计费机型：先给实例打快照或备份配置，新建一台同区实例验证新 IP 国内 TCP 443 全通后，再销毁旧实例。",
+            "长效免折腾方案：用华润服务器助手提前绑定自有域名与厂商 API 凭据，检测到入站真实阻断时按配额自动换绑新 IP、双点核验 TLS 通过后自动改写 Cloudflare DNS，全程不用你熬夜爬起来修。"
+          ],
+          "sources": [
+            {
+              "label": "AWS 弹性 IP 官方文档",
+              "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+            },
+            {
+              "label": "Hetzner Primary IP 更换说明",
+              "url": "https://docs.hetzner.com/cloud/servers/primary-ips/faq/"
+            },
+            {
+              "label": "华润服务器助手文档",
+              "url": "https://fanqiang.guide/server/"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "刚开出来的新 VPS 一装上系统国内就 Ping 不通，是我刚装的软件被秒封了吗？",
+          "answer": "不是。热门低价机房的回收地址池里常混有前任租户留下的历史被封 IP。新开机器第一步什么都别装，先测国内多地 TCP 22 端口全绿，不通立刻在刚开机的免费窗口内换机或换 IP。",
+          "sources": [
+            {
+              "label": "华润 VPS 选机与换址核对指南",
+              "url": "https://fanqiang.guide/guides/vps-selection.html"
+            }
+          ]
+        },
+        {
+          "question": "IP 被阻断后给域名打开 Cloudflare 小黄云（橙色代理）能临时救活吗？",
+          "answer": "只有当你的节点传输层本来就是支持 CDN 转发的协议（如 WebSocket、gRPC 或 HTTPUpgrade 走 443 端口且区域 TLS 设为 Full strict）时才能救活；VLESS Reality 与 Hysteria2 无法穿过 Cloudflare 橙云代理。",
+          "sources": [
+            {
+              "label": "Xray 传输层配置手册",
+              "url": "https://xtls.github.io/config/transport.html"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "三分钟精准区分服务器宕机、单端口被封与整机 IP 被阻断，避免盲目销毁机器，教你低成本恢复或对接官方 API 自动换址。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "先断症别瞎重装：一张矩阵分清到底封了哪一层",
+          "确诊 IP 被封后的三种正规恢复手段"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "面向自有 VPS 的自愈网络运维协议",
+            "url": "https://fanqiang.guide/research/server-self-healing-ops/"
+          },
+          {
+            "label": "华润 VPS 选机与换址核对指南",
+            "url": "https://fanqiang.guide/guides/vps-selection.html"
+          },
+          {
+            "label": "AWS 弹性 IP 官方文档",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+          },
+          {
+            "label": "Hetzner Primary IP 更换说明",
+            "url": "https://docs.hetzner.com/cloud/servers/primary-ips/faq/"
+          },
+          {
+            "label": "华润服务器助手文档",
+            "url": "https://fanqiang.guide/server/"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "先断症别瞎重装：一张矩阵分清到底封了哪一层",
+              "action": "节点突然连不上时，很多新手上来就重装系统，白白折腾一小时发现还是不通。其实只需对比「海外测速点」和「国内测速点」对 Ping（ICMP）与目标 TCP 端口（如 443 或 22）的响应，十秒钟就能确诊：",
+              "output": "检测工具用法：可用 itdog.cn 或 ping.pe 对比国内外多地 TCP Ping（测端口连通性不能只看普通 ICMP Ping，因为很多云厂商安全组默认禁 Ping）。"
+            },
+            {
+              "when": "确诊 IP 被封后的三种正规恢复手段",
+              "action": "确认整机 IP 在国内不可达而海外全通后，按你购买的云厂商类型选择最低成本路径：",
+              "output": "支持弹性公网 IP（如 AWS Lightsail / EC2、阿里云国际、腾讯云国际、Hetzner Primary IP、Vultr、DigitalOcean）：直接在控制台或通过官方 API 申请一个新公网 IPv4 绑定到原实例并释放旧 IP，服务器里的系统和数据原封不动。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "先断症别瞎重装：一张矩阵分清到底封了哪一层",
+            "确诊 IP 被封后的三种正规恢复手段"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "developer-cli-git-docker-proxy",
+      "title": "开发者终端代理全攻略：Git、GitHub、WSL2、Docker 与 Cursor 走代理配置",
+      "short_title": "Git、WSL2、Docker 与终端代理",
+      "summary": "解决开了客户端浏览器能翻墙，但终端 git clone 超时、WSL2 连不上外网、Docker 拉镜像卡死与 Cursor 代码补全断连的四套标准配置。",
+      "keywords": [
+        "Git代理",
+        "GitHub连不上",
+        "WSL2代理",
+        "Docker代理",
+        "Cursor代理设置",
+        "WSL2",
+        "Docker",
+        "Cursor",
+        "终端代理"
+      ],
+      "items": [
+        "clash-verge-rev",
+        "v2rayn",
+        "sing-box"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "为什么浏览器早通了，终端命令行还是死活连不上 GitHub",
+          "paragraphs": [
+            "这是几乎每个程序员都踩过的坑：桌面客户端默认勾的「系统代理」只写入了操作系统的图形界面代理注册表，浏览器会读它，但 PowerShell、CMD、macOS Zsh 终端、Git 的 SSH 通道、WSL2 虚拟机以及后台运行在 systemd 里的 Docker 守护进程默认全部无视系统图形界面代理！",
+            "下面命令里的本地端口请换成你自己的客户端实际混合端口（Clash Verge Rev 默认是 7897，旧系 Clash 是 7890，v2rayN 默认 HTTP 端口常见 10809、SOCKS 常见 10808，可在客户端主界面一眼看到）。"
+          ],
+          "bullets": [
+            "最快懒人通解：如果在本机桌面直接开启客户端的 TUN 模式（并开启服务模式），绝大多数本机终端与 Git SSH 请求会被虚拟网卡直接接管；若不想常开 TUN，按下面各工具原生命令配置最干净稳妥。"
+          ],
+          "sources": [
+            {
+              "label": "Git 官方 http.proxy 配置文档",
+              "url": "https://git-scm.com/docs/git-config#Documentation/git-config.txt-httpproxy"
+            },
+            {
+              "label": "Clash Verge Rev 官方文档",
+              "url": "https://clash-verge-rev.github.io/"
+            }
+          ]
+        },
+        {
+          "heading": "Git（HTTPS 与 SSH）、终端临时环境变量与 Cursor 配置",
+          "paragraphs": [
+            "复制对应命令把端口号改成你本机客户端端口即可生效："
+          ],
+          "bullets": [
+            "当前终端窗口临时走代理（关窗自动失效，不留隐患）：macOS / Linux 输入 export https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 all_proxy=socks5://127.0.0.1:7897；Windows PowerShell 输入 $env:HTTP_PROXY=\"http://127.0.0.1:7897\"; $env:HTTPS_PROXY=\"http://127.0.0.1:7897\"。跑 curl -I https://github.com 返回 200 即通。",
+            "Git 只针对 GitHub 走代理（强烈推荐，不影响拉国内公司内网 GitLab 代码）：执行 git config --global http.https://github.com.proxy http://127.0.0.1:7897；若哪天想取消执行 git config --global --unset http.https://github.com.proxy。",
+            "Git SSH（git@github.com 协议且 22 端口被阻断时）：在 ~/.ssh/config 加入 Host github.com、Hostname ssh.github.com、Port 443、User git，配合代理命令即可穿透严苛校园或企业防火墙。",
+            "Cursor 与 VS Code 断连或卡流式响应：打开编辑器 Settings 搜 Http: Proxy 填入 http://127.0.0.1:7897；若 Cursor Agent 模式握手异常，同步搜 Http: Proxy Support 设为 override 并将 Disable Http2 勾上。"
+          ],
+          "sources": [
+            {
+              "label": "GitHub 官方通过 HTTPS 443 端口使用 SSH 指南",
+              "url": "https://docs.github.com/zh/authentication/troubleshooting-ssh/using-ssh-over-the-https-port"
+            },
+            {
+              "label": "VS Code 网络与代理设置文档",
+              "url": "https://code.visualstudio.com/docs/setup/network"
+            }
+          ]
+        },
+        {
+          "heading": "Windows 11 WSL2 镜像网络模式与 Linux Docker 守护进程代理",
+          "paragraphs": [
+            "老教程还在教写脚本抓宿主机虚拟网卡 IP，Windows 11 22H2 及以上早就有官方原生镜像网络方案了："
+          ],
+          "bullets": [
+            "WSL2 一步接通宿主机代理：在 Windows 用户目录（C:\\Users\\你的用户名\\.wslconfig）写入 [wsl2] 下 networkingMode=mirrored、dnsTunneling=true、autoProxy=true，然后在 PowerShell 执行 wsl --shutdown 重启 WSL，Linux 子系统直接零配置共享宿主机的 127.0.0.1 代理端口。",
+            "Linux 服务器 Docker pull 拉不动镜像：注意在终端里敲 export http_proxy 对 docker pull 完全无效，因为拉镜像的是后台 dockerd 服务！正确做法是建目录 mkdir -p /etc/systemd/system/docker.service.d，新建 http-proxy.conf 写入 [Service] 与 Environment=\"HTTP_PROXY=http://代理地址:端口\" \"HTTPS_PROXY=http://代理地址:端口\" \"NO_PROXY=localhost,127.0.0.1\"，最后执行 systemctl daemon-reload 和 systemctl restart docker。"
+          ],
+          "sources": [
+            {
+              "label": "Microsoft 官方 WSL 高级网络设置（mirrored 模式）",
+              "url": "https://learn.microsoft.com/zh-cn/windows/wsl/wsl-config"
+            },
+            {
+              "label": "Docker Daemon 官方 systemd 代理配置文档",
+              "url": "https://docs.docker.com/engine/daemon/proxy/"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "配过一次全局 git config http.proxy 后换了客户端端口导致拉代码全报错怎么清干净？",
+          "answer": "在终端运行 git config --global --show-origin --get-regexp http.* 查看所有残留代理项所在文件，再用 git config --global --unset 对应键名即可一键清空。",
+          "sources": [
+            {
+              "label": "Git 官方配置手册",
+              "url": "https://git-scm.com/docs/git-config"
+            }
+          ]
+        },
+        {
+          "question": "开启客户端 TUN 模式时 WSL2 忽然没网了怎么解决？",
+          "answer": "传统 NAT 模式下的 WSL2 网桥常与桌面 TUN 路由表冲突。按本页方法在 .wslconfig 启用 networkingMode=mirrored 与 dnsTunneling=true 后重启 WSL 即可彻底消除冲突。",
+          "sources": [
+            {
+              "label": "Microsoft 官方 WSL 高级网络设置",
+              "url": "https://learn.microsoft.com/zh-cn/windows/wsl/wsl-config"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "解决开了客户端浏览器能翻墙，但终端 git clone 超时、WSL2 连不上外网、Docker 拉镜像卡死与 Cursor 代码补全断连的四套标准配置。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "为什么浏览器早通了，终端命令行还是死活连不上 GitHub",
+          "Git（HTTPS 与 SSH）、终端临时环境变量与 Cursor 配置",
+          "Windows 11 WSL2 镜像网络模式与 Linux Docker 守护进程代理"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Git 官方 http.proxy 配置文档",
+            "url": "https://git-scm.com/docs/git-config#Documentation/git-config.txt-httpproxy"
+          },
+          {
+            "label": "Clash Verge Rev 官方文档",
+            "url": "https://clash-verge-rev.github.io/"
+          },
+          {
+            "label": "GitHub 官方通过 HTTPS 443 端口使用 SSH 指南",
+            "url": "https://docs.github.com/zh/authentication/troubleshooting-ssh/using-ssh-over-the-https-port"
+          },
+          {
+            "label": "VS Code 网络与代理设置文档",
+            "url": "https://code.visualstudio.com/docs/setup/network"
+          },
+          {
+            "label": "Microsoft 官方 WSL 高级网络设置（mirrored 模式）",
+            "url": "https://learn.microsoft.com/zh-cn/windows/wsl/wsl-config"
+          },
+          {
+            "label": "Docker Daemon 官方 systemd 代理配置文档",
+            "url": "https://docs.docker.com/engine/daemon/proxy/"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "为什么浏览器早通了，终端命令行还是死活连不上 GitHub",
+              "action": "这是几乎每个程序员都踩过的坑：桌面客户端默认勾的「系统代理」只写入了操作系统的图形界面代理注册表，浏览器会读它，但 PowerShell、CMD、macOS Zsh 终端、Git 的 SSH 通道、WSL2 虚拟机以及后台运行在 systemd 里的 Docker 守护进程默认全部无视系统图形界面代理！",
+              "output": "最快懒人通解：如果在本机桌面直接开启客户端的 TUN 模式（并开启服务模式），绝大多数本机终端与 Git SSH 请求会被虚拟网卡直接接管；若不想常开 TUN，按下面各工具原生命令配置最干净稳妥。"
+            },
+            {
+              "when": "Git（HTTPS 与 SSH）、终端临时环境变量与 Cursor 配置",
+              "action": "复制对应命令把端口号改成你本机客户端端口即可生效：",
+              "output": "当前终端窗口临时走代理（关窗自动失效，不留隐患）：macOS / Linux 输入 export https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 all_proxy=socks5://127.0.0.1:7897；Windows PowerShell 输入 $env:HTTP_PROXY=\"http://127.0.0.1:7897\"; $env:HTTPS_PROXY=\"http://127.0.0.1:7897\"。跑 curl -I https://github.com 返回 200 即通。"
+            },
+            {
+              "when": "Windows 11 WSL2 镜像网络模式与 Linux Docker 守护进程代理",
+              "action": "老教程还在教写脚本抓宿主机虚拟网卡 IP，Windows 11 22H2 及以上早就有官方原生镜像网络方案了：",
+              "output": "WSL2 一步接通宿主机代理：在 Windows 用户目录（C:\\Users\\你的用户名\\.wslconfig）写入 [wsl2] 下 networkingMode=mirrored、dnsTunneling=true、autoProxy=true，然后在 PowerShell 执行 wsl --shutdown 重启 WSL，Linux 子系统直接零配置共享宿主机的 127.0.0.1 代理端口。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "为什么浏览器早通了，终端命令行还是死活连不上 GitHub",
+            "Git（HTTPS 与 SSH）、终端临时环境变量与 Cursor 配置",
+            "Windows 11 WSL2 镜像网络模式与 Linux Docker 守护进程代理"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "ai-chatgpt-claude-network-guide",
+      "title": "ChatGPT 打不开、Claude 封号与地区不支持的网络防风控指南",
+      "short_title": "ChatGPT 与 Claude 防封网络指南",
+      "summary": "解析海外 AI 平台地区限制、机房 IP 降智与高频跳节点封号机制，教你用固定规则组分流锁定专属干净出口。",
+      "keywords": [
+        "Claude封号",
+        "ChatGPT打不开",
+        "Gemini地区不支持",
+        "AI分流规则",
+        "ChatGPT降智",
+        "ChatGPT",
+        "Claude",
+        "Gemini"
+      ],
+      "items": [
+        "clash-verge-rev",
+        "shadowrocket",
+        "sing-box",
+        "cloudflare-warp"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "为什么你一登 Claude 就秒封、开 ChatGPT 老提示地区不支持或触发降智",
+          "paragraphs": [
+            "海外大模型平台（特别是 Anthropic Claude、OpenAI ChatGPT 与 Google Gemini）的风控远比视频网站严苛，它们同时盯死三项网络指标：出口 IP 所在国家是否在官方支持列表内（例如香港、澳门节点被全部主流海外大模型明确列入不支持地区！）、IP 所属自治系统是不是万人共用的廉价机房黑名单，以及同一个账号是不是上午还在日本、下午突然跳到新加坡、晚上又跳去美国。",
+            "只要你在客户端里开着「自动测速选最快节点（URL-Test）」，后台每隔五分钟自动帮你切一次国家，在 AI 平台风控系统眼里这就是典型的被盗号或共享号特征，轻则弹出繁琐验证、关闭深度推理能力，重则当场封禁账号退费。"
+          ],
+          "bullets": [
+            "第一条保命规矩：绝对不要把香港（HK）、澳门、俄罗斯等节点分给任何海外 AI 域名。",
+            "第二条保命规矩：给 AI 单独建一个手动固定的策略组（Select），永远锁死同一国家甚至同一条高纯净度美国、日本、台湾或新加坡节点，绝不挂进自动测速轮询组。"
+          ],
+          "sources": [
+            {
+              "label": "OpenAI 官方支持国家与地区列表",
+              "url": "https://platform.openai.com/docs/supported-countries"
+            },
+            {
+              "label": "Anthropic Claude 官方支持国家与地区列表",
+              "url": "https://www.anthropic.com/supported-countries"
+            }
+          ]
+        },
+        {
+          "heading": "三步配好 AI 专属固定分流与干净链式出口",
+          "paragraphs": [
+            "不管你用的是桌面 Clash Verge Rev、手机 Shadowrocket 还是路由端 OpenClash，按下面三步锁死路由后再登录："
+          ],
+          "bullets": [
+            "第一步加载专门的 AI 域名规则集：引用 Sukka 或 MetaCubeX 维护的 AI 规则集（涵盖 openai.com、chatgpt.com、oaistatic.com、oaiusercontent.com、claude.ai、anthropic.com、gemini.google.com、generativelanguage.googleapis.com 等全套静态资源与鉴权子域，漏掉静态资源子域同样会暴露港台或直连地区）。",
+            "第二步过一遍本机泄露自检：打开本站《IP 纯净度与泄露自检》页跑一次测试，确认没有 IPv6 直连抢跑、没有 WebRTC 暴露本地宽带且浏览器语言时区不冲突。",
+            "第三步升级出口信誉：如果是自建 VPS 机房 IP 被拒，在服务端或客户端为 AI 分流组单独挂载一条静态住宅 ISP 代理或 Cloudflare WARP 链式出口，保持出口地址长期恒定。"
+          ],
+          "sources": [
+            {
+              "label": "Sukka AI 域名分流规则集项目",
+              "url": "https://github.com/SukkaW/Surge"
+            },
+            {
+              "label": "本站零留存 IP 与泄露实时自检工具",
+              "url": "https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "节点明明已经选了美国，为什么打开 Google Gemini 还是提示当前国家不支持？",
+          "answer": "Google 会结合账号历史归属地、IPv6 泄露以及 Google 位置缓存综合判定。先确认关闭或接管了本机 IPv6，在无痕窗口访问 google.com/ncr 观察底部显示地区；若仅该老谷歌号受限，多半是账号关联地区仍锁在不开放区域。",
+          "sources": [
+            {
+              "label": "本站分流规则格式与命中验证指南",
+              "url": "https://fanqiang.guide/guides/ruleset-formats.html"
+            }
+          ]
+        },
+        {
+          "question": "苹果手机上用官方 ChatGPT App 总是报错连不上服务器怎么排查？",
+          "answer": "官方 iOS 客户端强依赖 Apple 设备完整性校验（DeviceCheck）与特定鉴权域名。请确保手机系统版本满足商店最低要求、使用正版美区商店下载的原版 App，并将 apple.com 相关推送鉴权与全部 OpenAI 规则域名走同一稳定美日节点。",
+          "sources": [
+            {
+              "label": "OpenAI 官方支持国家与地区列表",
+              "url": "https://platform.openai.com/docs/supported-countries"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "解析海外 AI 平台地区限制、机房 IP 降智与高频跳节点封号机制，教你用固定规则组分流锁定专属干净出口。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "为什么你一登 Claude 就秒封、开 ChatGPT 老提示地区不支持或触发降智",
+          "三步配好 AI 专属固定分流与干净链式出口"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "OpenAI 官方支持国家与地区列表",
+            "url": "https://platform.openai.com/docs/supported-countries"
+          },
+          {
+            "label": "Anthropic Claude 官方支持国家与地区列表",
+            "url": "https://www.anthropic.com/supported-countries"
+          },
+          {
+            "label": "Sukka AI 域名分流规则集项目",
+            "url": "https://github.com/SukkaW/Surge"
+          },
+          {
+            "label": "本站零留存 IP 与泄露实时自检工具",
+            "url": "https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "为什么你一登 Claude 就秒封、开 ChatGPT 老提示地区不支持或触发降智",
+              "action": "海外大模型平台（特别是 Anthropic Claude、OpenAI ChatGPT 与 Google Gemini）的风控远比视频网站严苛，它们同时盯死三项网络指标：出口 IP 所在国家是否在官方支持列表内（例如香港、澳门节点被全部主流海外大模型明确列入不支持地区！）、IP 所属自治系统是不是万人共用的廉价机房黑名单，以及同一个账号是不是上午还在日本、下午突然跳到新加坡、晚上又跳去美国。",
+              "output": "第一条保命规矩：绝对不要把香港（HK）、澳门、俄罗斯等节点分给任何海外 AI 域名。"
+            },
+            {
+              "when": "三步配好 AI 专属固定分流与干净链式出口",
+              "action": "不管你用的是桌面 Clash Verge Rev、手机 Shadowrocket 还是路由端 OpenClash，按下面三步锁死路由后再登录：",
+              "output": "第一步加载专门的 AI 域名规则集：引用 Sukka 或 MetaCubeX 维护的 AI 规则集（涵盖 openai.com、chatgpt.com、oaistatic.com、oaiusercontent.com、claude.ai、anthropic.com、gemini.google.com、generativelanguage.googleapis.com 等全套静态资源与鉴权子域，漏掉静态资源子域同样会暴露港台或直连地区）。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "为什么你一登 Claude 就秒封、开 ChatGPT 老提示地区不支持或触发降智",
+            "三步配好 AI 专属固定分流与干净链式出口"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "telegram-proxy-login-fix",
+      "title": "Telegram 一直连接中、收不到验证码的 SOCKS5 与 TUN 配置解法",
+      "short_title": "Telegram 连不上与收码排障",
+      "summary": "秒解电脑与手机 Telegram 开了梯子依然一直 Connecting 转圈，详解软件内置 SOCKS5 本地代理端口填写与国内加 86 手机号收不到短信验证码的官方机制。",
+      "keywords": [
+        "Telegram收不到验证码",
+        "Telegram连不上",
+        "电报一直连接中",
+        "Telegram代理设置",
+        "电报SOCKS5",
+        "Telegram",
+        "电报连接中",
+        "收不到验证码"
+      ],
+      "items": [
+        "clash-verge-rev",
+        "v2rayn",
+        "shadowrocket"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "问题一：为什么网页都能打开 YouTube 了，Telegram 还在左下角一直转圈 Connecting",
+          "paragraphs": [
+            "因为 Telegram 桌面版与客户端使用的是自研 MTProto 二进制长连接协议，默认压根不走操作系统的 HTTP 系统代理！只开客户端的「系统代理」开关，Telegram 的流量依然在裸连尝试直通海外数据中心，当然百分百转圈超时。",
+            "修好它只需要三十秒，下面两种办法任选一种："
+          ],
+          "bullets": [
+            "办法 A（最稳、最省电）：在 Telegram 内部填本地 SOCKS5 代理。点开 Telegram 设置进 Advanced（高级）点 Connection type（连接类型），选 Use custom proxy -> Add proxy -> 勾选 SOCKS5，Server 填 127.0.0.1，Port 填你本机代理软件的本地端口（Clash Verge Rev 填 7897，旧 Clash 填 7890，v2rayN 填本地 SOCKS 端口如 10808），用户名密码留空直接点 Save，左下角一秒变 Connected！",
+            "办法 B：不想改应用内设置，直接把代理客户端的 TUN（虚拟网卡）模式打开；或确保你的分流规则集包含了完整的 Telegram IP-CIDR 段（电报大量连接直接连 IP 而不查域名，只配域名规则必然漏流量！）。"
+          ],
+          "sources": [
+            {
+              "label": "Sukka Telegram IP 段与规则集",
+              "url": "https://github.com/SukkaW/Surge"
+            },
+            {
+              "label": "Mihomo 规则集匹配行为说明",
+              "url": "https://wiki.metacubex.one/config/rule-providers/"
+            }
+          ]
+        },
+        {
+          "heading": "问题二：新注册或重登 Telegram 时，加 86 手机号死活收不到短信验证码怎么办",
+          "paragraphs": [
+            "先分清你是「老号换设备登录」还是「全新手机号第一次注册」，两者的机制完全不同："
+          ],
+          "bullets": [
+            "情况 1（老号登录）：只要你的账号在任意一台旧手机、iPad 或电脑上还登着，Telegram 绝对不会优先发手机短信，而是把 5 位登录验证码直接发到了旧设备 Telegram 聊天列表顶部的官方通知号里！去旧设备点开一看就有了。",
+            "情况 2（只有一台手机重装或全新注册）：必须使用从苹果 App Store 或 Google Play 官方商店下载的手机原版 Telegram 官方客户端发起请求（第三方改版客户端与电脑桌面版均被官方禁止触发新号免费注册短信！）。同时检查手机短信拦截箱是否把境外长号码国际短信当垃圾短信静默拦了，并在运营商官方 App 确认已免费开通「国际及港澳台短信接收」功能（许多省市手机号默认关闭国际来信防诈开关）。",
+            "防丢号必做：一旦登上去，第一时间在「隐私与安全」里绑定自己的常用救援邮箱（Login Email）并开启两步验证密码，以后哪怕换手机也能直接用邮箱秒收验证码，再也不用求运营商短信通道。"
+          ],
+          "sources": [
+            {
+              "label": "Telegram 官方登录与验证码排障 FAQ",
+              "url": "https://telegram.org/faq#login-and-sms"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "在手机上用了别人群里发的免费 MTProto 代理链接安全吗？",
+          "answer": "端到端加密聊天内容不会被解密，但免费第三方 MTProto 代理运营者可以在你聊天列表顶部强制置顶插入推广频道（Sponsored Channel），且随时会失效。既然手机里已经有自己的代理客户端，直接开全局 VPN 隧道并关掉内置第三方 MTProto 最干净。",
+          "sources": [
+            {
+              "label": "Telegram 官方 FAQ",
+              "url": "https://telegram.org/faq"
+            }
+          ]
+        },
+        {
+          "question": "为什么 Telegram 文字消息秒发，但加载群视频和图片特别慢？",
+          "answer": "不同频道媒体文件分布在全球 5 个不同数据中心（DC1 至 DC5，如迈阿密、阿姆斯特丹、新加坡）。在你的代理分流规则里为各 DC 对应的 IP-CIDR 段分配地理位置对口的低延迟节点即可显著提速。",
+          "sources": [
+            {
+              "label": "Sukka Telegram IP 段与规则集",
+              "url": "https://github.com/SukkaW/Surge"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "秒解电脑与手机 Telegram 开了梯子依然一直 Connecting 转圈，详解软件内置 SOCKS5 本地代理端口填写与国内加 86 手机号收不到短信验证码的官方机制。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "问题一：为什么网页都能打开 YouTube 了，Telegram 还在左下角一直转圈 Connecting",
+          "问题二：新注册或重登 Telegram 时，加 86 手机号死活收不到短信验证码怎么办"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Sukka Telegram IP 段与规则集",
+            "url": "https://github.com/SukkaW/Surge"
+          },
+          {
+            "label": "Mihomo 规则集匹配行为说明",
+            "url": "https://wiki.metacubex.one/config/rule-providers/"
+          },
+          {
+            "label": "Telegram 官方登录与验证码排障 FAQ",
+            "url": "https://telegram.org/faq#login-and-sms"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "问题一：为什么网页都能打开 YouTube 了，Telegram 还在左下角一直转圈 Connecting",
+              "action": "因为 Telegram 桌面版与客户端使用的是自研 MTProto 二进制长连接协议，默认压根不走操作系统的 HTTP 系统代理！只开客户端的「系统代理」开关，Telegram 的流量依然在裸连尝试直通海外数据中心，当然百分百转圈超时。",
+              "output": "办法 A（最稳、最省电）：在 Telegram 内部填本地 SOCKS5 代理。点开 Telegram 设置进 Advanced（高级）点 Connection type（连接类型），选 Use custom proxy -> Add proxy -> 勾选 SOCKS5，Server 填 127.0.0.1，Port 填你本机代理软件的本地端口（Clash Verge Rev 填 7897，旧 Clash 填 7890，v2rayN 填本地 SOCKS 端口如 10808），用户名密码留空直接点 Save，左下角一秒变 Connected！"
+            },
+            {
+              "when": "问题二：新注册或重登 Telegram 时，加 86 手机号死活收不到短信验证码怎么办",
+              "action": "先分清你是「老号换设备登录」还是「全新手机号第一次注册」，两者的机制完全不同：",
+              "output": "情况 1（老号登录）：只要你的账号在任意一台旧手机、iPad 或电脑上还登着，Telegram 绝对不会优先发手机短信，而是把 5 位登录验证码直接发到了旧设备 Telegram 聊天列表顶部的官方通知号里！去旧设备点开一看就有了。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "问题一：为什么网页都能打开 YouTube 了，Telegram 还在左下角一直转圈 Connecting",
+            "问题二：新注册或重登 Telegram 时，加 86 手机号死活收不到短信验证码怎么办"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tiktok-network-region-fix",
+      "title": "TikTok 黑屏、无网络连接与锁区问题的分流规则排障指南",
+      "short_title": "TikTok 黑屏与无网络排障",
+      "summary": "拆解 TikTok 检测运营商 SIM 卡国家码（MCC）与分流域名漏配机制，合规排障无网络连接报错与跨区切流方法。",
+      "keywords": [
+        "TikTok无网络连接",
+        "TikTok黑屏",
+        "TikTok分流规则",
+        "TikTok锁区",
+        "TikTok网页版",
+        "TikTok",
+        "黑屏"
+      ],
+      "items": [
+        "shadowrocket",
+        "stash",
+        "flclash",
+        "sing-box"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "为什么明明挂了美国或日本节点，打开 TikTok 依然黑屏提示无网络连接",
+          "paragraphs": [
+            "跟普通海外应用只看出口 IP 不同，TikTok 手机客户端启动时第一件事是读取手机卡槽里物理 SIM 卡的移动国家码（MCC，中国大陆三家运营商为 460）。只要检测到 460 编码，客户端直接在本地触发区域锁死，返回「无网络连接（No network connection）」假报错，连网络包都不往外发。",
+            "此外，如果你用桌面浏览器看网页版或已处理卡槽环境仍打不开，九成是因为你的代理分流规则太旧，漏掉了字节海外 CDN 与 API 鉴权域名（如 byteoversea.com、tik-tokapi.com、musical.ly、ttwstatic.com），导致一半请求走了直连或香港节点（TikTok 已停止香港地区服务，走香港节点同样无法正常加载！）。"
+          ],
+          "bullets": [
+            "电脑端零折腾直看：桌面浏览器直接打开 tiktok.com，只需把 TikTok 完整域名规则集指派给非香港的纯净节点（如美、日、台、新），无需任何额外插件秒刷。",
+            "移动端卡槽原则：专门用来运营海外账号的备用测试机建议物理拔出大陆 SIM 卡（仅连 Wi-Fi 使用），把系统地区与语言对齐目标市场，关闭定位权限后再首次安装打开官方原版 App。"
+          ],
+          "sources": [
+            {
+              "label": "Sukka TikTok 完整分流规则集",
+              "url": "https://github.com/SukkaW/Surge"
+            },
+            {
+              "label": "MetaCubeX TikTok GEOSITE 规则库",
+              "url": "https://github.com/MetaCubeX/meta-rules-dat"
+            }
+          ]
+        },
+        {
+          "heading": "运营账号必看的出口纯净度与固定地区纪律",
+          "paragraphs": [
+            "如果只是自己刷视频娱乐，普通共享机场的美日节点配齐规则集就够了；但如果你是做跨境带货或创作者账号，千万避开下面三个直接触发零播放限流的操作："
+          ],
+          "bullets": [
+            "严禁频繁横跳国家：今天挂美西、明天切日本，账号权重池会立刻异常。",
+            "严禁多人混用廉价黑名单机房 IP 发作品：发帖账号务必通过链式代理固定独享目标国原生 ISP 出口，并在本站《IP 纯净度与泄露自检》页确认无 IPv6 与 DNS 泄露。",
+            "不要安装来路不明的「破解免拔卡修改版 APK / IPA」：第三方注入版客户端极易被官方签名校验识别封号，甚至盗取你绑定的跨境店铺登录态。"
+          ],
+          "sources": [
+            {
+              "label": "本站 IP 纯净度与泄露自检指南",
+              "url": "https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html"
+            },
+            {
+              "label": "本站分流规则格式与命中验证指南",
+              "url": "https://fanqiang.guide/guides/ruleset-formats.html"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "为什么节点切到台湾或日本能刷视频，切到香港节点 TikTok 就加载不出来？",
+          "answer": "TikTok 官方早已退出中国香港市场，识别到香港出口 IP 会停止提供内容流。请在客户端策略组中把 TikTok 规则固定指向日本、新加坡、台湾或欧美节点。",
+          "sources": [
+            {
+              "label": "MetaCubeX TikTok GEOSITE 规则库",
+              "url": "https://github.com/MetaCubeX/meta-rules-dat"
+            }
+          ]
+        },
+        {
+          "question": "不拔手机卡在 iPhone 上用重写解密（MITM）解锁 TikTok 还推荐吗？",
+          "answer": "新版 TikTok 客户端普遍启用了证书固定（SSL Pinning）与更复杂的二进制协议，旧式 MITM 重写经常失效且增加后台耗电。刷内容直接用网页版或准备一台无卡备用机跑原生环境稳得多。",
+          "sources": [
+            {
+              "label": "Sukka 规则与脚本说明",
+              "url": "https://github.com/SukkaW/Surge"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "拆解 TikTok 检测运营商 SIM 卡国家码（MCC）与分流域名漏配机制，合规排障无网络连接报错与跨区切流方法。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "为什么明明挂了美国或日本节点，打开 TikTok 依然黑屏提示无网络连接",
+          "运营账号必看的出口纯净度与固定地区纪律"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Sukka TikTok 完整分流规则集",
+            "url": "https://github.com/SukkaW/Surge"
+          },
+          {
+            "label": "MetaCubeX TikTok GEOSITE 规则库",
+            "url": "https://github.com/MetaCubeX/meta-rules-dat"
+          },
+          {
+            "label": "本站 IP 纯净度与泄露自检指南",
+            "url": "https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html"
+          },
+          {
+            "label": "本站分流规则格式与命中验证指南",
+            "url": "https://fanqiang.guide/guides/ruleset-formats.html"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "为什么明明挂了美国或日本节点，打开 TikTok 依然黑屏提示无网络连接",
+              "action": "跟普通海外应用只看出口 IP 不同，TikTok 手机客户端启动时第一件事是读取手机卡槽里物理 SIM 卡的移动国家码（MCC，中国大陆三家运营商为 460）。只要检测到 460 编码，客户端直接在本地触发区域锁死，返回「无网络连接（No network connection）」假报错，连网络包都不往外发。",
+              "output": "电脑端零折腾直看：桌面浏览器直接打开 tiktok.com，只需把 TikTok 完整域名规则集指派给非香港的纯净节点（如美、日、台、新），无需任何额外插件秒刷。"
+            },
+            {
+              "when": "运营账号必看的出口纯净度与固定地区纪律",
+              "action": "如果只是自己刷视频娱乐，普通共享机场的美日节点配齐规则集就够了；但如果你是做跨境带货或创作者账号，千万避开下面三个直接触发零播放限流的操作：",
+              "output": "严禁频繁横跳国家：今天挂美西、明天切日本，账号权重池会立刻异常。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "为什么明明挂了美国或日本节点，打开 TikTok 依然黑屏提示无网络连接",
+            "运营账号必看的出口纯净度与固定地区纪律"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "openwrt-nikki-openclash-passwall",
+      "title": "OpenWrt 软路由插件怎么选：Nikki（MihomoTProxy）、OpenClash 与 PassWall2 对比",
+      "short_title": "Nikki、OpenClash 与 PassWall2 对比",
+      "summary": "针对 2026 年 OpenWrt 23.05 与 24.10 nftables 新内核环境，横向对比新晋热门插件 Nikki 与老牌 OpenClash、PassWall2 的内存占用和适用硬件。",
+      "keywords": [
+        "Nikki",
+        "MihomoTProxy",
+        "OpenClash对比PassWall",
+        "软路由插件",
+        "OpenWrt nftables",
+        "软路由对比",
+        "PassWall2"
+      ],
+      "items": [
+        "nikki",
+        "openclash",
+        "passwall2",
+        "passwall",
+        "mihomo"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "为什么近年软路由圈大量玩家从 OpenClash 转投 Nikki",
+          "paragraphs": [
+            "随着主线 OpenWrt 22.03、23.05 到 24.10 全面采用 fw4（nftables）取代旧时代 iptables，老牌插件为了兼容历史包袱界面越来越庞大。原名 OpenWrt-mihomo（MihomoTProxy）的项目正式更名为 Nikki 后，凭借纯正的原生 nftables 透明代理实现、清爽无冗余的 LuCI 界面和极快的启动速度，迅速成了新固件装机主力。"
+          ],
+          "table": {
+            "columns": [
+              "OpenWrt 插件",
+              "底层核心",
+              "硬件资源要求",
+              "最适合的路由器与人群"
+            ],
+            "rows": [
+              [
+                "Nikki（原 MihomoTProxy）",
+                "Mihomo 单核专注",
+                "要求 OpenWrt 22.03+（fw4 nftables），内存 256MB 起即可流畅跑",
+                "刷了新版主线或 ImmortalWrt 固件、想要极简稳定 Clash 规则分流的用户"
+              ],
+              [
+                "OpenClash",
+                "Mihomo",
+                "功能巨细靡遗，覆写面板最全，建议 512MB 以上内存与充足闪存",
+                "N100 软路由或大内存硬路由、重度依赖图形化覆写微调的老玩家"
+              ],
+              [
+                "PassWall / PassWall2",
+                "sing-box + Xray 多核调度",
+                "按单节点协议灵活混排，PassWall2 原生基于域流分流逻辑清晰",
+                "手握多种自建协议单节点、不爱折腾长篇 YAML 模板的用户"
+              ]
+            ]
+          },
+          "bullets": [
+            "铁律警告：同一台 OpenWrt 路由器上可以安装多个插件备份，但同一时刻绝对只能勾选启用（Enable）其中一个！两个透明代理同时抢劫持 nftables 转发链和 53 端口 DNS，百分百导致全家断网死循环。"
+          ],
+          "sources": [
+            {
+              "label": "Nikki（OpenWrt-nikki）官方仓库",
+              "url": "https://github.com/Nikki-org/OpenWrt-nikki"
+            },
+            {
+              "label": "OpenClash 官方仓库",
+              "url": "https://github.com/vernesong/OpenClash"
+            },
+            {
+              "label": "PassWall2 官方仓库",
+              "url": "https://github.com/xiaorouji/openwrt-passwall2"
+            }
+          ]
+        },
+        {
+          "heading": "装插件前必查的三项固件参数与救砖保险",
+          "paragraphs": [
+            "SSH 连进路由器或看系统状态页，花一分钟核对清楚再装包，能省掉 99% 的变砖重刷麻烦："
+          ],
+          "bullets": [
+            "第一查固件包管理器格式：OpenWrt 24.10 及之前主流用 opkg（.ipk 包），最新快照分支开始切向 apk（.apk 包），Nikki 官方发布页同时提供两种包脚本，按实际系统选择。",
+            "第二查 CPU 架构与剩余空间：运行 uname -m 与 opkg print-architecture 确认是 x86_64 还是 aarch64_cortex-a53，运行 df -h /overlay 确认剩余可写空间大于 60MB（硬路由闪存太小时核心别塞进闪存，或选精简规则集）。",
+            "第三留直连后门：修改任何透明代理与 DHCP 网关设置前，确认知道路由器 LAN 口管理 IP，遇到 DNS 死锁时给电脑手动配静态 IP 即可进后台一键停掉插件恢复全家网络。"
+          ],
+          "sources": [
+            {
+              "label": "Nikki 官方 Wiki 安装说明",
+              "url": "https://github.com/Nikki-org/OpenWrt-nikki/wiki"
+            },
+            {
+              "label": "本站 OpenWrt 路由器基础指南",
+              "url": "https://fanqiang.guide/guides/openwrt-tools.html"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "旧版 OpenWrt 19.07 或基于 fw3 iptables 的老固件能装 Nikki 吗？",
+          "answer": "不能。Nikki 专门面向搭载 firewall4（nftables）的现代 OpenWrt 22.03 及以上版本设计；老旧 fw3 固件请继续使用对应版本的 PassWall 或升级到新版 ImmortalWrt。",
+          "sources": [
+            {
+              "label": "Nikki 官方仓库说明",
+              "url": "https://github.com/Nikki-org/OpenWrt-nikki"
+            }
+          ]
+        },
+        {
+          "question": "软路由开启透明代理后国内玩游戏延迟变高或银行 App 加载慢怎么优化？",
+          "answer": "在插件的访问控制或绕行设置中开启大陆白名单（China IP 绕行内核直连），并对只打国服的主机设备 MAC 地址设为不走代理直通，避免所有国内连接白绕一圈用户态核心。",
+          "sources": [
+            {
+              "label": "Nikki 官方仓库说明",
+              "url": "https://github.com/Nikki-org/OpenWrt-nikki"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "针对 2026 年 OpenWrt 23.05 与 24.10 nftables 新内核环境，横向对比新晋热门插件 Nikki 与老牌 OpenClash、PassWall2 的内存占用和适用硬件。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "为什么近年软路由圈大量玩家从 OpenClash 转投 Nikki",
+          "装插件前必查的三项固件参数与救砖保险"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Nikki（OpenWrt-nikki）官方仓库",
+            "url": "https://github.com/Nikki-org/OpenWrt-nikki"
+          },
+          {
+            "label": "OpenClash 官方仓库",
+            "url": "https://github.com/vernesong/OpenClash"
+          },
+          {
+            "label": "PassWall2 官方仓库",
+            "url": "https://github.com/xiaorouji/openwrt-passwall2"
+          },
+          {
+            "label": "Nikki 官方 Wiki 安装说明",
+            "url": "https://github.com/Nikki-org/OpenWrt-nikki/wiki"
+          },
+          {
+            "label": "本站 OpenWrt 路由器基础指南",
+            "url": "https://fanqiang.guide/guides/openwrt-tools.html"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "为什么近年软路由圈大量玩家从 OpenClash 转投 Nikki",
+              "action": "随着主线 OpenWrt 22.03、23.05 到 24.10 全面采用 fw4（nftables）取代旧时代 iptables，老牌插件为了兼容历史包袱界面越来越庞大。原名 OpenWrt-mihomo（MihomoTProxy）的项目正式更名为 Nikki 后，凭借纯正的原生 nftables 透明代理实现、清爽无冗余的 LuCI 界面和极快的启动速度，迅速成了新固件装机主力。",
+              "output": "铁律警告：同一台 OpenWrt 路由器上可以安装多个插件备份，但同一时刻绝对只能勾选启用（Enable）其中一个！两个透明代理同时抢劫持 nftables 转发链和 53 端口 DNS，百分百导致全家断网死循环。"
+            },
+            {
+              "when": "装插件前必查的三项固件参数与救砖保险",
+              "action": "SSH 连进路由器或看系统状态页，花一分钟核对清楚再装包，能省掉 99% 的变砖重刷麻烦：",
+              "output": "第一查固件包管理器格式：OpenWrt 24.10 及之前主流用 opkg（.ipk 包），最新快照分支开始切向 apk（.apk 包），Nikki 官方发布页同时提供两种包脚本，按实际系统选择。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "为什么近年软路由圈大量玩家从 OpenClash 转投 Nikki",
+            "装插件前必查的三项固件参数与救砖保险"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "soft-router-hardware-selection",
+      "title": "软路由与硬路由科学上网怎么选：N100 小主机、主路由与旁路由避坑指南",
+      "short_title": "软路由与旁路由避坑指南",
+      "summary": "算清千兆宽带跑加密代理所需的真实算力，讲透单臂旁路由为什么容易让全家断网，帮你理性决定买硬路由刷机还是上 x86 软路由。",
+      "keywords": [
+        "软路由",
+        "旁路由",
+        "N100软路由",
+        "家庭科学上网方案",
+        "iStoreOS",
+        "主路由",
+        "单臂旁路由"
+      ],
+      "items": [
+        "openwrt",
+        "immortalwrt",
+        "istoreos",
+        "openclash",
+        "nikki"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "先算需求账：什么人真需要买软路由，什么人纯属花冤枉钱",
+          "paragraphs": [
+            "如果只有你自己的手机和电脑需要查资料看视频，装桌面和手机客户端最稳、出门移动网络也能无缝用，完全没必要折腾路由器。只有当你家同时满足「Apple TV 看流媒体、PS5 / Switch / Steam Deck 联机、智能家居海外语音或全家老小零配置共享」时，把代理下沉到路由层才值回票价。"
+          ],
+          "table": {
+            "columns": [
+              "硬件形态",
+              "典型代表",
+              "加密代理实测水位",
+              "优缺点实话"
+            ],
+            "rows": [
+              [
+                "ARM 硬路由刷开源固件",
+                "红米 AX6000、华硕 AX86U 等",
+                "约 200 至 500 Mbps",
+                "一台包办 Wi-Fi 与转发最省电；但闪存和内存固定，大规则集多了略吃紧"
+              ],
+              [
+                "x86 多网口小主机当主路由",
+                "Intel N100 / N305 2.5G 软路由",
+                "轻松跑满 1000 至 2500 Mbps",
+                "AES 与流处理算力严重过剩，还能跑 Docker 装 Sub-Store；需另接无线 AP 放信号"
+              ],
+              [
+                "盒子或虚拟机做旁路由（透明网关）",
+                "N1 盒子、PVE / 群晖虚拟机",
+                "视宿主机而定",
+                "不改原主路由拨号；但非对称路由极易丢包，旁路由一死机指向它的设备全断网"
+              ]
+            ]
+          },
+          "bullets": [
+            "新手头号忠告：能做「主路由拨号加硬路由纯 AP 模式发射 Wi-Fi」就别搞花里胡哨的全局 DHCP 旁路由！旁路由若一定要用，不要改全家默认网关，只在确实需要出海的 Apple TV 或测试机上手动把网关和 DNS 填成旁路由 IP，互不连坐。"
+          ],
+          "sources": [
+            {
+              "label": "OpenWrt 官方硬件选购指南",
+              "url": "https://openwrt.org/toh/views/toh_available_864"
+            },
+            {
+              "label": "ImmortalWrt 官方仓库",
+              "url": "https://github.com/immortalwrt/immortalwrt"
+            }
+          ]
+        },
+        {
+          "heading": "iStoreOS、ImmortalWrt 与官方原版 OpenWrt 怎么选",
+          "paragraphs": [
+            "硬件到位后选对固件分支能少敲一半命令："
+          ],
+          "bullets": [
+            "纯新手 x86 小主机或支持列表内的设备：iStoreOS 带中文向导与可视化软件商店，磁盘扩容和基础网络向导最直观。",
+            "硬路由刷机或追求干净现代内核：ImmortalWrt 对国内常见路由器芯片、无线驱动与现代代理插件依赖库适配最完善。",
+            "进阶极客：OpenWrt 官方 23.05 / 24.10 原版最纯净，再按需手动添加 Nikki 或 PassWall2 官方软件源。"
+          ],
+          "sources": [
+            {
+              "label": "iStoreOS 官方仓库",
+              "url": "https://github.com/istoreos/istoreos"
+            },
+            {
+              "label": "ImmortalWrt 官方仓库",
+              "url": "https://github.com/immortalwrt/immortalwrt"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "家里配了旁路由后国内网速掉了一半且经常断流是怎么回事？",
+          "answer": "局域网同网段旁路由会产生非对称路由并触发大量 ICMP Redirect 重定向，部分家用主路由硬件加速（NAT Offload）无法正确处理此类状态包。关闭主路由硬件加速或直接让软路由做一级主路由即可根治。",
+          "sources": [
+            {
+              "label": "OpenWrt 官方路由文档",
+              "url": "https://openwrt.org/docs/guide-user/network/routing/start"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "算清千兆宽带跑加密代理所需的真实算力，讲透单臂旁路由为什么容易让全家断网，帮你理性决定买硬路由刷机还是上 x86 软路由。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "先算需求账：什么人真需要买软路由，什么人纯属花冤枉钱",
+          "iStoreOS、ImmortalWrt 与官方原版 OpenWrt 怎么选"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "OpenWrt 官方硬件选购指南",
+            "url": "https://openwrt.org/toh/views/toh_available_864"
+          },
+          {
+            "label": "ImmortalWrt 官方仓库",
+            "url": "https://github.com/immortalwrt/immortalwrt"
+          },
+          {
+            "label": "iStoreOS 官方仓库",
+            "url": "https://github.com/istoreos/istoreos"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "先算需求账：什么人真需要买软路由，什么人纯属花冤枉钱",
+              "action": "如果只有你自己的手机和电脑需要查资料看视频，装桌面和手机客户端最稳、出门移动网络也能无缝用，完全没必要折腾路由器。只有当你家同时满足「Apple TV 看流媒体、PS5 / Switch / Steam Deck 联机、智能家居海外语音或全家老小零配置共享」时，把代理下沉到路由层才值回票价。",
+              "output": "新手头号忠告：能做「主路由拨号加硬路由纯 AP 模式发射 Wi-Fi」就别搞花里胡哨的全局 DHCP 旁路由！旁路由若一定要用，不要改全家默认网关，只在确实需要出海的 Apple TV 或测试机上手动把网关和 DNS 填成旁路由 IP，互不连坐。"
+            },
+            {
+              "when": "iStoreOS、ImmortalWrt 与官方原版 OpenWrt 怎么选",
+              "action": "硬件到位后选对固件分支能少敲一半命令：",
+              "output": "纯新手 x86 小主机或支持列表内的设备：iStoreOS 带中文向导与可视化软件商店，磁盘扩容和基础网络向导最直观。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "先算需求账：什么人真需要买软路由，什么人纯属花冤枉钱",
+            "iStoreOS、ImmortalWrt 与官方原版 OpenWrt 怎么选"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "airport-safety-selection-guide",
+      "title": "机场推荐与便宜梯子怎么挑才不跑路？协议审计、中转线路与隐私安全底线",
+      "short_title": "机场挑选与防跑路防泄密指南",
+      "summary": "本站不卖节点也不接任何机场推广；教你用四条硬指标识破年付跑路盘、分辨直连与专线中转，并守住个人隐私与自建兜底边界。",
+      "keywords": [
+        "机场推荐",
+        "便宜机场",
+        "梯子推荐",
+        "IEPL专线",
+        "机场防跑路",
+        "机场防坑",
+        "专线机场"
+      ],
+      "items": [
+        "clash-verge-rev",
+        "shadowrocket",
+        "sub-store",
+        "sing-box"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "先立规矩：为什么搜「机场推荐」排前几名的榜单千万别全信",
+          "paragraphs": [
+            "搜索引擎与社交平台上九成以上的「2026 便宜好用机场推荐排行榜」本质都是高额返佣推广帖（Affiliate，佣金普遍高达 30% 到 60%）。哪家给的佣金高、催着买两三年套餐，哪家就被吹成神仙专线，等攒够资金池直接关群跑路。",
+            "本站不售卖任何代理服务、不收任何返佣链接。无论你在哪里找节点服务，付款前拿下面四把尺子量一遍，能帮你避开九成坑："
+          ],
+          "bullets": [
+            "付款周期铁律：一律按月付（最多季付）或买不限时按量小流量包做备用！凡是弹窗狂推「双十一三年付骨折价」「永久套餐」的，直接关网页走人。",
+            "看线路架构真假：几块钱一个月的廉价套餐基本是公网直连（晚高峰必炸）或套免费 CDN；中档稳定线路采用国内 BGP 入口中转，高档采用 IEPL / IPLC 内网专线（不过墙、延迟稳，但带宽单价贵，不可能白菜价无限量）。",
+            "看协议栈时代：如果一家服务还在主打老掉牙的无加密或老旧 SSR、不提供 Trojan / VLESS / Hysteria2 / Shadowsocks-2022，说明运维技术停留在五年前。",
+            "用独立脱敏邮箱注册：绝不用绑定真实姓名与国内主力手机号的实名邮箱注册第三方机场，支付优先选不暴露个人证件号的渠道。"
+          ],
+          "sources": [
+            {
+              "label": "本站机场、订阅与节点基础概念说明",
+              "url": "https://fanqiang.guide/guides/airport-subscription-nodes.html"
+            },
+            {
+              "label": "RFC 8446 TLS 1.3 端到端传输安全规范",
+              "url": "https://www.rfc-editor.org/info/rfc8446/"
+            }
+          ]
+        },
+        {
+          "heading": "经过第三方机场节点上网，对方能看到我的银行密码和聊天记录吗？",
+          "paragraphs": [
+            "这是新手最关心也最容易被吓唬的安全问题：现代主流网站与 App（网址带小锁的 HTTPS、TLS 1.3 以及端到端加密聊天）在离开你的手机电脑之前就已经完成了端到端加密。机场服务器能看到的是「你在什么时间访问了哪个目标域名（SNI）以及传了多少流量」，看不到 HTTPS 网页里面的账号密码、表单正文和聊天内容。",
+            "但如果你做跨境店铺多账号防关联、管服务器 SSH 私钥或重度依赖固定独享身份，共享机场一个出口几百人共用极易连坐风控。最稳的黄金组合是：一台自己完全掌控的海外 VPS（装华润服务器助手自维护）当主力独享身份，外加一个按量计费的中转订阅当极端断网时的应急备用救生艇。"
+          ],
+          "bullets": [
+            "严禁安装任何机场强制要求使用的「专属魔改闭源客户端（所谓一键登录器）」！正规服务一律给标准订阅链接，导入你自己从 GitHub 官方下的 Clash Verge Rev、v2rayN 或 Shadowrocket 使用。"
+          ],
+          "sources": [
+            {
+              "label": "本站正版开源客户端下载核对表",
+              "url": "https://fanqiang.guide/guides/client-downloads.html"
+            },
+            {
+              "label": "华润自有 VPS 服务器助手",
+              "url": "https://fanqiang.guide/server/"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "机场要求必须下载他们网盘里的定制版客户端才能登录使用，能装吗？",
+          "answer": "绝对不装。闭源壳客户端拥有读取本机文件、剪贴板乃至安装根证书解密流量的权限，且一旦跑路卸载极难清干净。只选用支持标准通用订阅链接接开源客户端的服务。",
+          "sources": [
+            {
+              "label": "本站正版开源客户端下载核对表",
+              "url": "https://fanqiang.guide/guides/client-downloads.html"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "本站不卖节点也不接任何机场推广；教你用四条硬指标识破年付跑路盘、分辨直连与专线中转，并守住个人隐私与自建兜底边界。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "先立规矩：为什么搜「机场推荐」排前几名的榜单千万别全信",
+          "经过第三方机场节点上网，对方能看到我的银行密码和聊天记录吗？"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "本站机场、订阅与节点基础概念说明",
+            "url": "https://fanqiang.guide/guides/airport-subscription-nodes.html"
+          },
+          {
+            "label": "RFC 8446 TLS 1.3 端到端传输安全规范",
+            "url": "https://www.rfc-editor.org/info/rfc8446/"
+          },
+          {
+            "label": "本站正版开源客户端下载核对表",
+            "url": "https://fanqiang.guide/guides/client-downloads.html"
+          },
+          {
+            "label": "华润自有 VPS 服务器助手",
+            "url": "https://fanqiang.guide/server/"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "先立规矩：为什么搜「机场推荐」排前几名的榜单千万别全信",
+              "action": "搜索引擎与社交平台上九成以上的「2026 便宜好用机场推荐排行榜」本质都是高额返佣推广帖（Affiliate，佣金普遍高达 30% 到 60%）。哪家给的佣金高、催着买两三年套餐，哪家就被吹成神仙专线，等攒够资金池直接关群跑路。",
+              "output": "付款周期铁律：一律按月付（最多季付）或买不限时按量小流量包做备用！凡是弹窗狂推「双十一三年付骨折价」「永久套餐」的，直接关网页走人。"
+            },
+            {
+              "when": "经过第三方机场节点上网，对方能看到我的银行密码和聊天记录吗？",
+              "action": "这是新手最关心也最容易被吓唬的安全问题：现代主流网站与 App（网址带小锁的 HTTPS、TLS 1.3 以及端到端加密聊天）在离开你的手机电脑之前就已经完成了端到端加密。机场服务器能看到的是「你在什么时间访问了哪个目标域名（SNI）以及传了多少流量」，看不到 HTTPS 网页里面的账号密码、表单正文和聊天内容。",
+              "output": "严禁安装任何机场强制要求使用的「专属魔改闭源客户端（所谓一键登录器）」！正规服务一律给标准订阅链接，导入你自己从 GitHub 官方下的 Clash Verge Rev、v2rayN 或 Shadowrocket 使用。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "先立规矩：为什么搜「机场推荐」排前几名的榜单千万别全信",
+            "经过第三方机场节点上网，对方能看到我的银行密码和聊天记录吗？"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "lan-hotspot-share-vpn",
+      "title": "手机热点共享 VPN 与电脑局域网共享代理给 PS5、Switch、电视全攻略",
+      "short_title": "手机热点与局域网共享代理",
+      "summary": "讲清为什么手机开了小火箭开热点下游设备还是直连，手把手教你用电脑开启 Allow LAN 局域网共享代理秒接游戏机、电视与头显。",
+      "keywords": [
+        "局域网共享代理",
+        "手机热点共享VPN",
+        "PS5代理设置",
+        "Switch加速代理",
+        "Allow LAN",
+        "热点共享",
+        "PS5",
+        "Switch"
+      ],
+      "items": [
+        "clash-verge-rev",
+        "v2rayn",
+        "shadowrocket"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "先避大坑：iPhone 和未 Root 安卓手机直接开个人热点，下游设备默认不走 VPN！",
+          "paragraphs": [
+            "很多人用 iPhone 连上小火箭，顺手打开「个人热点」让笔记本、Switch 或 Quest 头显连上来，结果下游设备死活打不开外网。这不是节点坏了，而是苹果 iOS 和原厂 Android 系统的底层硬隔离机制：热点下游流量在内核转发层直接走蜂窝网卡直连出去了，根本不经过手机本机的虚拟 VPN 接口！"
+          ],
+          "bullets": [
+            "未越狱苹果或未 Root 安卓手机想把代理分给旁边设备用：打开 Shadowrocket 进「设置 -> 代理 -> 代理共享 -> 启用共享」，记下页面显示的手机局域网 IP（如 172.20.10.1）和端口（如 1082），然后在连上热点的电脑、PS5 或 Switch Wi-Fi 高级设置里手动填入这个 HTTP 代理地址和端口，立刻就能通！",
+            "验收铁律：手机自己能打开 Google 毫无参考价值，必须在下游设备自己的浏览器或网络测试页里单独测通才算共享成功。"
+          ],
+          "sources": [
+            {
+              "label": "旧手机共享网络的端到端配置与验收方法（本站 DOI 报告）",
+              "url": "https://fanqiang.guide/research/shared-network-validation/"
+            },
+            {
+              "label": "Android 官方网络共享硬件卸载说明",
+              "url": "https://source.android.com/docs/core/data/tethering-offload"
+            }
+          ]
+        },
+        {
+          "heading": "最稳方案：用家里同一 Wi-Fi 下的电脑开启「允许局域网连接」给游戏机和电视加速",
+          "paragraphs": [
+            "没买软路由又想让客厅的 PS5、Switch、Apple TV 或 Meta Quest 满速下载更新，直接借用同一路由器下的 Windows 或 Mac 电脑当临时网关最稳："
+          ],
+          "bullets": [
+            "第一步开电脑局域网监听：在 Clash Verge Rev 设置里打开「允许局域网连接（Allow LAN）」（在 v2rayN 里勾选「允许来自局域网的连接」），查看电脑本机内网 IP（如 192.168.1.100）和端口（如 7897），并在 Windows 防火墙放行客户端核心程序入站连接。",
+            "第二步在 PS5 / Switch 填一行参数：打开游戏机已连 Wi-Fi 的详细设置，代理服务器选「使用」，地址填 192.168.1.100，端口填 7897，保存测速当场起飞；如果需要加速联机 UDP（NAT 类型提升），则需在支持虚网桥接的加速器或软路由上转发。"
+          ],
+          "sources": [
+            {
+              "label": "Clash Verge Rev 局域网连接说明",
+              "url": "https://clash-verge-rev.github.io/"
+            },
+            {
+              "label": "旧手机共享网络的端到端配置与验收方法",
+              "url": "https://fanqiang.guide/research/shared-network-validation/"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "电脑已经勾选了允许局域网连接，为什么手机填上电脑 IP 和端口还是连不上？",
+          "answer": "九成被两道门拦住了：一是 Windows 自带防火墙把当前 Wi-Fi 设成了「公用网络」拦截了局域网入站端口（把网络配置文件改成专用网络或在防火墙放行 mihomo / xray 进程）；二是家用路由器开了「AP 隔离（无线客户端隔离）」，关掉隔离即可。",
+          "sources": [
+            {
+              "label": "Clash Verge Rev Windows 常见问题",
+              "url": "https://clash-verge-rev.github.io/faq/windows.html"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "讲清为什么手机开了小火箭开热点下游设备还是直连，手把手教你用电脑开启 Allow LAN 局域网共享代理秒接游戏机、电视与头显。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "先避大坑：iPhone 和未 Root 安卓手机直接开个人热点，下游设备默认不走 VPN！",
+          "最稳方案：用家里同一 Wi-Fi 下的电脑开启「允许局域网连接」给游戏机和电视加速"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "旧手机共享网络的端到端配置与验收方法（本站 DOI 报告）",
+            "url": "https://fanqiang.guide/research/shared-network-validation/"
+          },
+          {
+            "label": "Android 官方网络共享硬件卸载说明",
+            "url": "https://source.android.com/docs/core/data/tethering-offload"
+          },
+          {
+            "label": "Clash Verge Rev 局域网连接说明",
+            "url": "https://clash-verge-rev.github.io/"
+          },
+          {
+            "label": "旧手机共享网络的端到端配置与验收方法",
+            "url": "https://fanqiang.guide/research/shared-network-validation/"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "先避大坑：iPhone 和未 Root 安卓手机直接开个人热点，下游设备默认不走 VPN！",
+              "action": "很多人用 iPhone 连上小火箭，顺手打开「个人热点」让笔记本、Switch 或 Quest 头显连上来，结果下游设备死活打不开外网。这不是节点坏了，而是苹果 iOS 和原厂 Android 系统的底层硬隔离机制：热点下游流量在内核转发层直接走蜂窝网卡直连出去了，根本不经过手机本机的虚拟 VPN 接口！",
+              "output": "未越狱苹果或未 Root 安卓手机想把代理分给旁边设备用：打开 Shadowrocket 进「设置 -> 代理 -> 代理共享 -> 启用共享」，记下页面显示的手机局域网 IP（如 172.20.10.1）和端口（如 1082），然后在连上热点的电脑、PS5 或 Switch Wi-Fi 高级设置里手动填入这个 HTTP 代理地址和端口，立刻就能通！"
+            },
+            {
+              "when": "最稳方案：用家里同一 Wi-Fi 下的电脑开启「允许局域网连接」给游戏机和电视加速",
+              "action": "没买软路由又想让客厅的 PS5、Switch、Apple TV 或 Meta Quest 满速下载更新，直接借用同一路由器下的 Windows 或 Mac 电脑当临时网关最稳：",
+              "output": "第一步开电脑局域网监听：在 Clash Verge Rev 设置里打开「允许局域网连接（Allow LAN）」（在 v2rayN 里勾选「允许来自局域网的连接」），查看电脑本机内网 IP（如 192.168.1.100）和端口（如 7897），并在 Windows 防火墙放行客户端核心程序入站连接。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "先避大坑：iPhone 和未 Root 安卓手机直接开个人热点，下游设备默认不走 VPN！",
+            "最稳方案：用家里同一 Wi-Fi 下的电脑开启「允许局域网连接」给游戏机和电视加速"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "return-to-china-network-guide",
+      "title": "海外华人与留学生翻墙回国指南：穿梭、自建回国节点与解锁国内音视频版权",
+      "short_title": "海外翻墙回国指南",
+      "summary": "针对海外党看 B 站番剧、听网易云 QQ 音乐、打国服低延迟与刷国内政务网需求，讲清回国分流边界与低成本合规方案。",
+      "keywords": [
+        "翻墙回国",
+        "回国VPN",
+        "海外解锁国内视频",
+        "Tailscale回国",
+        "回国节点",
+        "回国加速器",
+        "留学生回国"
+      ],
+      "items": [
+        "tailscale",
+        "shadowrocket",
+        "clash-verge-rev",
+        "sing-box"
+      ],
+      "published_at": "2026-12-05",
+      "sections": [
+        {
+          "heading": "「翻墙出去」和「翻墙回国」在技术与合规上完全是两套逻辑",
+          "paragraphs": [
+            "在谷歌搜「翻墙」的人群里有相当大比例是身处北美、欧洲、日本、澳洲的留学生和华人，遇到的问题正好反过来：打开网易云音乐全灰无版权、爱优腾与 B 站提示仅限中国大陆地区播放、访问国内学校教务网或地方政务小程序超时。",
+            "千万注意一条高压红线：绝对不要租用国内阿里云、腾讯云等商业云服务器公开搭建面向多人的代理转发服务，国内机房对异常跨境代理协议监管极严，轻则秒封实例清退账号。个人合规自用只走下面两条稳路。"
+          ],
+          "bullets": [
+            "路径一（家里有宽带且带公网或可打洞）：在国内老家路由器、NAS 或低功耗盒子上装好 Tailscale 并设为 Exit Node，你在国外只有看限制版权节目或办国内网银政务时切一下老家节点，走的是自家真实家庭宽带 IP，永不触发风控且零月租。",
+            "路径二（无国内设备条件）：只针对音视频版权检测域名按需开启正规商业回国加速应用，切忌开全局把海外本地工作学习流量绕回国内白白增加两百毫秒延迟。"
+          ],
+          "sources": [
+            {
+              "label": "Tailscale Exit Nodes 官方指南",
+              "url": "https://tailscale.com/kb/1103/exit-nodes"
+            },
+            {
+              "label": "sing-box 路由分流规则文档",
+              "url": "https://sing-box.sagernet.org/configuration/route/"
+            }
+          ]
+        },
+        {
+          "heading": "用规则集实现「仅受限国内音视频走回国、其余海外本地直连」",
+          "paragraphs": [
+            "在海外如果把所有流量一股脑塞进回国通道，你刷本地 Google、Canvas 课程网和 YouTube 都会卡成幻灯片。正确配法是在 Shadowrocket、Surge 或 Clash Verge Rev 里将默认最终策略（FINAL / MATCH）设为 DIRECT（海外本地直连），只把特定的大陆音视频鉴权域名指给你的回国节点。"
+          ],
+          "bullets": [
+            "验证分流是否配对：同时打开 ip.sb（应显示你所在的海外真实本地 IP）和国内视频客户端版权检测页（应正常播放不弹地区提示），两边互不干扰才算合格。"
+          ],
+          "sources": [
+            {
+              "label": "本站分流规则格式与命中验证指南",
+              "url": "https://fanqiang.guide/guides/ruleset-formats.html"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "人在国外用老家宽带挂 Tailscale Exit Node 回国很慢怎么提速？",
+          "answer": "跨国运营商晚高峰对普通 UDP 丢包较高。确认老家宽带光猫已改桥接或开了 UPnP 让 Tailscale 实现 P2P 直连（tailscale status 显示 direct 而非 relay），避开跨洋公共中继即可大幅提速。",
+          "sources": [
+            {
+              "label": "Tailscale 直连与 NAT 穿透说明",
+              "url": "https://tailscale.com/kb/1257/connection-types"
+            }
+          ]
+        }
+      ],
+      "engineering": {
+        "goal": "针对海外党看 B 站番剧、听网易云 QQ 音乐、打国服低延迟与刷国内政务网需求，讲清回国分流边界与低成本合规方案。",
+        "required_inputs": [
+          "当前操作系统、设备型号与已安装的客户端版本",
+          "具体报错现象、目标网站或期望达成的分流效果"
+        ],
+        "checks": [
+          "「翻墙出去」和「翻墙回国」在技术与合规上完全是两套逻辑",
+          "用规则集实现「仅受限国内音视频走回国、其余海外本地直连」"
+        ],
+        "deliverables": [
+          "对应官方第一方来源与适配结论",
+          "分步操作执行记录、前后对比验证证据与回退办法"
+        ],
+        "sources": [
+          {
+            "label": "Tailscale Exit Nodes 官方指南",
+            "url": "https://tailscale.com/kb/1103/exit-nodes"
+          },
+          {
+            "label": "sing-box 路由分流规则文档",
+            "url": "https://sing-box.sagernet.org/configuration/route/"
+          },
+          {
+            "label": "本站分流规则格式与命中验证指南",
+            "url": "https://fanqiang.guide/guides/ruleset-formats.html"
+          }
+        ],
+        "scenario": {
+          "branches": [
+            {
+              "when": "「翻墙出去」和「翻墙回国」在技术与合规上完全是两套逻辑",
+              "action": "在谷歌搜「翻墙」的人群里有相当大比例是身处北美、欧洲、日本、澳洲的留学生和华人，遇到的问题正好反过来：打开网易云音乐全灰无版权、爱优腾与 B 站提示仅限中国大陆地区播放、访问国内学校教务网或地方政务小程序超时。",
+              "output": "路径一（家里有宽带且带公网或可打洞）：在国内老家路由器、NAS 或低功耗盒子上装好 Tailscale 并设为 Exit Node，你在国外只有看限制版权节目或办国内网银政务时切一下老家节点，走的是自家真实家庭宽带 IP，永不触发风控且零月租。"
+            },
+            {
+              "when": "用规则集实现「仅受限国内音视频走回国、其余海外本地直连」",
+              "action": "在海外如果把所有流量一股脑塞进回国通道，你刷本地 Google、Canvas 课程网和 YouTube 都会卡成幻灯片。正确配法是在 Shadowrocket、Surge 或 Clash Verge Rev 里将默认最终策略（FINAL / MATCH）设为 DIRECT（海外本地直连），只把特定的大陆音视频鉴权域名指给你的回国节点。",
+              "output": "验证分流是否配对：同时打开 ip.sb（应显示你所在的海外真实本地 IP）和国内视频客户端版权检测页（应正常播放不弹地区提示），两边互不干扰才算合格。"
+            }
+          ],
+          "output_fields": [
+            "目标设备与当前软件环境",
+            "根因定位与第一方依据",
+            "已执行配置或修复步骤",
+            "实际连通与防泄露复验结果"
+          ],
+          "acceptance": [
+            "「翻墙出去」和「翻墙回国」在技术与合规上完全是两套逻辑",
+            "用规则集实现「仅受限国内音视频走回国、其余海外本地直连」"
           ]
         }
       }

@@ -2,6 +2,7 @@ from pathlib import Path
 import json, html, re, gzip, hashlib, tarfile, runpy, shutil, tempfile, sys
 from product_contract import product_facts, render_checklist, markdown_checklist
 from autosetup_discovery import render_autosetup_callout, autosetup_markdown, CSS_PATH, SCRIPT_PATH
+from leak_and_pure_ilang import LEAK_CHECK_JS, LEAK_CHECK_HTML, LEAK_CHECK_CSS, pure_english_guide_book
 
 B = Path(__file__).resolve().parent
 P = B / 'public'
@@ -33,6 +34,26 @@ GUIDE_SEO_TITLES = {
     'ladder-vpn-proxy': '梯子、VPN 与代理区别：科学上网新手指南',
     'airport-subscription-nodes': '机场、订阅与节点是什么？新手入门指南',
     'router-guide': '路由器科学上网怎么选：OpenWrt 与梅林',
+    'ip-purity-dns-webrtc-check': 'IP 纯净度、DNS 与 WebRTC 泄露实时自检',
+    'tailscale-exit-node': 'Tailscale 异地组网与 Exit Node 出口指南',
+    'cloudflare-warp-guide': 'Cloudflare WARP 与链式代理救脏 IP 指南',
+    'ios-clients-comparison': 'iOS 苹果客户端对比：小火箭、Surge、Loon 与 Stash',
+    'us-apple-id-shadowrocket': '美区 Apple ID 注册充值与购买正版小火箭指南',
+    'flclash-karing-singbox-clients': 'FlClash、Karing、Clash Party 与 sing-box 对比',
+    'clash-for-android-alternatives': 'Clash for Android 停更避坑与安卓替代方案',
+    'proxy-no-internet-fix': '关了梯子上不了网？系统代理残留与 TUN 排障',
+    'macos-damaged-app-fix': 'Mac 提示已损坏无法打开：xattr 放行指南',
+    'vps-3xui-reality-vs-assistant': 'VPS 自建对比：3x-ui、Reality 与 AI 自动运维',
+    'vps-ip-blocked-check-fix': 'VPS IP 被墙与端口被封检测及自动换 IP 指南',
+    'developer-cli-git-docker-proxy': 'Git、GitHub、WSL2、Docker 与 Cursor 代理配置',
+    'ai-chatgpt-claude-network-guide': 'ChatGPT 打不开与 Claude 防封号分流网络指南',
+    'telegram-proxy-login-fix': 'Telegram 一直连接中与收不到验证码修复指南',
+    'tiktok-network-region-fix': 'TikTok 黑屏、无网络连接与分流规则排障指南',
+    'openwrt-nikki-openclash-passwall': 'OpenWrt 插件对比：Nikki、OpenClash 与 PassWall2',
+    'soft-router-hardware-selection': '软路由与旁路由避坑：N100 小主机与固件选择',
+    'airport-safety-selection-guide': '机场挑选防跑路、中转专线辨别与隐私安全底线',
+    'lan-hotspot-share-vpn': '手机热点与电脑局域网共享代理给 PS5 / Switch',
+    'return-to-china-network-guide': '海外华人与留学生翻墙回国及分流解锁指南',
 }
 THEME_LINK = '<link rel="stylesheet" href="/assets/site-theme-v2.0-2026-10-02.css">'
 THEME_SCRIPT = '<script defer src="/assets/site-theme-v2.0-2026-10-02.js"></script>'
@@ -148,7 +169,9 @@ write(SCRIPT_PATH, (B / 'content' / Path(SCRIPT_PATH).name).read_text(encoding='
 # Old cached pages still request the previous entry assets.
 for legacy_asset in ('autosetup-entry-v1.0-2026-11-02.css', 'autosetup-entry-v1.0-2026-11-02.js'):
     write('assets/' + legacy_asset, (B / 'content' / legacy_asset).read_text(encoding='utf-8'))
+css += LEAK_CHECK_CSS
 write('assets/site-v1.3.css', css)
+write('assets/ip-leak-check-v1.0.js', LEAK_CHECK_JS)
 write('assets/site-theme-v2.0-2026-10-02.css', (B / 'content/site-theme-v2.0-2026-10-02.css').read_text(encoding='utf-8'))
 write('assets/site-theme-v2.0-2026-10-02.js', (B / 'content/site-theme-v2.0-2026-10-02.js').read_text(encoding='utf-8'))
 write('assets/home-v2.0-2026-10-02.css', (B / 'content/home-v2.0-2026-10-02.css').read_text(encoding='utf-8'))
@@ -177,6 +200,26 @@ related_slugs = {
     'ruleset-formats': ['proxy-cores','subscription-conversion'],
     'vps-selection': ['proxy-cores','client-downloads'],
     'clash-projects': ['client-downloads','proxy-cores','openwrt-tools','subscription-conversion'],
+    'ip-purity-dns-webrtc-check': ['ai-chatgpt-claude-network-guide','cloudflare-warp-guide','proxy-no-internet-fix','tiktok-network-region-fix'],
+    'tailscale-exit-node': ['return-to-china-network-guide','lan-hotspot-share-vpn','vps-3xui-reality-vs-assistant','proxy-cores'],
+    'cloudflare-warp-guide': ['ip-purity-dns-webrtc-check','ai-chatgpt-claude-network-guide','vps-3xui-reality-vs-assistant','proxy-cores'],
+    'ios-clients-comparison': ['us-apple-id-shadowrocket','shadowrocket-platforms','flclash-karing-singbox-clients','apple-tv-clients'],
+    'us-apple-id-shadowrocket': ['ios-clients-comparison','shadowrocket-platforms','shadowrocket-qr','apple-tv-clients'],
+    'flclash-karing-singbox-clients': ['client-downloads','clash-for-android-alternatives','ios-clients-comparison','clash-projects'],
+    'clash-for-android-alternatives': ['flclash-karing-singbox-clients','client-downloads','harmonyos-clients','proxy-no-internet-fix'],
+    'proxy-no-internet-fix': ['macos-damaged-app-fix','developer-cli-git-docker-proxy','v2rayn-guide','ip-purity-dns-webrtc-check'],
+    'macos-damaged-app-fix': ['proxy-no-internet-fix','flclash-karing-singbox-clients','client-downloads','developer-cli-git-docker-proxy'],
+    'vps-3xui-reality-vs-assistant': ['vps-ip-blocked-check-fix','vps-selection','cloudflare-warp-guide','proxy-cores'],
+    'vps-ip-blocked-check-fix': ['vps-3xui-reality-vs-assistant','vps-selection','cloudflare-warp-guide','ip-purity-dns-webrtc-check'],
+    'developer-cli-git-docker-proxy': ['proxy-no-internet-fix','macos-damaged-app-fix','ai-chatgpt-claude-network-guide','proxy-cores'],
+    'ai-chatgpt-claude-network-guide': ['ip-purity-dns-webrtc-check','cloudflare-warp-guide','ruleset-formats','tiktok-network-region-fix'],
+    'telegram-proxy-login-fix': ['proxy-no-internet-fix','ruleset-formats','tiktok-network-region-fix','ios-clients-comparison'],
+    'tiktok-network-region-fix': ['ip-purity-dns-webrtc-check','ruleset-formats','us-apple-id-shadowrocket','ai-chatgpt-claude-network-guide'],
+    'openwrt-nikki-openclash-passwall': ['openwrt-tools','soft-router-hardware-selection','router-guide','clash-projects'],
+    'soft-router-hardware-selection': ['openwrt-nikki-openclash-passwall','router-guide','asus-merlin','lan-hotspot-share-vpn'],
+    'airport-safety-selection-guide': ['airport-subscription-nodes','vps-3xui-reality-vs-assistant','subscription-conversion','free-nodes'],
+    'lan-hotspot-share-vpn': ['steam-deck-tomoon','apple-tv-clients','soft-router-hardware-selection','proxy-no-internet-fix'],
+    'return-to-china-network-guide': ['tailscale-exit-node','ruleset-formats','ios-clients-comparison','ladder-vpn-proxy'],
 }
 
 AUTOSETUP_GUIDE_PLACEMENTS = {
@@ -211,7 +254,12 @@ for g in guides:
     if g['slug'] == 'ladder-vpn-proxy':
         title_html = title_html.replace('有什么区别？', '<span class="guide-title-question">有什么区别？</span>', 1)
         title_html = title_html.replace('科学上网新手选择指南', '<span class="guide-title-followup"><span class="guide-title-term">科学上网</span><span class="guide-title-tail">新手选择指南</span></span>', 1)
-    body = f'''<main id="main" class="wrap guide-main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">翻墙指南</a><span>/</span><a href="/guides/index.html">工具指南</a><span>/</span><span>{e(g['short_title'])}</span></nav><div class="guide-header"><p class="eyebrow">FANQIANG GUIDE / 工具与问题</p><h1>{title_html}</h1><p class="guide-summary">{e(g['summary'])}</p><p class="guide-meta">整理于 {topic_date} · 具体版本、平台与型号以所引来源为准</p></div><div class="guide-layout"><div class="guide-body">{''.join(sections)}<section id="questions"><h2>常见问题</h2>{faqs}</section>{method_html}<section class="handoff" id="engineering-book"><h2>交给自己的 AI 继续处理</h2><p>工程书包含本专题资料、需要确认的设备信息、检查项和交付要求。下载后交给你自己的 AI，并告诉它你的具体需求。</p><a class="button button-primary" href="{base}.ilang" download="{g['slug']}-v1.4-{topic_date}.ilang">下载 I-Lang 工程书 ↓</a></section><section id="related"><h2>继续阅读</h2><div class="related-links">{related}</div></section></div><aside class="guide-aside" aria-label="本页目录"><h2>本页内容</h2><nav>{aside}<a href="#questions">常见问题</a>{method_toc}<a href="#engineering-book">I-Lang 工程书</a></nav><div class="aside-formats"><a href="{base}.md">Markdown 全文</a><a href="/ai/">完整 AI 资料</a></div></aside></div></main>'''
+    leak_widget = LEAK_CHECK_HTML if g['slug'] == 'ip-purity-dns-webrtc-check' else ''
+    leak_toc = '<a href="#live-leak-checker">本机实时泄露自检</a>' if g['slug'] == 'ip-purity-dns-webrtc-check' else ''
+    pure_en_book = pure_english_guide_book(g['slug'])
+    assert pure_en_book.isascii(), f"Engineering book for {g['slug']} must be 100% ASCII English"
+    pure_en_html = f'<details class="pure-ilang-details"><summary>展开复制纯英文 iLang v5.0 执行工程书（适配 Claude / ChatGPT / Cursor / Grok）</summary><pre class="pure-ilang-pre"><code>{e(pure_en_book)}</code></pre></details>'
+    body = f'''<main id="main" class="wrap guide-main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">翻墙指南</a><span>/</span><a href="/guides/index.html">工具指南</a><span>/</span><span>{e(g['short_title'])}</span></nav><div class="guide-header"><p class="eyebrow">FANQIANG GUIDE / 工具与问题</p><h1>{title_html}</h1><p class="guide-summary">{e(g['summary'])}</p><p class="guide-meta">整理于 {topic_date} · 具体版本、平台与型号以所引来源为准</p></div><div class="guide-layout"><div class="guide-body">{leak_widget}{''.join(sections)}<section id="questions"><h2>常见问题</h2>{faqs}</section>{method_html}<section class="handoff" id="engineering-book"><h2>交给自己的 AI 继续处理</h2><p>工程书包含本专题资料、需要确认的设备信息、检查项和交付要求。下载或直接复制下方纯英文协议给你的 AI，并告诉它你的具体需求。</p><a class="button button-primary" href="{base}.ilang" download="{g['slug']}-v1.4-{topic_date}.ilang">下载 I-Lang 工程书 ↓</a>{pure_en_html}</section><section id="related"><h2>继续阅读</h2><div class="related-links">{related}</div></section></div><aside class="guide-aside" aria-label="本页目录"><h2>本页内容</h2><nav>{leak_toc}{aside}<a href="#questions">常见问题</a>{method_toc}<a href="#engineering-book">I-Lang 工程书</a></nav><div class="aside-formats"><a href="{base}.md">Markdown 全文</a><a href="/ai/">完整 AI 资料</a></div></aside></div></main>'''
     schemas = [{'@type':'Article','@id':url(g)+'#article','headline':g['title'],'description':g['summary'],'url':url(g),'inLanguage':'zh-CN','datePublished':topic_date,'dateModified':topic_date,'keywords':g['keywords'],'mainEntityOfPage':url(g)},
                {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'翻墙指南','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'工具指南','item':SITE+'/guides/index.html'},{'@type':'ListItem','position':3,'name':g['short_title'],'item':url(g)}]}, faq_schema(g['faq'],url(g)+'#questions')]
     seo_head_title = GUIDE_SEO_TITLES.get(g['slug'], g['title']) + ' | Fanqiang Guide'
@@ -240,7 +288,7 @@ quick = [by_slug[k] for k in ['client-downloads','shadowrocket-qr','subscription
 home_faqs = [g['faq'][0] for g in quick]
 quick_html = ''.join(f'<article class="quick-answer"><h3>{e(g["faq"][0]["question"])}</h3><p>{e(g["faq"][0]["answer"])}</p>{srcs(g["faq"][0]["sources"])}<a class="text-link" href="{href(g)}">{e(g["short_title"])} →</a></article>' for g in quick)
 platforms = [('Windows','v2rayN · Clash Verge Rev','client-downloads'),('Android','v2rayNG · Hiddify','client-downloads'),('iPhone / iPad','Shadowrocket · Hiddify','shadowrocket-platforms'),('macOS','桌面客户端与版本','client-downloads'),('Linux','客户端与核心','proxy-cores'),('华硕梅林','完整型号与固件分支','asus-merlin'),('OpenWrt','OpenClash · PassWall','openwrt-tools')]
-platforms += [('鸿蒙 NEXT', '版本与原生客户端', 'harmonyos-clients'), ('Apple TV', 'tvOS 与电视端验收', 'apple-tv-clients'), ('Steam Deck', 'ToMoon 与 DNS 恢复', 'steam-deck-tomoon')]
+platforms += [('鸿蒙 NEXT', '版本与原生客户端', 'harmonyos-clients'), ('Apple TV', 'tvOS 与电视端验收', 'apple-tv-clients'), ('Steam Deck', 'ToMoon 与 DNS 恢复', 'steam-deck-tomoon'), ('IP 纯净度自检', 'DNS 与 WebRTC 零留存检测', 'ip-purity-dns-webrtc-check'), ('美区 ID 与小火箭', '零绑卡建号与礼品卡避坑', 'us-apple-id-shadowrocket'), ('Git / WSL2 / Docker', '开发者终端与编辑器代理', 'developer-cli-git-docker-proxy'), ('AI 防封与电报排障', 'ChatGPT、Claude 与连接修复', 'ai-chatgpt-claude-network-guide')]
 platform_html = ''.join(f'<a class="platform-card" href="{href(by_slug[slug])}"><span class="platform-icon" aria-hidden="true">{e(name[0])}</span><h3>{e(name)}</h3><p>{e(note)}</p><span class="platform-arrow" aria-hidden="true">→</span></a>' for name,note,slug in platforms)
 body = f'''<main id="main"><section class="hero wrap" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>FANQIANG GUIDE / 中文工具指南</p><h1 id="hero-title">让自己的 AI <br><span>帮你配好科学上网设备</span></h1><p class="hero-description">添加本站知识 MCP，把配置任务交给能操作你设备的 AI。<br>从识别环境、选择工具到安装配置与排错，再验证实际访问和重新连接。</p><p class="hero-keywords">v2rayN · v2rayNG · Clash · Shadowrocket · Hiddify<br>OpenClash · PassWall · 梅林固件</p><div class="hero-actions"><a class="button button-primary" id="autosetup-start" href="#autosetup-home">开始配置：连接自己的 AI ↓</a><a class="button button-secondary" href="#topics">查找工具与答案 ↓</a></div><div class="hero-facts"><span><strong>{PRODUCT["catalog_count"]}</strong> 条工具资料</span><span><strong>{len(guides)}</strong> 个专题指南</span><span class="fact-source">公开来源 · 可追溯</span></div></div><aside class="start-card" aria-labelledby="start-title"><div class="start-card-heading"><span class="mini-label">从你的问题开始</span><span class="card-corner" aria-hidden="true">↗</span></div><h2 id="start-title">你想先解决什么？</h2><ol class="start-steps"><li><span class="step-number">01</span><div><h3><a href="/guides/ladder-vpn-proxy.html">分清梯子、VPN 与代理</a></h3><p>先理解常见叫法、工作方式和适用范围。</p></div></li><li><span class="step-number">02</span><div><h3><a href="/guides/airport-subscription-nodes.html">分清机场、订阅与节点</a></h3><p>确认服务、配置入口和单条连接信息的区别。</p></div></li><li><span class="step-number">03</span><div><h3><a href="/guides/router-guide.html">选择路由器科学上网方案</a></h3><p>再按设备核对 OpenWrt、华硕梅林与插件条件。</p></div></li></ol><a class="text-link start-bottom" href="/guides/index.html">浏览全部专题 →</a></aside></section>{render_autosetup_callout('home')}<section class="section wrap" id="platforms"><div class="section-heading"><div><p class="eyebrow">01 / 按设备选择</p><h2>电脑、手机与路由器工具</h2></div><p class="section-note">先匹配系统，再查看项目来源和版本。</p></div><div class="platform-grid">{platform_html}</div></section><section class="section wrap" id="topics"><div class="section-heading"><div><p class="eyebrow">02 / 工具与问题</p><h2>翻墙工具下载、免费节点与路由器指南</h2></div><a class="text-link" href="{REPO}/blob/main/CATALOG.md">全部工具目录 ↗</a></div><div class="topic-grid">{''.join(card(g,i) for i,g in enumerate(guides,1))}</div></section><section class="section wrap" id="answers"><div class="section-heading"><div><p class="eyebrow">03 / 直接看答案</p><h2>科学上网工具常见问题</h2></div></div><div class="quick-answers">{quick_html}</div></section><section class="section wrap discovery-section" id="daily"><div class="daily-banner"><div><span class="mini-label">按日期查阅</span><h2>免费节点与代理来源归档</h2><p>进入文件夹，按日期查看公开来源记录与订阅格式。</p></div><a class="button button-primary" href="{ARCHIVE}">打开日期文件夹 ↗</a></div><p class="home-source-note">需要继续处理设备问题，可以把对应专题的 I-Lang 工程书交给自己的 AI。</p></section></main>'''
 schemas = [{'@type':'WebSite','@id':SITE+'/#website','name':TITLE,'alternateName':'Fanqiang Guide','url':SITE+'/','inLanguage':'zh-CN'},

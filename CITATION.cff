@@ -111,3 +111,47 @@ references:
   version: '1.0'
   institution:
     name: iLang Inc.
+- type: report
+  title: 面向自有 VPS 的自愈网络运维与隔离容器升级验收协议
+  authors: *id001
+  doi: 10.5281/zenodo.24876796
+  url: https://fanqiang.guide/research/server-self-healing-ops/
+  year: 2026
+  date-published: '2026-12-05'
+  version: '1.0'
+  institution:
+    name: iLang Inc.
+- type: report
+  title: 浏览器侧零留存的出口 IP 属性、DNS 解析与 WebRTC 地址泄露测量规范
+  authors: *id001
+  doi: 10.5281/zenodo.24876798
+  url: https://fanqiang.guide/research/client-leak-purity-measurement/
+  year: 2026
+  date-published: '2026-12-05'
+  version: '1.0'
+  institution:
+    name: iLang Inc.
+- type: dataset
+  title: 'Fanqiang Guide Open Proxy Ecosystem Catalog: 314 Source-Verified Clients, Cores, Protocols, and Rulesets'
+  authors: *id001
+  doi: 10.5281/zenodo.24876802
+  url: https://fanqiang.guide/guides/library.html
+  year: 2026
+  date-published: '2026-12-05'
+  version: '2026.12'
+- type: dataset
+  title: Asuswrt-Merlin, GNUton, and KoolCenter Router Firmware and Architecture Compatibility Dataset
+  authors: *id001
+  doi: 10.5281/zenodo.24876806
+  url: https://fanqiang.guide/guides/merlin-models.html
+  year: 2026
+  date-published: '2026-12-05'
+  version: '2026.12'
+- type: software
+  title: 'Fanqiang Guide: MCP Knowledge Service, Device Setup Engineering Books, and Self-Healing VPS Assistant'
+  authors: *id001
+  doi: 10.5281/zenodo.24876810
+  url: https://fanqiang.guide/
+  year: 2026
+  date-published: '2026-12-05'
+  version: '2.7.0'

@@ -104,9 +104,25 @@ def source_note(source, updated_at):
     )
 
 
+DATASET_DOIS = {
+    "/guides/library.html": {
+        "doi": "10.5281/zenodo.24876802",
+        "record_url": "https://zenodo.org/records/24876802",
+        "json_url": ORIGIN + "/data/library.json",
+        "en_name": "Fanqiang Guide Open Proxy Ecosystem Catalog: 314 Source-Verified Clients, Cores, Protocols, and Rulesets",
+    },
+    "/guides/merlin-models.html": {
+        "doi": "10.5281/zenodo.24876806",
+        "record_url": "https://zenodo.org/records/24876806",
+        "json_url": ORIGIN + "/data/merlin-models.json",
+        "en_name": "Asuswrt-Merlin, GNUton, and KoolCenter Router Firmware and Architecture Compatibility Dataset",
+    },
+}
+
+
 def schemas(title, description, path, count):
     url = ORIGIN + path
-    return [
+    graph = [
         {"@type": "CollectionPage", "@id": url + "#page", "url": url,
          "name": title, "description": description, "inLanguage": "zh-CN",
          "mainEntity": {"@type": "ItemList", "numberOfItems": count}},
@@ -116,6 +132,24 @@ def schemas(title, description, path, count):
             {"@type": "ListItem", "position": 3, "name": title, "item": url},
         ]},
     ]
+    ds = DATASET_DOIS.get(path)
+    if ds:
+        graph.append({
+            "@type": "Dataset",
+            "@id": "https://doi.org/" + ds["doi"],
+            "name": title,
+            "alternateName": ds["en_name"],
+            "description": description,
+            "url": url,
+            "identifier": "https://doi.org/" + ds["doi"],
+            "sameAs": ds["record_url"],
+            "inLanguage": "zh-CN",
+            "isAccessibleForFree": True,
+            "license": "https://opensource.org/licenses/MIT",
+            "creator": {"@type": "Person", "name": "Zhu, Long Quan", "sameAs": "https://orcid.org/0009-0004-4540-8082"},
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": ds["json_url"]}],
+        })
+    return graph
 
 
 def intro(title, description, source, updated_at, links):
@@ -123,7 +157,7 @@ def intro(title, description, source, updated_at, links):
     navigation = "".join(f'<a class="button button-secondary" href="{h(path)}">{h(label)}</a>' for label, path in links)
     html = f'''<nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/guides/index.html">工具指南</a><span aria-hidden="true">/</span><span>{h(title)}</span></nav>
 <header class="guide-header"><p class="eyebrow">FANQIANG GUIDE</p><h1>{h(title)}</h1><p class="guide-summary">{h(description)}</p>{hs}<nav class="hero-actions" aria-label="相关资料">{navigation}</nav></header>'''
-    markdown = f'# {title}\n\n{description}\n\n{ms}\n\n' + " · ".join(md_link(label, ORIGIN + path) for label, path in links) + "\n\n"
+    markdown = f'# {title}\n\n{description}\n\n{ms}\n\n' + " · ".join(md_link(label, ORIGIN + path if path.startswith("/") else path) for label, path in links) + "\n\n"
     return html, markdown
 
 
@@ -208,7 +242,7 @@ def render_library(data, category_data):
     kinds = list(dict.fromkeys([row["kind"] for row in category_items] + [item["kind"] for item in items]))
     title = "代理工具与开源项目资料库"
     description = f'按名称、平台线索、类别与核对范围查找 {len(items)} 条公开资料。已核对第一方资料仅覆盖条目列出的字段，不表示已安装、实测、安全审计或当前可用。'
-    html, markdown = intro(title, description, data.get("source", {}), data.get("updated_at"), [("客户端下载与选择", "/guides/client-downloads.html"), ("华硕梅林型号表", "/guides/merlin-models.html"), ("Markdown 资料", "/guides/library.md")])
+    html, markdown = intro(title, description, data.get("source", {}), data.get("updated_at"), [("客户端下载与选择", "/guides/client-downloads.html"), ("华硕梅林型号表", "/guides/merlin-models.html"), ("Markdown 资料", "/guides/library.md"), ("数据集 DOI: 10.5281/zenodo.24876802", "https://doi.org/10.5281/zenodo.24876802")])
     html += '<div class="catalog-browser" data-catalog data-unit="条资料">'
     options = [(kind, categories.get(kind, kind)) for kind in kinds]
     statuses = [(value, VERIFY.get(value, "核对范围未确认")) for value in dict.fromkeys(x["verification"]["status"] for x in items)]
@@ -234,7 +268,7 @@ def render_models(data):
     items = data["items"]
     title = "华硕梅林固件支持型号对照表"
     description = f'查找 {len(items)} 条完整型号记录，区分来源列为支持、来源明确不支持与仅来源记录。请逐字核对型号中的 V1、V2、PRO 等标识；固件支持、插件兼容与实际刷机结果分别判断。'
-    html, markdown = intro(title, description, data.get("source", {}), data.get("updated_at"), [("梅林固件选择指南", "/guides/asus-merlin.html"), ("代理工具与开源项目资料库", "/guides/library.html"), ("Markdown 型号表", "/guides/merlin-models.md")])
+    html, markdown = intro(title, description, data.get("source", {}), data.get("updated_at"), [("梅林固件选择指南", "/guides/asus-merlin.html"), ("代理工具与开源项目资料库", "/guides/library.html"), ("Markdown 型号表", "/guides/merlin-models.md"), ("数据集 DOI: 10.5281/zenodo.24876806", "https://doi.org/10.5281/zenodo.24876806")])
     count = Counter(item.get("support_claim", "source_only") for item in items)
     tested = sum(item.get("tested") is True for item in items)
     note = f'本页来源列为支持 {count["current_listed"]} 条，明确不支持 {count["explicitly_unsupported"]} 条，其他来源记录 {len(items) - count["current_listed"] - count["explicitly_unsupported"]} 条；已实测记录 {tested} 条。支持结论限定于每行固件分支与所列来源，不代表插件已经兼容。'

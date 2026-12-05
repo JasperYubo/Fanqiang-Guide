@@ -28,6 +28,8 @@ autosetup_markdown = _autosetup["autosetup_markdown"]
 SITE = "https://fanqiang.guide"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 ID = re.compile(r"faq-[a-z0-9-]+\Z")
+HASH_FAQ_ID = re.compile(r"faq-[0-9a-f]{24}\Z")
+HASH_FAQ_ROUTE = re.compile(r"/answers/faq-[0-9a-f]{24}/\Z")
 ENTITY = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 FACETS = dict(zip(
     "ai_access apple_device_unknown blocked_address bypass_router chain_proxy computer_device config_generator config_template firmware_branch firmware_flash format game_acceleration installation ip_check ipv6 language_translation phone_device proxy_node proxy_service qr_code return_to_china scripts_modules server_build sharing speed_test streaming_device subscription_address subscription_import subscription_management subscription_merge subscription_parse target_wechat".split(),
@@ -102,6 +104,12 @@ def equivalent_key(entry):
 
 
 def _clean_heading(value):
+    value = value.replace("苹果设备，类型未指定", "iPhone、iPad 与 Mac")
+    value = value.replace("电脑设备，系统未指定", "桌面电脑")
+    value = value.replace("手机设备，系统未指定", "手机端")
+    value = value.replace("DNS 与 TUN中DNS与TUN", "DNS 与 TUN")
+    value = value.replace("DNS 与 TUN中", "DNS 与 TUN ")
+    value = value.replace("翻墙与科学上网中", "科学上网")
     value = re.sub(r"翻墙与科学上网与", "翻墙、科学上网与", value)
     value = re.sub(r"代理节点与订阅与", "代理节点、订阅与", value)
     value = re.sub(r"DNS 与 TUN与", "DNS、TUN 与 ", value)
@@ -225,6 +233,8 @@ def render_answer(entry, entries, page, context_lookup=None):
         if src_titles:
             meta_desc = meta_desc.rstrip("。；") + f"。附 {src_titles} 一手核对来源与适用条件。"
     rendered = page(heading + " | Fanqiang Guide", meta_desc, canonical[len(SITE):], body, schemas, path + "index.md").replace('content="website"', 'content="article"', 1)
+    if HASH_FAQ_ID.fullmatch(entry["faq_id"]):
+        rendered = rendered.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex,follow">', 1)
     markdown = "# " + mdtext(heading) + "\n\n" + mdtext(entry["short_answer"]) + "\n\n资料核对：" + entry["checked_at_utc"][:10] + "\n"
     for section in entry["sections"]:
         markdown += ("\n## " + mdtext(section["title"]) + "\n" if section["title"] else "") + "\n" + mdtext(section["content"]) + "\n"
@@ -358,6 +368,13 @@ GUIDE_ENTITIES = {
     "proxy-cores": ("mihomo", "xray-core", "sing-box", "v2ray-core"),
     "clash-projects": ("clash", "clash-verge-rev", "clash-meta"),
     "merlin-models": ("asuswrt-merlin", "asuswrt-merlin-gnuton"),
+    "ip-purity-dns-webrtc-check": ("sing-box", "mihomo", "clash-verge-rev"),
+    "ios-clients-comparison": ("shadowrocket", "surge", "loon", "stash", "quantumult-x"),
+    "us-apple-id-shadowrocket": ("shadowrocket",),
+    "flclash-karing-singbox-clients": ("flclash", "karing", "sing-box"),
+    "clash-for-android-alternatives": ("v2rayng", "flclash", "hiddify"),
+    "proxy-no-internet-fix": ("clash-verge-rev", "v2rayn"),
+    "openwrt-nikki-openclash-passwall": ("openwrt", "openclash", "passwall2"),
 }
 
 
@@ -512,7 +529,8 @@ def build_faq_pages(public, source, page):
             sitemap.remove(node)
     answers_sitemap = ET.Element(f"{{{NS}}}urlset")
     for location, modified in sorted(dates.items()):
-        for parent in (sitemap, answers_sitemap):
+        targets = (answers_sitemap,) if HASH_FAQ_ROUTE.search(location) else (sitemap, answers_sitemap)
+        for parent in targets:
             node = ET.SubElement(parent, f"{{{NS}}}url")
             ET.SubElement(node, f"{{{NS}}}loc").text = location
             ET.SubElement(node, f"{{{NS}}}lastmod").text = modified

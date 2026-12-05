@@ -18,6 +18,15 @@ GUIDE_REPORTS = {
     "openwrt-tools": ("shared-network-validation", "device-setup-protocol"),
     "asus-merlin": ("router-package-matching",),
     "proxy-cores": ("device-setup-protocol", "local-diagnostics-consent"),
+    "vps-selection": ("server-self-healing-ops",),
+    "vps-3xui-reality-vs-assistant": ("server-self-healing-ops",),
+    "vps-ip-blocked-check-fix": ("server-self-healing-ops",),
+    "ip-purity-dns-webrtc-check": ("client-leak-purity-measurement", "local-diagnostics-consent"),
+    "ai-chatgpt-claude-network-guide": ("client-leak-purity-measurement",),
+    "tiktok-network-region-fix": ("client-leak-purity-measurement",),
+    "lan-hotspot-share-vpn": ("shared-network-validation", "client-leak-purity-measurement"),
+    "openwrt-nikki-openclash-passwall": ("shared-network-validation", "device-setup-protocol"),
+    "soft-router-hardware-selection": ("shared-network-validation", "device-setup-protocol"),
 }
 AI_REPORTS = ("device-setup-protocol", "shared-network-validation")
 SCOPES = {
@@ -26,6 +35,8 @@ SCOPES = {
     "shared-network-validation": "分别验证手机本机与热点下游设备，检查出口、DNS、IPv6、断线和重连。",
     "router-package-matching": "按具体型号、硬件修订、固件分支与软件中心匹配平台包和 full / lite。",
     "local-diagnostics-consent": "在本地采集必要证据、预览脱敏内容，再由用户主动提交诊断报告。",
+    "server-self-healing-ops": "以固定域名锚定服务端身份，按分层阻断证据换址并在隔离容器内验收升级。",
+    "client-leak-purity-measurement": "在浏览器本地零留存观测出口归属、IPv4/IPv6 双栈分流与 WebRTC 候选暴露。",
 }
 BOUNDARY = "这些报告说明检查与验证方法；具体版本支持仍以项目官方资料为准，设备覆盖范围和可用性需要在目标环境分别验证。"
 CORE_BOUNDARY = "以下报告支持分层验证与诊断方法；不能据此认定 TUN 覆盖所有应用、热点下游或全部流量。"

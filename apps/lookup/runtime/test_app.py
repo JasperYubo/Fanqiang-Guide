@@ -312,7 +312,9 @@ class LookupTests(unittest.TestCase):
                            "destructiveHint": False, "openWorldHint": False}.items():
             self.assertEqual(tool["annotations"][key], value)
         resources = self.rpc("resources/list").json()["result"]["resources"]
-        self.assertEqual([r["uri"] for r in resources], [setup_book.BOOK_RESOURCE_URI, "fanqiang://books/merlin", "fanqiang://books/server", "fanqiang://books/troubleshooting", setup_book.RULES_RESOURCE_URI, "fanqiang://guides/harmonyos-clients", "fanqiang://guides/steam-deck-tomoon", "fanqiang://guides/apple-tv-clients", "fanqiang://guides/ruleset-formats", "fanqiang://guides/vps-selection"])
+        expected_guides = ["fanqiang://guides/" + g["slug"] for g in json.loads(Path(__file__).with_name("field-guides.json").read_bytes())["guides"]]
+        self.assertEqual(len(expected_guides), 25)
+        self.assertEqual([r["uri"] for r in resources], [setup_book.BOOK_RESOURCE_URI, "fanqiang://books/merlin", "fanqiang://books/server", "fanqiang://books/troubleshooting", setup_book.RULES_RESOURCE_URI, *expected_guides])
         self.assertEqual(resources[0]["_meta"], setup_book.setup_book_manifest())
         self.assertEqual(self.rpc("resources/templates/list").json()["result"]["resourceTemplates"][0]["uriTemplate"], setup_book.BOOK_RESOURCE_TEMPLATE)
         prompts = self.rpc("prompts/list").json()["result"]["prompts"]
@@ -492,7 +494,8 @@ class OfficialClientTest(unittest.TestCase):
                         self.assertFalse(book.isError)
                         self.assertEqual(book.structuredContent, setup_book.setup_book_payload())
                         resource_list = await session.list_resources()
-                        self.assertEqual([str(r.uri) for r in resource_list.resources], [setup_book.BOOK_RESOURCE_URI, "fanqiang://books/merlin", "fanqiang://books/server", "fanqiang://books/troubleshooting", setup_book.RULES_RESOURCE_URI, "fanqiang://guides/harmonyos-clients", "fanqiang://guides/steam-deck-tomoon", "fanqiang://guides/apple-tv-clients", "fanqiang://guides/ruleset-formats", "fanqiang://guides/vps-selection"])
+                        expected_guides = ["fanqiang://guides/" + g["slug"] for g in json.loads(Path(__file__).with_name("field-guides.json").read_bytes())["guides"]]
+                        self.assertEqual([str(r.uri) for r in resource_list.resources], [setup_book.BOOK_RESOURCE_URI, "fanqiang://books/merlin", "fanqiang://books/server", "fanqiang://books/troubleshooting", setup_book.RULES_RESOURCE_URI, *expected_guides])
                         resource = await session.read_resource(setup_book.BOOK_RESOURCE_URI)
                         self.assertEqual(json.loads(resource.contents[0].text), book.structuredContent)
                         prompt_list = await session.list_prompts()
