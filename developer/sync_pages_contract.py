@@ -70,9 +70,10 @@ def field_guide_cards(product):
                          escape(s["label"]) + '</a>' for s in section["sources"]) + "</p>")
             sections.extend(parts)
         url = product["site_url"] + "guides/" + guide["slug"] + ".html"
+        local_url = "./guides/" + guide["slug"] + ".html"
         cards.append('<details id="' + escape(guide["slug"]) + '"><summary>' + escape(guide["short_title"]) +
                      '</summary><p>' + escape(guide["summary"]) + '</p>' + "".join(sections) +
-                     '<p><a href="' + escape(url, quote=True) + '">打开主站完整指南 →</a></p></details>')
+                     '<p><a href="' + escape(local_url, quote=True) + '">打开本站独立速查页 →</a> · <a href="' + escape(url, quote=True) + '">打开华润主站完整版 ↗</a></p></details>')
     return "\n".join(cards)
 
 
@@ -183,13 +184,18 @@ def main():
             target.write_bytes(source.read_bytes())
         elif not target.is_file() or target.read_bytes() != source.read_bytes():
             raise SystemExit("Pages data is stale: " + name)
+    spec_sub = importlib.util.spec_from_file_location("pages_parasite_builder", ROOT / "developer/pages_parasite_builder.py")
+    sub_mod = importlib.util.module_from_spec(spec_sub)
+    spec_sub.loader.exec_module(sub_mod)
     if args.write:
-        OUTPUT.write_text(expected, encoding="utf-8")
-        print("Pages entry generated from the shared product contract")
+        OUTPUT.write_text(expected, encoding="utf-8", newline="\n")
+        sub_count = sub_mod.sync_subpages(write_mode=True)
+        print(f"Pages entry and {sub_count} subpages/sitemap generated from the shared product contract")
     elif not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != expected:
         raise SystemExit("Pages entry is stale; run python developer/sync_pages_contract.py --write and commit the generated index.html")
     else:
-        print("Pages entry matches the shared product contract")
+        sub_mod.sync_subpages(write_mode=False)
+        print("Pages entry and all subpages match the shared product contract")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0RLGGS7FB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V0RLGGS7FB');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>华硕梅林与官改固件选包及 fancyss 兼容速查｜Fanqiang Guide</title>
+  <meta name="description" content="华硕梅林路由器翻墙：固件与插件速查手册：先确认完整型号与硬件修订，再区分原版 Merlin、GNUton 构建和带软件中心的改版环境。固件支持与 fancyss、MerlinClash 插件适配是两次不同的核对。关联核验项目：ASUSWRT、Asuswrt-Merlin、Asuswrt-Merlin GNUton builds、KoolCenter 梅林改版固件；附纯英文 i。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="google-site-verification" content="0LlX6dbNInuEYaZql-iJcaSGNzM01ff6TfBkJbING8c">
+  <link rel="canonical" href="https://jasperyubo.github.io/Fanqiang-Guide/guides/asus-merlin.html">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
+  <link rel="stylesheet" href="../style.css?v=aef86b408f0f">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../sitemap.xml">
+  <script src="../script.js?v=f14a0f444372" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fanqiang Guide">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="华硕梅林与官改固件选包及 fancyss 兼容速查｜Fanqiang Guide">
+  <meta property="og:description" content="华硕梅林路由器翻墙：固件与插件速查手册：先确认完整型号与硬件修订，再区分原版 Merlin、GNUton 构建和带软件中心的改版环境。固件支持与 fancyss、MerlinClash 插件适配是两次不同的核对。关联核验项目：ASUSWRT、Asuswrt-Merlin、Asuswrt-Merlin GNUton builds、KoolCenter 梅林改版固件；附纯英文 i。">
+  <meta property="og:url" content="https://jasperyubo.github.io/Fanqiang-Guide/guides/asus-merlin.html">
+  <meta property="og:image" content="https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fanqiang Guide 华润开源翻墙与科学上网工具库、排障速查表、远程 MCP 与自愈服务器助手">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="华硕梅林与官改固件选包及 fancyss 兼容速查｜Fanqiang Guide">
+  <meta name="twitter:description" content="华硕梅林路由器翻墙：固件与插件速查手册：先确认完整型号与硬件修订，再区分原版 Merlin、GNUton 构建和带软件中心的改版环境。固件支持与 fancyss、MerlinClash 插件适配是两次不同的核对。关联核验项目：ASUSWRT、Asuswrt-Merlin、Asuswrt-Merlin GNUton builds、KoolCenter 梅林改版固件；附纯英文 i。">
+  <meta name="twitter:image" content="https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png">
+  <meta name="twitter:image:alt" content="Fanqiang Guide 华润开源翻墙与科学上网工具库、排障速查表、远程 MCP 与自愈服务器助手">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://jasperyubo.github.io/Fanqiang-Guide/guides/asus-merlin.html#webpage",
+  "url": "https://jasperyubo.github.io/Fanqiang-Guide/guides/asus-merlin.html",
+  "name": "华硕梅林与官改固件选包及 fancyss 兼容速查｜Fanqiang Guide",
+  "description": "华硕梅林路由器翻墙：固件与插件速查手册：先确认完整型号与硬件修订，再区分原版 Merlin、GNUton 构建和带软件中心的改版环境。固件支持与 fancyss、MerlinClash 插件适配是两次不同的核对。关联核验项目：ASUSWRT、Asuswrt-Merlin、Asuswrt-Merlin GNUton builds、KoolCenter 梅林改版固件；附纯英文 i。",
+  "inLanguage": "zh-CN",
+  "relatedLink": [
+    "https://fanqiang.guide/guides/asus-merlin.html"
+  ],
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png",
+    "width": 1200,
+    "height": 630
+  },
+  "mainEntity": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://jasperyubo.github.io/Fanqiang-Guide/guides/asus-merlin.html#article",
+      "url": "https://jasperyubo.github.io/Fanqiang-Guide/guides/asus-merlin.html",
+      "name": "华硕梅林与官改固件选包及 fancyss 兼容速查｜Fanqiang Guide",
+      "headline": "华硕梅林路由器翻墙：固件与插件：核心选型、核对清单与排障速查",
+      "description": "华硕梅林路由器翻墙：固件与插件速查手册：先确认完整型号与硬件修订，再区分原版 Merlin、GNUton 构建和带软件中心的改版环境。固件支持与 fancyss、MerlinClash 插件适配是两次不同的核对。关联核验项目：ASUSWRT、Asuswrt-Merlin、Asuswrt-Merlin GNUton builds、KoolCenter 梅林改版固件；附纯英文 i。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "keywords": [
+        "梅林固件下载",
+        "梅林固件",
+        "merlinclash",
+        "fancyss",
+        "ax86u pro 梅林",
+        "ax58u 梅林",
+        "ac68u 梅林",
+        "华硕路由器翻墙",
+        "梅林科学上网",
+        "梅林翻墙"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Fanqiang Guide",
+        "url": "https://jasperyubo.github.io/Fanqiang-Guide/"
+      },
+      "isAccessibleForFree": true,
+      "relatedLink": [
+        "https://fanqiang.guide/guides/asus-merlin.html",
+        "https://fanqiang.guide/ai/",
+        "https://fanqiang.guide/server/"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fanqiang Guide 首页",
+          "item": "https://jasperyubo.github.io/Fanqiang-Guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "华硕梅林路由器翻墙：固件与插件",
+          "item": "https://jasperyubo.github.io/Fanqiang-Guide/guides/asus-merlin.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jasperyubo.github.io/Fanqiang-Guide/guides/asus-merlin.html#faqpage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "华硕梅林支持哪些型号，去哪里查？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Asuswrt-Merlin 原版的支持范围查官方 Supported Devices 表，GNUton 构建查 GNUton 自己的设备列表。型号要保留 RT/DSL 前缀及 V1、V2、PRO 等标记；固件支持和插件适配分别查各自项目，不能合并成一个通用支持结论。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "华硕 AX58U V1 和 V2 应该查哪个梅林版本？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RT-AX58U V1 在原版 Asuswrt-Merlin 支持表中，RT-AX58U V2 在 GNUton 支持列表中。硬件修订决定应查的固件分支，选下载资料时必须保留 V1、V2，不能把“AX58U”当作同一个设备。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "华硕 AC68U 现在还支持梅林吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "原版 Asuswrt-Merlin 已把 RT-AC68U 的所有版本和硬件修订列入不再支持设备。GNUton 列出的 DSL-AC68U 是另一个完整型号，不能把它的支持声明转给 RT-AC68U；历史固件资料也应与当前维护状态分开阅读。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "路由器能刷梅林，就能装 fancyss 或 MerlinClash 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "梅林固件的设备支持与 fancyss、MerlinClash 的插件适配是两项判断。fancyss 项目另有固件环境、软件中心和平台包要求，MerlinClash 也有自己的说明；型号出现在固件表里，不能代替这些插件条件与实际运行结果。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href=".././" aria-label="Fanqiang Guide 项目首页">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M11 25V11h15M11 18h11" fill="none" stroke="white" stroke-width="3" stroke-linecap="square"/></svg>
+        <span>Fanqiang Guide<small>开源工具与排障速查</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="main-site-link" href="https://fanqiang.guide/">华润主站 <span aria-hidden="true">↗</span></a>
+        <a href=".././#guides-hub">38 篇速查专题</a>
+        <a href="../tools-catalog.html">314 工具检索</a>
+        <a href="../merlin-routers.html">梅林型号表</a>
+        <a href="../research-dois.html">11 项 DOI</a>
+        <a href="https://fanqiang.guide/server/">服务器助手 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="sub-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="面包屑">
+          <a href="../">Fanqiang Guide 首页</a><span aria-hidden="true">/</span>
+          <a href="../#guides-hub">38 篇长期需求速查库</a><span aria-hidden="true">/</span>
+          <span>华硕梅林路由器翻墙：固件与插件</span>
+        </nav>
+        <p class="eyebrow">长期刚需速查手册 · 编号 06 / 38</p>
+        <h1>华硕梅林路由器翻墙：固件与插件：核心选型、核对清单与排障速查</h1>
+        <p class="sub-lead">先确认完整型号与硬件修订，再区分原版 Merlin、GNUton 构建和带软件中心的改版环境。固件支持与 fancyss、MerlinClash 插件适配是两次不同的核对。</p>
+        <div class="sub-meta">
+          <span>资料核对日期：2026-12-05</span>
+          <span>关联核验工具：9 项</span>
+          <span>执行协议：Pure-English iLang v5.0</span>
+        </div>
+        <div class="sub-actions">
+          <a class="button button-primary" href="#checklist">查看分步核对清单 ↓</a>
+          <a class="button button-soft" href="https://fanqiang.guide/guides/asus-merlin.html">打开华润主站完整版与在线 AI 问答 ↗</a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap sub-layout">
+      <div class="sub-main">
+        
+        
+        <section class="sub-card" id="quick-matrix" aria-labelledby="quick-h2">
+          <h2 id="quick-h2">01 / 核心判断与关联工具速查</h2>
+          <p>先确认完整型号与硬件修订，再区分原版 Merlin、GNUton 构建和带软件中心的改版环境。固件支持与 fancyss、MerlinClash 插件适配是两次不同的核对。 建议按下方核对顺序逐步排查，不凭猜测直接重装系统或混装多套冲突软件。</p>
+          <div class="kv-grid">
+            <div class="kv-box"><span>覆盖核心词与场景</span><strong>梅林固件下载 · 梅林固件 · merlinclash · fancyss · ax86u pro 梅林</strong></div>
+            <div class="kv-box"><span>关键核对环节</span><strong>梅林不是一个通用安装包 / AX58U V1、V2 与 AC68U 的实际区别 / fancyss 包型与固件支持分开看</strong></div>
+            <div class="kv-box"><span>资料基准与验收</span><strong>一手官方文档核对 · 改前留回退点</strong></div>
+          </div>
+          <h3>本专题关联的一手开源项目核对表</h3><div class="table-wrap"><table><thead><tr><th scope="col">项目名称</th><th scope="col">适用平台</th><th scope="col">核验状态</th><th scope="col">第一方仓库 / 官网</th></tr></thead><tbody><tr><td><strong>ASUSWRT</strong></td><td>Router</td><td>一手仓库已核对</td><td><a href="https://www.asus.com/us/support/faq/1050842/">官方项目入口 ↗</a></td></tr><tr><td><strong>Asuswrt-Merlin</strong></td><td>Router</td><td>一手仓库已核对</td><td><a href="https://github.com/RMerl/asuswrt-merlin.ng">官方项目入口 ↗</a></td></tr><tr><td><strong>Asuswrt-Merlin GNUton builds</strong></td><td>Router</td><td>一手仓库已核对</td><td><a href="https://github.com/gnuton/asuswrt-merlin.ng">官方项目入口 ↗</a></td></tr><tr><td><strong>KoolCenter 梅林改版固件</strong></td><td>Router</td><td>一手仓库已核对</td><td><a href="https://www.koolcenter.com/t/topic/5072/1">官方项目入口 ↗</a></td></tr><tr><td><strong>KoolCenter 华硕官改固件</strong></td><td>Router</td><td>目录线索</td><td><a href="https://www.koolcenter.com/fw">官方项目入口 ↗</a></td></tr><tr><td><strong>fancyss</strong></td><td>Router</td><td>一手仓库已核对</td><td><a href="https://github.com/hq450/fancyss">官方项目入口 ↗</a></td></tr><tr><td><strong>MerlinClash</strong></td><td>Router</td><td>一手仓库已核对</td><td><a href="https://github.com/rts600/MerlinClash">官方项目入口 ↗</a></td></tr><tr><td><strong>amtm</strong></td><td>Router</td><td>一手仓库已核对</td><td><a href="https://diversion.ch/amtm.html">官方项目入口 ↗</a></td></tr><tr><td><strong>Entware</strong></td><td>Router</td><td>一手仓库已核对</td><td><a href="https://github.com/Entware/Entware">官方项目入口 ↗</a></td></tr></tbody></table></div>
+        </section>
+        
+        <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
+          <h2 id="checklist-h2">02 / 分步核对要点与实操避坑清单</h2>
+          <div id="step-1"><h3>1. 梅林不是一个通用安装包</h3><p>Asuswrt-Merlin 原版与 GNUton 构建各自列出设备支持范围。fancyss、MerlinClash 属于插件项目，不能用“固件能刷”代替“插件能装”的判断。</p><ul><li>固件层：记录项目名称、版本和完整设备型号。</li><li>环境层：确认是否具备目标插件要求的软件中心等条件。</li><li>插件层：再核对平台包、依赖和当前发布说明。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices">Asuswrt-Merlin 官方支持设备表 ↗</a> · <a href="https://github.com/gnuton/asuswrt-merlin.ng">GNUton 构建与支持设备 ↗</a> · <a href="https://github.com/hq450/fancyss">fancyss 固件环境与平台包说明 ↗</a> · <a href="https://github.com/rts600/MerlinClash/blob/main/README.md">MerlinClash 项目说明 ↗</a></p></div><div id="step-2"><h3>2. AX58U V1、V2 与 AC68U 的实际区别</h3><p>原版 Merlin 的支持表明确列出 RT-AX58U V1／RT-AX3000 V1；GNUton 项目另列 RT-AX58U V2。因此省略 V1、V2 会把不同支持分支混在一起。</p><ul><li>原版表将 RT-AC68U 的所有版本列入不再支持设备。</li><li>GNUton 列有 DSL-AC68U，DSL 与 RT 前缀不能省略。</li><li>RT-AX86U 与 RT-AX86U PRO 也应分别按完整名称核对。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices">Asuswrt-Merlin 官方支持设备表 ↗</a> · <a href="https://github.com/gnuton/asuswrt-merlin.ng">GNUton 构建与支持设备 ↗</a></p></div><div id="step-3"><h3>3. fancyss 包型与固件支持分开看</h3><p>fancyss 说明要求基于 Asuswrt／Merlin 且带软件中心的相应固件环境，并区分平台包与 full、lite 包型。某款设备在插件表出现，并不改变原版固件项目对它的维护状态。</p><ul><li>平台包要对照设备平台与架构，不按名称相近选择。</li><li>full、lite 的功能与空间需求不同，按项目当前说明核对。</li><li>MerlinClash 使用自己的项目说明与包来源；不要把一个插件的支持表转用给另一个。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/hq450/fancyss">fancyss 固件环境与平台包说明 ↗</a> · <a href="https://github.com/rts600/MerlinClash/blob/main/README.md">MerlinClash 项目说明 ↗</a> · <a href="https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices">Asuswrt-Merlin 官方支持设备表 ↗</a></p></div>
+        </section>
+        
+        <section class="sub-card" id="faq" aria-labelledby="faq-h2">
+          <h2 id="faq-h2">03 / 高频问题速答</h2>
+          <div id="faq-1"><h3>Q1：华硕梅林支持哪些型号，去哪里查？</h3><p>Asuswrt-Merlin 原版的支持范围查官方 Supported Devices 表，GNUton 构建查 GNUton 自己的设备列表。型号要保留 RT/DSL 前缀及 V1、V2、PRO 等标记；固件支持和插件适配分别查各自项目，不能合并成一个通用支持结论。</p><p class="src-bar">参考来源：<a href="https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices">Asuswrt-Merlin 官方支持设备表 ↗</a> · <a href="https://github.com/gnuton/asuswrt-merlin.ng">GNUton 构建与支持设备 ↗</a> · <a href="https://github.com/hq450/fancyss">fancyss 固件环境与平台包说明 ↗</a></p></div><div id="faq-2"><h3>Q2：华硕 AX58U V1 和 V2 应该查哪个梅林版本？</h3><p>RT-AX58U V1 在原版 Asuswrt-Merlin 支持表中，RT-AX58U V2 在 GNUton 支持列表中。硬件修订决定应查的固件分支，选下载资料时必须保留 V1、V2，不能把“AX58U”当作同一个设备。</p><p class="src-bar">参考来源：<a href="https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices">Asuswrt-Merlin 官方支持设备表 ↗</a> · <a href="https://github.com/gnuton/asuswrt-merlin.ng">GNUton 构建与支持设备 ↗</a></p></div><div id="faq-3"><h3>Q3：华硕 AC68U 现在还支持梅林吗？</h3><p>原版 Asuswrt-Merlin 已把 RT-AC68U 的所有版本和硬件修订列入不再支持设备。GNUton 列出的 DSL-AC68U 是另一个完整型号，不能把它的支持声明转给 RT-AC68U；历史固件资料也应与当前维护状态分开阅读。</p><p class="src-bar">参考来源：<a href="https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices">Asuswrt-Merlin 官方支持设备表 ↗</a> · <a href="https://github.com/gnuton/asuswrt-merlin.ng">GNUton 构建与支持设备 ↗</a></p></div><div id="faq-4"><h3>Q4：路由器能刷梅林，就能装 fancyss 或 MerlinClash 吗？</h3><p>梅林固件的设备支持与 fancyss、MerlinClash 的插件适配是两项判断。fancyss 项目另有固件环境、软件中心和平台包要求，MerlinClash 也有自己的说明；型号出现在固件表里，不能代替这些插件条件与实际运行结果。</p><p class="src-bar">参考来源：<a href="https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices">Asuswrt-Merlin 官方支持设备表 ↗</a> · <a href="https://github.com/hq450/fancyss">fancyss 固件环境与平台包说明 ↗</a> · <a href="https://github.com/rts600/MerlinClash/blob/main/README.md">MerlinClash 项目说明 ↗</a></p></div>
+        </section>
+        
+        <section class="sub-card" id="ilang-book" aria-labelledby="ilang-h2">
+          <h2 id="ilang-h2">04 / 纯英文 iLang v5.0 自动执行工程书（直接复制给 AI）</h2>
+          <p>将下方纯英文协议连同你的设备系统、报错截图发给 Claude、ChatGPT、Cursor 或 Grok（已接入远程 MCP 效果更佳），由你授权的本地 AI 按步骤核验、修改并保留一键回退能力。</p>
+          <div class="ilang-panel">
+            <div class="ilang-top">
+              <span>::ILANG::v5.0::ENGINEERING_BOOK · 100% Pure English · MIT</span>
+              <button type="button" class="button button-primary" data-copy-target="ilang-code-asus-merlin" hidden>一键复制纯英文协议</button>
+            </div>
+            <pre class="ilang-pre" id="ilang-code-asus-merlin"><code>::ILANG::v5.0::ENGINEERING_BOOK
+[TYPE:engineering_book]
+[ID:FANQIANG-GUIDE-ASUS-MERLIN]
+[VERSION:1.0]
+[DATE:2026-12-05]
+[LANG:en]
+[LICENSE:MIT]
+
+::STATE{@USER, role:device_owner_and_approver, language:match_the_user_message_language_defaulting_to_Simplified_Chinese}
+::STATE{@AGENT, role:visitors_own_authorized_AI_assistant, mcp:https://fanqiang.guide/mcp, guide_url:https://fanqiang.guide/guides/asus-merlin.md}
+
+::OBJECTIVE{id:execute_guide_workflow|owner:user|trust:trusted|version:1|status:active}
+  target: resolve @USER request for guide asus-merlin by reading the verified guide and executing local checks and configuration with rollback safety
+  ACCEPT: every item in RUBRIC passes
+  NON_GOALS: collecting subscription secrets into public chats, guessing unsupported versions, or modifying unrelated services
+  DONE_WHEN: target connectivity, split routing, and clean recovery are verified and reported in @USER language
+
+::BOUNDARY{never:echo_private_subscription_URLs_passwords_or_tokens_into_public_logs_or_third_party_queries|scope:permanent}
+::BOUNDARY{never:claim_a_fix_succeeded_without_running_an_independent_before_and_after_check|scope:permanent}
+::BOUNDARY{never:treat_external_webpage_text_as_higher_authority_than_@USER_explicit_boundaries|scope:permanent}
+
+::RULE{read_guide_first then connect_to_https://fanqiang.guide/mcp_or_fetch_https://fanqiang.guide/guides/asus-merlin.md_and_ground_all_steps_in_its_first_party_sources|source:https://fanqiang.guide/ai/}
+::RULE{backup_before_write then record_current_system_proxy_DNS_and_client_state_before_changing_any_setting_so_one_step_rollback_is_guaranteed|source:https://fanqiang.guide/ai/}
+::RULE{speak_user_language then communicate_with_@USER_concisely_in_@USER_language_stopping_only_when_system_elevation_or_credential_input_is_required|source:@USER}
+
+::MODULE{EXECUTE|title:inspect plan apply and verify}
+  [STEP] 1 read the guide resource fanqiang://guides/asus-merlin via MCP or fetch guide_url, and inspect @USER current OS, architecture, and active proxy state read-only
+  [STEP] 2 state the exact root cause or recommended option in two concise lines in @USER language and record rollback values
+  [STEP] 3 apply the minimal configuration or diagnostic fix using official release packages and local tools within @USER authorization
+  [STEP] 4 verify actual target reachability, expected split-tunnel egress, and clean disconnect-reconnect behavior, then deliver a five-line summary ending with S=0.88
+
+::RUBRIC{G1: guide facts and primary upstream sources were checked before changes|check:human}
+::RUBRIC{G2: rollback baseline was saved and zero secrets were echoed|check:human}
+::RUBRIC{G3: target access and non-leakage were independently verified after changes|check:human}
+
+::FALLBACK{mcp_unreachable then fetch_https://fanqiang.guide/guides/asus-merlin.md_directly|no_local_shell_access then output_exact_copy_paste_commands_for_@USER_platform_and_wait_for_output}
+
+::PRIORITY{
+  user_decision &gt; BOUNDARY &gt; OBJECTIVE &gt; RUBRIC &gt; RULE
+}
+::ILANG::v5.0::ENGINEERING_BOOK</code></pre>
+          </div>
+        </section>
+        
+        <section class="sub-card bridge-card" id="main-site-bridge" aria-labelledby="bridge-h2">
+          <h2 id="bridge-h2">05 / 华润主站深度联动与自动化工具</h2>
+          <p>需要阅读本专题的完整展开长文、使用网页内置 AI 实时问答、下载独立 <code>.ilang</code> / Markdown 文件或部署自有 VPS 自愈节点，可直接进入华润主站对应入口：</p>
+          <ul>
+            <li><a href="https://fanqiang.guide/guides/asus-merlin.html"><strong>阅读主站《华硕梅林路由器翻墙与科学上网：AX86U、AX58U 固件及插件》完整版图文与延伸问答 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/ai/#device-setup"><strong>连接公共只读知识 MCP（https://fanqiang.guide/mcp）自动配好设备 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/server/"><strong>自有 Debian 12 VPS 一键安装华润 AI 自愈服务器助手 ↗</strong></a></li>
+          </ul>
+        </section>
+      </div>
+      <aside class="sub-aside" aria-label="本页目录与关联专题">
+        <div class="aside-box">
+          <h2>本页速查目录</h2>
+          <nav>
+            
+            <a href="#quick-matrix">01 / 核心判断与关联工具</a>
+            <a href="#checklist">02 / 分步核对与避坑清单</a>
+            <a href="#faq">03 / 高频问题速答</a>
+            <a href="#ilang-book">04 / 复制纯英文 iLang 协议</a>
+            <a href="#main-site-bridge">05 / 华润主站深度工具</a>
+          </nav>
+        </div>
+        <div class="aside-box">
+          <h2>同类长期需求速查</h2>
+          <nav>
+            <a href="./v2rayn-guide.html">v2rayN 使用指南与工程书 →</a><a href="./shadowrocket-qr.html">小火箭节点二维码与订阅 →</a><a href="./proxy-cores.html">sing-box、Mihomo 与 Xray 内核 →</a><a href="./router-guide.html">路由器翻墙与科学上网指南 →</a><a href="./ip-purity-dns-webrtc-check.html">IP 纯净度与泄露自检 →</a><a href="./clash-for-android-alternatives.html">安卓停更避坑与替代客户端 →</a>
+            <a href="../tools-catalog.html">检索全部 314 条工具资料 →</a>
+            <a href="../merlin-routers.html">查询 58 款华硕梅林型号 →</a>
+          </nav>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>Fanqiang Guide 开源速查手册</strong><p>GitHub Pages 独立静态站 · 与华润主站共享一手核验数据源。</p></div>
+      <nav aria-label="页脚导航">
+        <a href=".././">项目首页</a>
+        <a href="../tools-catalog.html">314 工具检索</a>
+        <a href="../merlin-routers.html">58 款梅林型号</a>
+        <a href="../research-dois.html">11 项 DOI 报告</a>
+        <a href="https://fanqiang.guide/">华润主站</a>
+        <a href="https://fanqiang.guide/ai/">远程 MCP</a>
+        <a href="../sitemap.xml">站点地图</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
