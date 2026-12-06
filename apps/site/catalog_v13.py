@@ -146,7 +146,7 @@ def schemas(title, description, path, count):
             "inLanguage": "zh-CN",
             "isAccessibleForFree": True,
             "license": "https://opensource.org/licenses/MIT",
-            "creator": {"@type": "Person", "name": "Zhu, Long Quan", "sameAs": "https://orcid.org/0009-0004-4540-8082"},
+            "creator": {"@type": "Person", "name": "Zhu, Yu Bo", "sameAs": "https://orcid.org/0009-0004-4540-8082"},
             "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": ds["json_url"]}],
         })
     return graph

@@ -32,7 +32,7 @@ def render(d,records):
   for r in d["related_publications"]:
    other=records[r["slug"]];body+=e({'fanqiang-guide-system':'总报告','device-setup-protocol':'设备配置协议','router-package-matching':'路由器包匹配','local-diagnostics-consent':'诊断提交协议'}.get(r['slug'], other['title']))+' · <a href="https://doi.org/'+e(r["doi"])+'">'+e(r["doi"])+"</a>； "
   body+="</p></div>"
- body+='<p class="lic">© 2026 Long Quan Zhu. MIT License. 项目：<a href="https://fanqiang.guide/">fanqiang.guide</a>。本报告以独立技术文献发布。</p>'
+ body+='<p class="lic">© 2026 Yu Bo Zhu. MIT License. 项目：<a href="https://fanqiang.guide/">fanqiang.guide</a>。本报告以独立技术文献发布。</p>'
  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>'+e(d["title"])+"</title><style>"+CSS+"</style></head><body>"+body+"</body></html>"
 def main():
  parser=argparse.ArgumentParser()

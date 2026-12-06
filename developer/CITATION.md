@@ -33,7 +33,7 @@
 
 每个引用必须对应正文中的问题、方法或工程证据。平台行为引用官方平台文档，协议与算法引用标准，包选择引用固定上游源码或发行清单；相关研究放在相关工作中，说明与本文的联系及范围差异。优先使用准确的版本 DOI；没有 DOI 的官方材料保留可核验 URL，并记录访问日期或源码提交。
 
-参考文献保留原作者和真实题名；只有经出版方或 DOI 元数据核实的 ORCID 才写入该参考文献的 `author_identifiers`。参考文献作者不进入本文的作者列表。当前六篇的作者为 Zhu, Long Quan，机构为 iLang Inc.，ORCID 为 [0009-0004-4540-8082](https://orcid.org/0009-0004-4540-8082)。
+参考文献保留原作者和真实题名；只有经出版方或 DOI 元数据核实的 ORCID 才写入该参考文献的 `author_identifiers`。参考文献作者不进入本文的作者列表。当前六篇的作者为 Zhu, Yu Bo，机构为 iLang Inc.，ORCID 为 [0009-0004-4540-8082](https://orcid.org/0009-0004-4540-8082)。
 
 相关标识符按关系实际方向填写：`cites` 表示本作品引用目标作品；`isSupplementTo` 表示本作品是目标作品的补充；主报告与专题的关系以各自元数据为准。不要仅因题目相近或希望建立关联而加入与正文无关的文献。关系类型以 [DataCite 官方定义](https://datacite-metadata-schema.readthedocs.io/en/4.6/properties/relatedidentifier/)为准。
 

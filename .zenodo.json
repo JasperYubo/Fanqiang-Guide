@@ -4,7 +4,7 @@
   "description": "<p>华润（Fanqiang Guide）的公开知识服务与配套实现，包括 MCP 检索接口、设备配置纯英文 iLang 工程书、自有 VPS 自愈维护助手、梅林路由器插件包匹配与浏览器零留存泄露自检。</p><p>方法、数据集与软件归档由 11 项独立 Zenodo DOI 标识组成，相关标识全部列于 related_identifiers。</p>",
   "creators": [
     {
-      "name": "Zhu, Long Quan",
+      "name": "Zhu, Yu Bo",
       "orcid": "0009-0004-4540-8082",
       "affiliation": "iLang Inc."
     }

@@ -114,14 +114,14 @@
         {
           "id": "3",
           "title": "iLang Protocol Specification (v5.0.4)",
-          "authors": "Zhu, Long Quan",
+          "authors": "Zhu, Yu Bo",
           "year": 2026,
           "doi": "10.5281/zenodo.23824138",
           "url": "https://doi.org/10.5281/zenodo.23824138",
           "relation": "cites",
           "author_identifiers": [
             {
-              "name": "Zhu, Long Quan",
+              "name": "Zhu, Yu Bo",
               "orcid": "0009-0004-4540-8082",
               "evidence_url": "https://zenodo.org/api/records/23824138",
               "evidence_type": "publisher_deposited"
@@ -131,7 +131,7 @@
         {
           "id": "4",
           "title": "Source Book 2.9",
-          "authors": "Zhu, Long Quan",
+          "authors": "Zhu, Yu Bo",
           "year": 2026,
           "url": "https://ilang.ai/source-book/",
           "relation": "cites"
@@ -186,7 +186,7 @@
       "record_url": "https://zenodo.org/records/23961021",
       "creators": [
         {
-          "name": "Zhu, Long Quan",
+          "name": "Zhu, Yu Bo",
           "orcid": "0009-0004-4540-8082",
           "affiliation": "iLang Inc."
         }
@@ -288,7 +288,7 @@
         {
           "id": "1",
           "title": "iLang Protocol Specification (v5.0.4)",
-          "authors": "Zhu, Long Quan",
+          "authors": "Zhu, Yu Bo",
           "year": 2026,
           "doi": "10.5281/zenodo.23824138",
           "url": "https://doi.org/10.5281/zenodo.23824138",
@@ -296,7 +296,7 @@
           "note": "引用固定版本归档；其中包含 Source Book，非独立的硬件验证成果。",
           "author_identifiers": [
             {
-              "name": "Zhu, Long Quan",
+              "name": "Zhu, Yu Bo",
               "orcid": "0009-0004-4540-8082",
               "evidence_url": "https://zenodo.org/api/records/23824138",
               "evidence_type": "publisher_deposited"
@@ -417,7 +417,7 @@
       "record_url": "https://zenodo.org/records/23961041",
       "creators": [
         {
-          "name": "Zhu, Long Quan",
+          "name": "Zhu, Yu Bo",
           "orcid": "0009-0004-4540-8082",
           "affiliation": "iLang Inc."
         }
@@ -616,7 +616,7 @@
       "record_url": "https://zenodo.org/records/23961043",
       "creators": [
         {
-          "name": "Zhu, Long Quan",
+          "name": "Zhu, Yu Bo",
           "orcid": "0009-0004-4540-8082",
           "affiliation": "iLang Inc."
         }
@@ -738,7 +738,7 @@
       "record_url": "https://zenodo.org/records/23961045",
       "creators": [
         {
-          "name": "Zhu, Long Quan",
+          "name": "Zhu, Yu Bo",
           "orcid": "0009-0004-4540-8082",
           "affiliation": "iLang Inc."
         }
@@ -852,14 +852,14 @@
         {
           "id": "1",
           "title": "面向用户自主 AI 的设备配置协议：目标绑定、局部修复与证据验收",
-          "authors": "Zhu, Long Quan",
+          "authors": "Zhu, Yu Bo",
           "year": 2026,
           "doi": "10.5281/zenodo.23961041",
           "url": "https://doi.org/10.5281/zenodo.23961041",
           "relation": "cites",
           "author_identifiers": [
             {
-              "name": "Zhu, Long Quan",
+              "name": "Zhu, Yu Bo",
               "orcid": "0009-0004-4540-8082"
             }
           ],
@@ -928,7 +928,7 @@
       "record_url": "https://zenodo.org/records/23963553",
       "creators": [
         {
-          "name": "Zhu, Long Quan",
+          "name": "Zhu, Yu Bo",
           "orcid": "0009-0004-4540-8082",
           "affiliation": "iLang Inc."
         }
@@ -1036,14 +1036,14 @@
         {
           "id": "1",
           "title": "面向用户自主 AI 的设备配置协议：目标绑定、局部修复与证据验收",
-          "authors": "Zhu, Long Quan",
+          "authors": "Zhu, Yu Bo",
           "year": 2026,
           "doi": "10.5281/zenodo.23961041",
           "url": "https://doi.org/10.5281/zenodo.23961041",
           "relation": "cites",
           "author_identifiers": [
             {
-              "name": "Zhu, Long Quan",
+              "name": "Zhu, Yu Bo",
               "orcid": "0009-0004-4540-8082",
               "evidence_url": "https://zenodo.org/api/records/23961041",
               "evidence_type": "publisher_deposited"
@@ -1053,14 +1053,14 @@
         {
           "id": "2",
           "title": "本地网络诊断的有限测量与主动提交协议",
-          "authors": "Zhu, Long Quan",
+          "authors": "Zhu, Yu Bo",
           "year": 2026,
           "doi": "10.5281/zenodo.23961045",
           "url": "https://doi.org/10.5281/zenodo.23961045",
           "relation": "cites",
           "author_identifiers": [
             {
-              "name": "Zhu, Long Quan",
+              "name": "Zhu, Yu Bo",
               "orcid": "0009-0004-4540-8082",
               "evidence_url": "https://zenodo.org/api/records/23961045",
               "evidence_type": "publisher_deposited"
@@ -1126,7 +1126,7 @@
       "record_url": "https://zenodo.org/records/23963555",
       "creators": [
         {
-          "name": "Zhu, Long Quan",
+          "name": "Zhu, Yu Bo",
           "orcid": "0009-0004-4540-8082",
           "affiliation": "iLang Inc."
         }
@@ -1240,7 +1240,7 @@
         {
           "id": "4",
           "title": "华润（Fanqiang Guide）：面向 AI 设备配置的知识组织、执行协议与诊断体系",
-          "authors": "Zhu, Long Quan",
+          "authors": "Zhu, Yu Bo",
           "year": 2026,
           "doi": "10.5281/zenodo.23961021",
           "url": "https://doi.org/10.5281/zenodo.23961021",
@@ -1249,7 +1249,7 @@
         {
           "id": "5",
           "title": "iLang Protocol Specification (v5.1.3)",
-          "authors": "Zhu, Long Quan",
+          "authors": "Zhu, Yu Bo",
           "year": 2026,
           "doi": "10.5281/zenodo.21821452",
           "url": "https://doi.org/10.5281/zenodo.21821452",
@@ -1260,7 +1260,7 @@
       "publication_date": "2026-12-05",
       "creators": [
         {
-          "name": "Zhu, Long Quan",
+          "name": "Zhu, Yu Bo",
           "orcid": "0009-0004-4540-8082",
           "affiliation": "iLang Inc."
         }
@@ -1377,7 +1377,7 @@
         {
           "id": "6",
           "title": "本地网络诊断的有限测量与主动提交协议",
-          "authors": "Zhu, Long Quan",
+          "authors": "Zhu, Yu Bo",
           "year": 2026,
           "doi": "10.5281/zenodo.23961045",
           "url": "https://doi.org/10.5281/zenodo.23961045",
@@ -1388,7 +1388,7 @@
       "publication_date": "2026-12-05",
       "creators": [
         {
-          "name": "Zhu, Long Quan",
+          "name": "Zhu, Yu Bo",
           "orcid": "0009-0004-4540-8082",
           "affiliation": "iLang Inc."
         }

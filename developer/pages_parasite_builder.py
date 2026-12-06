@@ -580,7 +580,7 @@ def build_tools_catalog_page(lib_by_id: dict[str, dict], css_ver: str, js_ver: s
             "identifier": "https://doi.org/10.5281/zenodo.24876802",
             "license": "https://opensource.org/licenses/MIT",
             "isAccessibleForFree": True,
-            "creator": {"@type": "Person", "name": "Zhu, Long Quan", "sameAs": "https://orcid.org/0009-0004-4540-8082"},
+            "creator": {"@type": "Person", "name": "Zhu, Yu Bo", "sameAs": "https://orcid.org/0009-0004-4540-8082"},
             "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": PAGES_BASE + "data/library.json"}],
         },
     }
@@ -672,7 +672,7 @@ def build_merlin_routers_page(merlin_items: list[dict], css_ver: str, js_ver: st
             "identifier": "https://doi.org/10.5281/zenodo.24876806",
             "license": "https://opensource.org/licenses/MIT",
             "isAccessibleForFree": True,
-            "creator": {"@type": "Person", "name": "Zhu, Long Quan", "sameAs": "https://orcid.org/0009-0004-4540-8082"},
+            "creator": {"@type": "Person", "name": "Zhu, Yu Bo", "sameAs": "https://orcid.org/0009-0004-4540-8082"},
         },
     }
     return rel_path, shell(rel_prefix="./", canonical_path=rel_path, title=title, description=description, body_html=body, jsonld_obj=jsonld, css_ver=css_ver, js_ver=js_ver)
