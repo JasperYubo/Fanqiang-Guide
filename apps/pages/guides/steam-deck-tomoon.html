@@ -64,7 +64,7 @@
       "description": "Steam Deck 与 ToMoon速查手册：先确认 SteamOS、Decky Loader 和 ToMoon 的版本，更新系统后遇到断网按项目的 DNS 恢复说明处理。关联核验项目：ToMoon；附纯英文 iLang 自动执行协议与一手官方出处。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-01",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-16",
       "keywords": [
         "Steam Deck",
         "SteamOS",
@@ -182,12 +182,12 @@
         
         <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
           <h2 id="checklist-h2">02 / 分步核对要点与实操避坑清单</h2>
-          <div id="step-1"><h3>1. 先确认插件能在当前 SteamOS 上加载</h3><p>ToMoon 是在 Steam Deck 上通过 Decky Loader 使用的插件。先记录 SteamOS 版本和更新通道，确认游戏模式里可以打开 Decky，再从 ToMoon 官方项目查看安装说明。</p><ul><li>使用自己的配置，先看插件是否加载，再测试目标应用。</li><li>分别验证游戏模式和桌面模式，记录重启后是否还能连接。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/YukiCoco/ToMoon">ToMoon 使用与恢复说明 ↗</a> · <a href="https://github.com/SteamDeckHomebrew/decky-loader">Decky Loader 官方项目 ↗</a></p></div><div id="step-2"><h3>2. SteamOS 更新后突然断网</h3><p>如果更新后 Decky 不能加载，ToMoon 可能没有完成退出时的 DNS 恢复。进入桌面模式，按 ToMoon README 的故障说明检查当前 DNS 并恢复该设备原来的网络设置。</p><ul><li>记录原先使用自动 DNS 还是自定义 DNS。</li><li>恢复后先验证普通域名能解析，再打开目标应用；最后重启并检查。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/YukiCoco/ToMoon">ToMoon 使用与恢复说明 ↗</a></p></div>
+          <div id="step-1"><h3>1. 先确认插件能在当前 SteamOS 上加载</h3><p>ToMoon 是在 Steam Deck 上通过 Decky Loader 使用的插件。先记录 SteamOS 版本和更新通道，确认游戏模式里可以打开 Decky，再从 ToMoon 官方项目查看安装说明。</p><ul><li>使用自己的配置，先看插件是否加载，再测试目标应用。</li><li>分别验证游戏模式和桌面模式，记录重启后是否还能连接。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/YukiCoco/ToMoon" target="_blank" rel="noopener noreferrer">ToMoon 使用与恢复说明 ↗</a> · <a href="https://github.com/SteamDeckHomebrew/decky-loader" target="_blank" rel="noopener noreferrer">Decky Loader 官方项目 ↗</a></p></div><div id="step-2"><h3>2. SteamOS 更新后突然断网</h3><p>如果更新后 Decky 不能加载，ToMoon 可能没有完成退出时的 DNS 恢复。进入桌面模式，按 ToMoon README 的故障说明检查当前 DNS 并恢复该设备原来的网络设置。</p><ul><li>记录原先使用自动 DNS 还是自定义 DNS。</li><li>恢复后先验证普通域名能解析，再打开目标应用；最后重启并检查。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/YukiCoco/ToMoon" target="_blank" rel="noopener noreferrer">ToMoon 使用与恢复说明 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="faq" aria-labelledby="faq-h2">
           <h2 id="faq-h2">03 / 高频问题速答</h2>
-          <div id="faq-1"><h3>Q1：系统升级后 ToMoon 消失，为什么连普通网页都打不开？</h3><p>项目记录了 Decky 失效而旧 DNS 配置仍生效的情况。先在桌面模式恢复 DNS 并验证普通网络，再核对 Decky 与当前 SteamOS 的兼容性。</p><p class="src-bar">参考来源：<a href="https://github.com/YukiCoco/ToMoon">ToMoon 使用与恢复说明 ↗</a> · <a href="https://github.com/SteamDeckHomebrew/decky-loader">Decky Loader 官方项目 ↗</a></p></div>
+          <div id="faq-1"><h3>Q1：系统升级后 ToMoon 消失，为什么连普通网页都打不开？</h3><p>项目记录了 Decky 失效而旧 DNS 配置仍生效的情况。先在桌面模式恢复 DNS 并验证普通网络，再核对 Decky 与当前 SteamOS 的兼容性。</p><p class="src-bar">参考来源：<a href="https://github.com/YukiCoco/ToMoon" target="_blank" rel="noopener noreferrer">ToMoon 使用与恢复说明 ↗</a> · <a href="https://github.com/SteamDeckHomebrew/decky-loader" target="_blank" rel="noopener noreferrer">Decky Loader 官方项目 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="ilang-book" aria-labelledby="ilang-h2">
@@ -267,7 +267,7 @@
         <div class="aside-box">
           <h2>同类长期需求速查</h2>
           <nav>
-            <a href="./apple-tv-clients.html">Apple TV 客户端 →</a><a href="./ruleset-formats.html">分流规则格式与命中 →</a><a href="./vps-selection.html">VPS 选机核对表 →</a><a href="./ios-clients-comparison.html">iOS 五大客户端对比 →</a><a href="./vps-3xui-reality-vs-assistant.html">3x-ui、Reality 与自建方案对比 →</a><a href="./openwrt-nikki-openclash-passwall.html">Nikki、OpenClash 与 PassWall2 对比 →</a>
+            <a href="./apple-tv-clients.html">Apple TV 客户端 →</a><a href="./ruleset-formats.html">分流规则格式与命中 →</a><a href="./vps-selection.html">翻墙 VPS 推荐与搬瓦工购买 →</a><a href="./ios-clients-comparison.html">iOS 五大客户端对比 →</a><a href="./vps-3xui-reality-vs-assistant.html">3x-ui、Reality 与自建方案对比 →</a><a href="./openwrt-nikki-openclash-passwall.html">Nikki、OpenClash 与 PassWall2 对比 →</a>
             <a href="../tools-catalog.html">检索全部 314 条工具资料 →</a>
             <a href="../merlin-routers.html">查询 58 款华硕梅林型号 →</a>
           </nav>

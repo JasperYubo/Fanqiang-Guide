@@ -63,8 +63,8 @@
       "headline": "3x-ui、Reality 与自建方案对比：核心选型、核对清单与排障速查",
       "description": "3x-ui、Reality 与自建方案对比速查手册：手握一台海外 VPS 该装可视化面板、手写配置还是用内置 AI 助手？客观对比协议抗封锁能力、面板暴露面风险与换 IP 运维成本。关联核验项目：3X-UI、Xray-core、sing-box、Hysteria 2 协议；附纯英文 iLang 自动执行协议与一手官方出处。",
       "inLanguage": "zh-CN",
-      "datePublished": "2026-12-05",
-      "dateModified": "2026-12-05",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
       "keywords": [
         "3x-ui",
         "VLESS Reality",
@@ -165,7 +165,7 @@
         <h1>3x-ui、Reality 与自建方案对比：核心选型、核对清单与排障速查</h1>
         <p class="sub-lead">手握一台海外 VPS 该装可视化面板、手写配置还是用内置 AI 助手？客观对比协议抗封锁能力、面板暴露面风险与换 IP 运维成本。</p>
         <div class="sub-meta">
-          <span>资料核对日期：2026-12-05</span>
+          <span>资料核对日期：2026-12-16</span>
           <span>关联核验工具：4 项</span>
           <span>执行协议：Pure-English iLang v5.0</span>
         </div>
@@ -192,12 +192,12 @@
         
         <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
           <h2 id="checklist-h2">02 / 分步核对要点与实操避坑清单</h2>
-          <div id="step-1"><h3>1. 2026 自建主流协议怎么选：VLESS Reality 与 Hysteria2</h3><p>过去自建 Shadowsocks 裸奔或套粗糙伪装的时代已经翻篇。当前个人自建最稳的组合非常清晰：TCP 主力走 Xray 或 sing-box 的 VLESS + XTLS-Vision + Reality（借用高信誉目标站 TLS 1.3 握手特征，免买域名也能起步），弱网高丢包线路补充 Hysteria2（基于定制 QUIC 拥塞控制，晚高峰抢带宽能力极强，但必须自备正规域名证书并防运营商针对 UDP 限流）。</p><div class="table-wrap"><table><thead><tr><th scope="col">自建管理方式</th><th scope="col">代表工具</th><th scope="col">优点</th><th scope="col">长期运维痛点</th></tr></thead><tbody><tr><td>Web 可视化面板</td><td>3x-ui（MHSanaei 活跃分支）</td><td>点鼠标加多用户、设流量上限直观</td><td>面板 HTTP 端口本身若未藏在路径加 TLS 后极易被扫描识别；IP 被封后仍需人工迁机导配置</td></tr><tr><td>纯命令行配置</td><td>Xray / sing-box 官方二进制</td><td>资源占用最低、攻击面最小</td><td>改 JSON 括号漏个逗号服务就挂，查日志、续证书、套家宽链式出口全靠自己记命令</td></tr><tr><td>自有域名加本机 AI 助手</td><td>华润服务器助手（Debian 12 + PicoClaw）</td><td>DNS-01 自动签证书、固定域名不改客户端订阅、云厂商官方 API 自动换 IP、中文对话排错</td><td>需准备一个托管在 Cloudflare 的自有域名加 10 元 DeepSeek API 额度</td></tr></tbody></table></div><ul><li>切记区分原版 x-ui 与 3x-ui：早期原版 vaxilu/x-ui 已停更多年且存在已知安全漏洞，若坚持用面板务必只选持续维护的 MHSanaei/3x-ui 并强制修改随机根路径、强密码与开启面板 TLS。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/MHSanaei/3x-ui">3x-ui 官方 GitHub 仓库 ↗</a> · <a href="https://xtls.github.io/config/transport.html">Xray Reality 官方原理与配置文档 ↗</a> · <a href="https://v2.hysteria.network/zh/">Hysteria 2 官方部署文档 ↗</a> · <a href="https://fanqiang.guide/server/">华润服务器助手安装与自愈架构说明 ↗</a></p></div><div id="step-2"><h3>2. 为什么固定自有域名比裸 IP 订阅省心十倍</h3><p>拿裸 IP 配 Reality 图一时省事，一旦赶上敏感期 IP 被阻断，你家里手机、电脑、平板、电视和路由器上的节点地址全得挨个手动改一遍。把连接入口锚定在你自己的 Cloudflare 域名上（默认仅灰云 DNS 解析），配合华润服务器助手在 Debian 12 本机驻留维护：即便后端 VPS 换了新公网 IP，只要 DNS 解析切过去，全家所有设备一行订阅都不用改自动恢复连接。</p><ul><li>已经有干净的 Debian 12 x64 VPS？直接去本站「服务器助手」页复制一行安装命令，全程在自己终端本地输入凭据，每 6 小时经隔离容器门禁安全自更新。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/server/">华润服务器助手安装入口 ↗</a> · <a href="https://fanqiang.guide/research/server-self-healing-ops/">面向自有 VPS 的自愈网络运维协议（本站 DOI 报告） ↗</a></p></div>
+          <div id="step-1"><h3>1. 2026 自建主流协议怎么选：VLESS Reality 与 Hysteria2</h3><p>过去自建 Shadowsocks 裸奔或套粗糙伪装的时代已经翻篇。当前个人自建最稳的组合非常清晰：TCP 主力走 Xray 或 sing-box 的 VLESS + XTLS-Vision + Reality（借用高信誉目标站 TLS 1.3 握手特征，免买域名也能起步），弱网高丢包线路补充 Hysteria2（基于定制 QUIC 拥塞控制，晚高峰抢带宽能力极强，但必须自备正规域名证书并防运营商针对 UDP 限流）。</p><div class="table-wrap"><table><thead><tr><th scope="col">自建管理方式</th><th scope="col">代表工具</th><th scope="col">优点</th><th scope="col">长期运维短板</th></tr></thead><tbody><tr><td>Web 可视化面板</td><td>3x-ui（MHSanaei 活跃分支）</td><td>点鼠标加多用户、设流量上限直观</td><td>面板 HTTP 端口本身若未藏在路径加 TLS 后极易被扫描识别；IP 被封后仍需人工迁机导配置</td></tr><tr><td>纯命令行配置</td><td>Xray / sing-box 官方二进制</td><td>资源占用最低、攻击面最小</td><td>改 JSON 括号漏个逗号服务就挂，查日志、续证书、套家宽链式出口全靠自己记命令</td></tr><tr><td>自有域名加本机 AI 助手</td><td>华润服务器助手（Debian 12 + PicoClaw）</td><td>DNS-01 自动签证书、固定域名不改客户端订阅、云厂商官方 API 自动换 IP、中文对话排错</td><td>需准备一个托管在 Cloudflare 的自有域名加 10 元 DeepSeek API 额度</td></tr></tbody></table></div><ul><li>切记区分原版 x-ui 与 3x-ui：早期原版 vaxilu/x-ui 已停更多年且存在已知安全漏洞，若坚持用面板务必只选持续维护的 MHSanaei/3x-ui 并强制修改随机根路径、强密码与开启面板 TLS。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/MHSanaei/3x-ui" target="_blank" rel="noopener noreferrer">3x-ui 官方 GitHub 仓库 ↗</a> · <a href="https://xtls.github.io/config/transport.html" target="_blank" rel="noopener noreferrer">Xray Reality 官方原理与配置文档 ↗</a> · <a href="https://v2.hysteria.network/zh/" target="_blank" rel="noopener noreferrer">Hysteria 2 官方部署文档 ↗</a> · <a href="https://fanqiang.guide/server/">华润服务器助手安装与自愈架构说明 ↗</a></p></div><div id="step-2"><h3>2. 为什么固定自有域名比裸 IP 订阅省心十倍</h3><p>拿裸 IP 配 Reality 图一时省事，一旦赶上敏感期 IP 被阻断，你家里手机、电脑、平板、电视和路由器上的节点地址全得挨个手动改一遍。把连接入口锚定在你自己的 Cloudflare 域名上（默认仅灰云 DNS 解析），配合华润服务器助手在 Debian 12 本机驻留维护：即便后端 VPS 换了新公网 IP，只要 DNS 解析切过去，全家所有设备一行订阅都不用改自动恢复连接。</p><ul><li>还没有买海外服务器？国内晚高峰求稳且需支付宝付款，可先看《翻墙 VPS 推荐与搬瓦工购买指南》或从搬瓦工官方入口（bandwagonhost.cloud）选 CN2 GIA-E 机型装 Debian 12 x64。</li><li>已经有干净的 Debian 12 x64 VPS？直接去本站“服务器助手”页复制一行安装命令，全程在自己终端本地输入凭据，每 6 小时经隔离容器门禁安全自更新。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/guides/vps-selection.html">翻墙 VPS 推荐与搬瓦工 CN2 GIA 购买指南 ↗</a> · <a href="https://bandwagonhost.cloud/" target="_blank" rel="noopener noreferrer">搬瓦工（BandwagonHost）官方选机入口 ↗</a> · <a href="https://fanqiang.guide/server/">华润服务器助手安装入口 ↗</a> · <a href="https://fanqiang.guide/research/server-self-healing-ops/">面向自有 VPS 的自愈网络运维协议（本站 DOI 报告） ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="faq" aria-labelledby="faq-h2">
           <h2 id="faq-h2">03 / 高频问题速答</h2>
-          <div id="faq-1"><h3>Q1：VLESS Reality 借用别人大厂域名（SNI）随便填 microsoft.com 就行吗？</h3><p>不建议盲填热门公共大站。理想的目标站（dest）应当与你的 VPS 同机房或同邻近区域、支持 TLS 1.3 与 H2、无重定向跳回且不在阻断名单内；偷懒乱填跨洲大站会导致握手延迟翻倍甚至特征异常。</p><p class="src-bar">参考来源：<a href="https://xtls.github.io/config/transport.html">Xray Reality 官方原理与配置文档 ↗</a></p></div><div id="faq-2"><h3>Q2：装了 3x-ui 面板为什么刚搭好两天端口或 IP 就挂了？</h3><p>最常见原因是直接用明文 HTTP 加默认端口在公网打开面板登录页，流量特征被主动探测直接标记。任何管理面板若不绑定本地回环（SSH 端口转发访问）或严格套上合法域名 TLS 与随机长路径，存活率都会大幅下降。</p><p class="src-bar">参考来源：<a href="https://github.com/MHSanaei/3x-ui">3x-ui 官方安全配置文档 ↗</a></p></div>
+          <div id="faq-1"><h3>Q1：VLESS Reality 借用别人大厂域名（SNI）随便填 microsoft.com 就行吗？</h3><p>不建议盲填热门公共大站。理想的目标站（dest）应当与你的 VPS 同机房或同邻近区域、支持 TLS 1.3 与 H2、无重定向跳回且不在阻断名单内；偷懒乱填跨洲大站会导致握手延迟翻倍甚至特征异常。</p><p class="src-bar">参考来源：<a href="https://xtls.github.io/config/transport.html" target="_blank" rel="noopener noreferrer">Xray Reality 官方原理与配置文档 ↗</a></p></div><div id="faq-2"><h3>Q2：装了 3x-ui 面板为什么刚搭好两天端口或 IP 就挂了？</h3><p>最常见原因是直接用明文 HTTP 加默认端口在公网打开面板登录页，流量特征被主动探测直接标记。任何管理面板若不绑定本地回环（SSH 端口转发访问）或严格套上合法域名 TLS 与随机长路径，存活率都会大幅下降。</p><p class="src-bar">参考来源：<a href="https://github.com/MHSanaei/3x-ui" target="_blank" rel="noopener noreferrer">3x-ui 官方安全配置文档 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="ilang-book" aria-labelledby="ilang-h2">

@@ -18,7 +18,7 @@ MAIN_BASE = "https://fanqiang.guide/"
 GA4_ID = "G-V0RLGGS7FB"
 GSC_TAG = "0LlX6dbNInuEYaZql-iJcaSGNzM01ff6TfBkJbING8c"
 SOCIAL_ALT = "Fanqiang Guide 华润开源翻墙与科学上网工具库、排障速查表、远程 MCP 与自愈服务器助手"
-TODAY = "2026-12-05"
+TODAY = "2026-12-16"
 
 PAGES_SEO_TITLES = {
     "client-downloads": "翻墙软件与科学上网客户端官方下载核对表｜Fanqiang Guide",
@@ -38,7 +38,7 @@ PAGES_SEO_TITLES = {
     "steam-deck-tomoon": "Steam Deck 安装 ToMoon 插件与断网 DNS 恢复｜Fanqiang Guide",
     "apple-tv-clients": "Apple TV tvOS 科学上网客户端与旁路由验收速查｜Fanqiang Guide",
     "ruleset-formats": "SRS、MRS 与经典分流规则集格式及命中验证速查｜Fanqiang Guide",
-    "vps-selection": "自建节点海外 VPS 选机五项指标与换 IP 政策表｜Fanqiang Guide",
+    "vps-selection": "翻墙 VPS 推荐与搬瓦工 CN2 GIA 购买避坑速查｜Fanqiang Guide",
     "ip-purity-dns-webrtc-check": "IP 纯净度、双栈 IPv6 与 WebRTC 泄露在线自检｜Fanqiang Guide",
     "tailscale-exit-node": "Tailscale 异地组网与海外 Exit Node 出口速查｜Fanqiang Guide",
     "cloudflare-warp-guide": "Cloudflare WARP 链式代理洗白机房脏 IP 速查｜Fanqiang Guide",
@@ -116,6 +116,12 @@ def nodash(val: object) -> str:
     if s.startswith(("http://", "https://", "./", "../", "/")):
         return s
     return s.replace("——", "，").replace("\u2014", " -> ").replace("\u2013", "-")
+
+
+def ext_attrs(url: str) -> str:
+    if url.startswith(("https://", "http://")) and not url.startswith((PAGES_BASE, MAIN_BASE)):
+        return ' target="_blank" rel="noopener noreferrer"'
+    return ""
 
 
 def e(val: object) -> str:
@@ -334,9 +340,14 @@ def build_guide_subpage(g: dict, all_guides: list[dict], idx: int, lib_by_id: di
         tbl = render_table(sec["table"]) if "table" in sec else ""
         paras = "".join(f"<p>{e(p)}</p>" for p in sec.get("paragraphs", []))
         bullets = ("<ul>" + "".join(f"<li>{e(b)}</li>" for b in sec["bullets"]) + "</ul>") if sec.get("bullets") else ""
-        srcs = " · ".join(f'<a href="{e(s["url"])}">{e(s["label"])} ↗</a>' for s in sec.get("sources", []))
+        bwh_btn = (
+            '<p style="margin-top:14px"><a class="button button-primary" href="https://bandwagonhost.cloud/" target="_blank" rel="noopener noreferrer">打开搬瓦工（BandwagonHost）CN2 GIA 官方选机入口 ↗</a></p>'
+            if (slug == "vps-selection" and s_i == 2)
+            else ""
+        )
+        srcs = " · ".join(f'<a href="{e(s["url"])}"{ext_attrs(s["url"])}>{e(s["label"])} ↗</a>' for s in sec.get("sources", []))
         src_html = f'<p class="src-bar">一手依据：{srcs}</p>' if srcs else ""
-        sec_blocks.append(f'<div id="step-{s_i}"><h3>{s_i}. {e(sec["heading"])}</h3>{paras}{tbl}{bullets}{src_html}</div>')
+        sec_blocks.append(f'<div id="step-{s_i}"><h3>{s_i}. {e(sec["heading"])}</h3>{paras}{tbl}{bullets}{bwh_btn}{src_html}</div>')
 
     checklist_card = f"""
         <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
@@ -348,7 +359,7 @@ def build_guide_subpage(g: dict, all_guides: list[dict], idx: int, lib_by_id: di
     faq_items_html = []
     faq_ld_entities = []
     for q_i, fq in enumerate(g.get("faq", []), 1):
-        f_srcs = " · ".join(f'<a href="{e(s["url"])}">{e(s["label"])} ↗</a>' for s in fq.get("sources", []))
+        f_srcs = " · ".join(f'<a href="{e(s["url"])}"{ext_attrs(s["url"])}>{e(s["label"])} ↗</a>' for s in fq.get("sources", []))
         faq_items_html.append(
             f'<div id="faq-{q_i}"><h3>Q{q_i}：{e(fq["question"])}</h3><p>{e(fq["answer"])}</p>'
             + (f'<p class="src-bar">参考来源：{f_srcs}</p>' if f_srcs else "")

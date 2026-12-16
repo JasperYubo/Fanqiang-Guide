@@ -51,6 +51,7 @@ const intentRules = [
   [/关了梯子|拒绝连接|上不了网|系统代理残留/i, ['proxy-no-internet-fix'], 16],
   [/已损坏|无法打开|xattr|gatekeeper/i, ['macos-damaged-app-fix'], 18],
   [/3x-ui|x-ui|hysteria2/i, ['vps-3xui-reality-vs-assistant'], 15],
+  [/搬瓦工|bandwagon|bwh|买\s*vps|选机|cn2\s*gia|翻墙\s*vps|海外\s*vps|自建.*买哪家/i, ['vps-selection'], 18],
   [/被墙|端口被封|换\s*ip/i, ['vps-ip-blocked-check-fix'], 16],
   [/\bgit\b|wsl2|docker|cursor/i, ['developer-cli-git-docker-proxy'], 16],
   [/chatgpt|claude|gemini|封号|降智/i, ['ai-chatgpt-claude-network-guide'], 16],

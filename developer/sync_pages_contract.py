@@ -56,17 +56,21 @@ def book_cards(books: list[dict]) -> str:
 def field_guide_cards(product):
     """Keep all source links and checks readable in the standalone Pages entry."""
     escape = html.escape
+    def ext_attr(u):
+        if u.startswith(("https://", "http://")) and not u.startswith((product["site_url"], product["pages_url"])):
+            return ' target="_blank" rel="noopener noreferrer"'
+        return ""
     cards = []
     for guide in product["field_guides"]:
         sections = []
         for section in guide["sections"]:
-            parts = ["<h4>" + escape(section["heading"]) + "</h4>"]
+            parts = ["<h3>" + escape(section["heading"]) + "</h3>"]
             parts.extend("<p>" + escape(p) + "</p>" for p in section["paragraphs"])
             if "table" in section:
                 parts.append(provider().render_checklist(section["table"]))
             if section.get("bullets"):
                 parts.append("<ul>" + "".join("<li>" + escape(b) + "</li>" for b in section["bullets"]) + "</ul>")
-            parts.append("<p>" + " · ".join('<a href="' + escape(s["url"], quote=True) + '">' +
+            parts.append("<p>" + " · ".join('<a href="' + escape(s["url"], quote=True) + '"' + ext_attr(s["url"]) + '>' +
                          escape(s["label"]) + '</a>' for s in section["sources"]) + "</p>")
             sections.extend(parts)
         url = product["site_url"] + "guides/" + guide["slug"] + ".html"

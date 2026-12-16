@@ -64,7 +64,7 @@
       "description": "海外翻墙回国指南速查手册：针对海外党看 B 站番剧、听网易云 QQ 音乐、打国服低延迟与刷国内政务网需求，讲清回国分流边界与低成本合规方案。关联核验项目：Tailscale、Shadowrocket、Clash Verge Rev、sing-box；附纯英文 iLang 自动执行协议与一手官方出处。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-05",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-16",
       "keywords": [
         "翻墙回国",
         "回国VPN",
@@ -184,12 +184,12 @@
         
         <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
           <h2 id="checklist-h2">02 / 分步核对要点与实操避坑清单</h2>
-          <div id="step-1"><h3>1. 「翻墙出去」和「翻墙回国」在技术与合规上完全是两套逻辑</h3><p>在谷歌搜「翻墙」的人群里有相当大比例是身处北美、欧洲、日本、澳洲的留学生和华人，遇到的问题正好反过来：打开网易云音乐全灰无版权、爱优腾与 B 站提示仅限中国大陆地区播放、访问国内学校教务网或地方政务小程序超时。</p><p>千万注意一条高压红线：绝对不要租用国内阿里云、腾讯云等商业云服务器公开搭建面向多人的代理转发服务，国内机房对异常跨境代理协议监管极严，轻则秒封实例清退账号。个人合规自用只走下面两条稳路。</p><ul><li>路径一（家里有宽带且带公网或可打洞）：在国内老家路由器、NAS 或低功耗盒子上装好 Tailscale 并设为 Exit Node，你在国外只有看限制版权节目或办国内网银政务时切一下老家节点，走的是自家真实家庭宽带 IP，永不触发风控且零月租。</li><li>路径二（无国内设备条件）：只针对音视频版权检测域名按需开启正规商业回国加速应用，切忌开全局把海外本地工作学习流量绕回国内白白增加两百毫秒延迟。</li></ul><p class="src-bar">一手依据：<a href="https://tailscale.com/kb/1103/exit-nodes">Tailscale Exit Nodes 官方指南 ↗</a> · <a href="https://sing-box.sagernet.org/configuration/route/">sing-box 路由分流规则文档 ↗</a></p></div><div id="step-2"><h3>2. 用规则集实现「仅受限国内音视频走回国、其余海外本地直连」</h3><p>在海外如果把所有流量一股脑塞进回国通道，你刷本地 Google、Canvas 课程网和 YouTube 都会卡成幻灯片。正确配法是在 Shadowrocket、Surge 或 Clash Verge Rev 里将默认最终策略（FINAL / MATCH）设为 DIRECT（海外本地直连），只把特定的大陆音视频鉴权域名指给你的回国节点。</p><ul><li>验证分流是否配对：同时打开 ip.sb（应显示你所在的海外真实本地 IP）和国内视频客户端版权检测页（应正常播放不弹地区提示），两边互不干扰才算合格。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/guides/ruleset-formats.html">本站分流规则格式与命中验证指南 ↗</a></p></div>
+          <div id="step-1"><h3>1. 「翻墙出去」和「翻墙回国」在技术与合规上完全是两套逻辑</h3><p>在谷歌搜「翻墙」的人群里有相当大比例是身处北美、欧洲、日本、澳洲的留学生和华人，遇到的问题正好反过来：打开网易云音乐全灰无版权、爱优腾与 B 站提示仅限中国大陆地区播放、访问国内学校教务网或地方政务小程序超时。</p><p>千万注意一条高压红线：绝对不要租用国内阿里云、腾讯云等商业云服务器公开搭建面向多人的代理转发服务，国内机房对异常跨境代理协议监管极严，轻则秒封实例清退账号。个人合规自用只走下面两条稳路。</p><ul><li>路径一（家里有宽带且带公网或可打洞）：在国内老家路由器、NAS 或低功耗盒子上装好 Tailscale 并设为 Exit Node，你在国外只有看限制版权节目或办国内网银政务时切一下老家节点，走的是自家真实家庭宽带 IP，永不触发风控且零月租。</li><li>路径二（无国内设备条件）：只针对音视频版权检测域名按需开启正规商业回国加速应用，切忌开全局把海外本地工作学习流量绕回国内白白增加两百毫秒延迟。</li></ul><p class="src-bar">一手依据：<a href="https://tailscale.com/kb/1103/exit-nodes" target="_blank" rel="noopener noreferrer">Tailscale Exit Nodes 官方指南 ↗</a> · <a href="https://sing-box.sagernet.org/configuration/route/" target="_blank" rel="noopener noreferrer">sing-box 路由分流规则文档 ↗</a></p></div><div id="step-2"><h3>2. 用规则集实现「仅受限国内音视频走回国、其余海外本地直连」</h3><p>在海外如果把所有流量一股脑塞进回国通道，你刷本地 Google、Canvas 课程网和 YouTube 都会卡成幻灯片。正确配法是在 Shadowrocket、Surge 或 Clash Verge Rev 里将默认最终策略（FINAL / MATCH）设为 DIRECT（海外本地直连），只把特定的大陆音视频鉴权域名指给你的回国节点。</p><ul><li>验证分流是否配对：同时打开 ip.sb（应显示你所在的海外真实本地 IP）和国内视频客户端版权检测页（应正常播放不弹地区提示），两边互不干扰才算合格。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/guides/ruleset-formats.html">本站分流规则格式与命中验证指南 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="faq" aria-labelledby="faq-h2">
           <h2 id="faq-h2">03 / 高频问题速答</h2>
-          <div id="faq-1"><h3>Q1：人在国外用老家宽带挂 Tailscale Exit Node 回国很慢怎么提速？</h3><p>跨国运营商晚高峰对普通 UDP 丢包较高。确认老家宽带光猫已改桥接或开了 UPnP 让 Tailscale 实现 P2P 直连（tailscale status 显示 direct 而非 relay），避开跨洋公共中继即可大幅提速。</p><p class="src-bar">参考来源：<a href="https://tailscale.com/kb/1257/connection-types">Tailscale 直连与 NAT 穿透说明 ↗</a></p></div>
+          <div id="faq-1"><h3>Q1：人在国外用老家宽带挂 Tailscale Exit Node 回国很慢怎么提速？</h3><p>跨国运营商晚高峰对普通 UDP 丢包较高。确认老家宽带光猫已改桥接或开了 UPnP 让 Tailscale 实现 P2P 直连（tailscale status 显示 direct 而非 relay），避开跨洋公共中继即可大幅提速。</p><p class="src-bar">参考来源：<a href="https://tailscale.com/kb/1257/connection-types" target="_blank" rel="noopener noreferrer">Tailscale 直连与 NAT 穿透说明 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="ilang-book" aria-labelledby="ilang-h2">

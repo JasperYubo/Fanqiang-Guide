@@ -14,10 +14,10 @@ const records = query => JSON.parse(retrieve(query).facts).records;
 const base = {question:'RT-AX58U V2 和 V1 有何不同？', answer:'两个修订对应的来源分支不同，不能据固件列表推定插件兼容或实测成功。',sources:[{title:'梅林型号来源',url:'https://fanqiang.guide/guides/merlin-models.html'}],createdAt:'2026-09-13T00:00:00Z'};
 function states(text) {const rows=new Map();for(const line of text.split('\n')){const match=line.match(/^::STATE\{@([^,]+), value:(.*)\}$/);if(match)rows.set(match[1],JSON.parse(match[2]));}return rows;}
 
-test('complete public snapshot: 38 guides / 95 FAQ / 314 directory / 58 models',()=>{
-  assert.equal(GUIDES.length,38);assert.equal(GUIDES.reduce((n,g)=>n+g.faq.length,0),95);assert.equal(LIBRARY.length,314);assert.equal(MODELS.length,58);assert.ok(MODELS.every(m=>m.tested===false));
+test('complete public snapshot: 38 guides / 97 FAQ / 314 directory / 58 models',()=>{
+  assert.equal(GUIDES.length,38);assert.equal(GUIDES.reduce((n,g)=>n+g.faq.length,0),97);assert.equal(LIBRARY.length,314);assert.equal(MODELS.length,58);assert.ok(MODELS.every(m=>m.tested===false));
 });
-test('all 95 actual FAQ questions retrieve their exact uncut answer and current topic',()=>{
+test('all 97 actual FAQ questions retrieve their exact uncut answer and current topic',()=>{
   for(const g of GUIDES)for(const f of g.faq){const r=retrieve(f.question);assert.ok(r.topics.includes(g.slug),f.question);const fact=JSON.parse(r.facts).records.find(x=>x.slug===g.slug);assert.ok(fact.faq.some(x=>x.question===f.question&&x.answer===f.answer),f.question);}
 });
 test('all 58 complete model names retrieve themselves with unchanged qualifiers',()=>{
@@ -82,6 +82,9 @@ test('official core docs and free date-folder are actual source URLs',()=>{
   const urls=retrieve('Xray 和 sing-box 官方文档').sources.map(s=>s.url);
   assert.ok(urls.includes('https://xtls.github.io/'));assert.ok(urls.includes('https://sing-box.sagernet.org/'));
   assert.ok(retrieve('免费节点按日期查看').sources.some(s=>s.url==='https://github.com/JasperYubo/Fanqiang-Guide/tree/main/free-proxies'));
+  const bwh=retrieve('搬瓦工购买教程与翻墙买哪家 VPS 支持支付宝');
+  assert.ok(bwh.topics.includes('vps-selection'));
+  assert.ok(bwh.sources.some(s=>s.url==='https://bandwagonhost.cloud/'));
 });
 test('v2rayNG is not v2rayN; older reference provenance remains reference-only',()=>{
   const ng=records('v2rayNG').filter(x=>x.type==='library_reference');assert.ok(ng.some(x=>x.id==='v2rayng'));assert.ok(ng.every(x=>x.id!=='v2rayn'));

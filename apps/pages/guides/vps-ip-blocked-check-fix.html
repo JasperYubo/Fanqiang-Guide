@@ -63,8 +63,8 @@
       "headline": "VPS IP 被封检测与换 IP：核心选型、核对清单与排障速查",
       "description": "VPS IP 被封检测与换 IP速查手册：三分钟精准区分服务器宕机、单端口被封与整机 IP 被阻断，避免盲目销毁机器，教你低成本恢复或对接官方 API 自动换址。关联核验项目：Xray-core、sing-box；附纯英文 iLang 自动执行协议与一手官方出处。",
       "inLanguage": "zh-CN",
-      "datePublished": "2026-12-05",
-      "dateModified": "2026-12-05",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
       "keywords": [
         "IP被墙",
         "端口被封",
@@ -165,7 +165,7 @@
         <h1>VPS IP 被封检测与换 IP：核心选型、核对清单与排障速查</h1>
         <p class="sub-lead">三分钟精准区分服务器宕机、单端口被封与整机 IP 被阻断，避免盲目销毁机器，教你低成本恢复或对接官方 API 自动换址。</p>
         <div class="sub-meta">
-          <span>资料核对日期：2026-12-05</span>
+          <span>资料核对日期：2026-12-16</span>
           <span>关联核验工具：2 项</span>
           <span>执行协议：Pure-English iLang v5.0</span>
         </div>
@@ -192,12 +192,12 @@
         
         <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
           <h2 id="checklist-h2">02 / 分步核对要点与实操避坑清单</h2>
-          <div id="step-1"><h3>1. 先断症别瞎重装：一张矩阵分清到底封了哪一层</h3><p>节点突然连不上时，很多新手上来就重装系统，白白折腾一小时发现还是不通。其实只需对比「海外测速点」和「国内测速点」对 Ping（ICMP）与目标 TCP 端口（如 443 或 22）的响应，十秒钟就能确诊：</p><div class="table-wrap"><table><thead><tr><th scope="col">海外 Ping / TCP</th><th scope="col">国内 Ping（ICMP）</th><th scope="col">国内 TCP（22 / 443）</th><th scope="col">真实诊断结论与对应解法</th></tr></thead><tbody><tr><td>均不通</td><td>不通</td><td>不通</td><td>VPS 本身宕机、欠费停机或宿主机故障，去云厂商后台重启或看工单</td></tr><tr><td>海外全通</td><td>国内能 Ping 通</td><td>仅代理端口不通，22 能通</td><td>只是单端口被阻断或本机服务挂了！SSH 进去换个新监听端口或重启服务立解，无需换 IP</td></tr><tr><td>海外全通</td><td>国内能 Ping 通</td><td>国内所有 TCP 端口全超时</td><td>典型 TCP 协议层阻断，外部无法直连，需换公网 IP 或临时套支持 CDN 的中转</td></tr><tr><td>海外全通</td><td>国内完全不通</td><td>国内完全不通</td><td>整机 IPv4 被全面阻断，重装系统毫无意义，唯一根治是更换公网 IPv4（或经海外跳板救援）</td></tr></tbody></table></div><ul><li>检测工具用法：可用 itdog.cn 或 ping.pe 对比国内外多地 TCP Ping（测端口连通性不能只看普通 ICMP Ping，因为很多云厂商安全组默认禁 Ping）。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/research/server-self-healing-ops/">面向自有 VPS 的自愈网络运维协议 ↗</a> · <a href="https://fanqiang.guide/guides/vps-selection.html">华润 VPS 选机与换址核对指南 ↗</a></p></div><div id="step-2"><h3>2. 确诊 IP 被封后的三种正规恢复手段</h3><p>确认整机 IP 在国内不可达而海外全通后，按你购买的云厂商类型选择最低成本路径：</p><ul><li>支持弹性公网 IP（如 AWS Lightsail / EC2、阿里云国际、腾讯云国际、Hetzner Primary IP、Vultr、DigitalOcean）：直接在控制台或通过官方 API 申请一个新公网 IPv4 绑定到原实例并释放旧 IP，服务器里的系统和数据原封不动。</li><li>按小时计费机型：先给实例打快照或备份配置，新建一台同区实例验证新 IP 国内 TCP 443 全通后，再销毁旧实例。</li><li>长效免折腾方案：用华润服务器助手提前绑定自有域名与厂商 API 凭据，检测到入站真实阻断时按配额自动换绑新 IP、双点核验 TLS 通过后自动改写 Cloudflare DNS，全程不用你熬夜爬起来修。</li></ul><p class="src-bar">一手依据：<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html">AWS 弹性 IP 官方文档 ↗</a> · <a href="https://docs.hetzner.com/cloud/servers/primary-ips/faq/">Hetzner Primary IP 更换说明 ↗</a> · <a href="https://fanqiang.guide/server/">华润服务器助手文档 ↗</a></p></div>
+          <div id="step-1"><h3>1. 先断症别瞎重装：一张矩阵分清到底封了哪一层</h3><p>节点突然连不上时，很多新手上来就重装系统，白白折腾一小时发现还是不通。其实只需对比“海外测速点”和“国内测速点”对 Ping（ICMP）与目标 TCP 端口（如 443 或 22）的响应，十秒钟就能确诊：</p><div class="table-wrap"><table><thead><tr><th scope="col">海外 Ping / TCP</th><th scope="col">国内 Ping（ICMP）</th><th scope="col">国内 TCP（22 / 443）</th><th scope="col">真实诊断结论与对应解法</th></tr></thead><tbody><tr><td>均不通</td><td>不通</td><td>不通</td><td>VPS 本身宕机、欠费停机或宿主机故障，去云厂商后台重启或看工单</td></tr><tr><td>海外全通</td><td>国内能 Ping 通</td><td>仅代理端口不通，22 能通</td><td>只是单端口被阻断或本机服务挂了！SSH 进去换个新监听端口或重启服务立解，无需换 IP</td></tr><tr><td>海外全通</td><td>国内能 Ping 通</td><td>国内所有 TCP 端口全超时</td><td>典型 TCP 协议层阻断，外部无法直连，需换公网 IP 或临时套支持 CDN 的中转</td></tr><tr><td>海外全通</td><td>国内完全不通</td><td>国内完全不通</td><td>整机 IPv4 被全面阻断，重装系统毫无意义，唯一根治是更换公网 IPv4（或经海外跳板救援）</td></tr></tbody></table></div><ul><li>检测工具用法：可用 itdog.cn 或 ping.pe 对比国内外多地 TCP Ping（测端口连通性不能只看普通 ICMP Ping，因为很多云厂商安全组默认禁 Ping）。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/research/server-self-healing-ops/">面向自有 VPS 的自愈网络运维协议 ↗</a> · <a href="https://fanqiang.guide/guides/vps-selection.html">华润 VPS 选机与换址核对指南 ↗</a></p></div><div id="step-2"><h3>2. 确诊 IP 被封后的三种正规恢复手段</h3><p>确认整机 IP 在国内不可达而海外全通后，按你购买的云厂商类型选择最低成本路径：</p><ul><li>搬瓦工（BandwagonHost）CN2 GIA 机型：支持在 KiwiVM 后台先用官方阻断检测页核实状态，日常可一键免费自动快照并在支持的多机房之间热切换，或按官方规则更换可用 IP。</li><li>支持弹性公网 IP（如 AWS Lightsail / EC2、阿里云国际、腾讯云国际、Hetzner Primary IP、Vultr、DigitalOcean）：直接在控制台或通过官方 API 申请一个新公网 IPv4 绑定到原实例并释放旧 IP，服务器里的系统和数据原封不动。</li><li>按小时计费机型：先给实例打快照或备份配置，新建一台同区实例验证新 IP 国内 TCP 443 全通后，再销毁旧实例。</li><li>长效免折腾方案：用华润服务器助手提前绑定自有域名与厂商 API 凭据，检测到入站真实阻断时按配额自动换绑新 IP、双点核验 TLS 通过后自动改写 Cloudflare DNS，全程不用你熬夜爬起来修。</li></ul><p class="src-bar">一手依据：<a href="https://bandwagonhost.cloud/" target="_blank" rel="noopener noreferrer">搬瓦工（BandwagonHost）官方选机与 KiwiVM 方案 ↗</a> · <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html" target="_blank" rel="noopener noreferrer">AWS 弹性 IP 官方文档 ↗</a> · <a href="https://docs.hetzner.com/cloud/servers/primary-ips/faq/" target="_blank" rel="noopener noreferrer">Hetzner Primary IP 更换说明 ↗</a> · <a href="https://fanqiang.guide/server/">华润服务器助手文档 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="faq" aria-labelledby="faq-h2">
           <h2 id="faq-h2">03 / 高频问题速答</h2>
-          <div id="faq-1"><h3>Q1：刚开出来的新 VPS 一装上系统国内就 Ping 不通，是我刚装的软件被秒封了吗？</h3><p>不是。热门低价机房的回收地址池里常混有前任租户留下的历史被封 IP。新开机器第一步什么都别装，先测国内多地 TCP 22 端口全绿，不通立刻在刚开机的免费窗口内换机或换 IP。</p><p class="src-bar">参考来源：<a href="https://fanqiang.guide/guides/vps-selection.html">华润 VPS 选机与换址核对指南 ↗</a></p></div><div id="faq-2"><h3>Q2：IP 被阻断后给域名打开 Cloudflare 小黄云（橙色代理）能临时救活吗？</h3><p>只有当你的节点传输层本来就是支持 CDN 转发的协议（如 WebSocket、gRPC 或 HTTPUpgrade 走 443 端口且区域 TLS 设为 Full strict）时才能救活；VLESS Reality 与 Hysteria2 无法穿过 Cloudflare 橙云代理。</p><p class="src-bar">参考来源：<a href="https://xtls.github.io/config/transport.html">Xray 传输层配置手册 ↗</a></p></div>
+          <div id="faq-1"><h3>Q1：刚开出来的新 VPS 一装上系统国内就 Ping 不通，是我刚装的软件被秒封了吗？</h3><p>不是。热门低价机房的回收地址池里常混有前任租户留下的历史被封 IP。新开机器第一步什么都别装，先测国内多地 TCP 22 端口全绿，不通立刻在刚开机的免费窗口内换机或换 IP。</p><p class="src-bar">参考来源：<a href="https://fanqiang.guide/guides/vps-selection.html">华润 VPS 选机与换址核对指南 ↗</a> · <a href="https://bandwagonhost.cloud/" target="_blank" rel="noopener noreferrer">搬瓦工（BandwagonHost）官方选机入口 ↗</a></p></div><div id="faq-2"><h3>Q2：IP 被阻断后给域名打开 Cloudflare 小黄云（橙色代理）能临时救活吗？</h3><p>只有当你的节点传输层本来就是支持 CDN 转发的协议（如 WebSocket、gRPC 或 HTTPUpgrade 走 443 端口且区域 TLS 设为 Full strict）时才能救活；VLESS Reality 与 Hysteria2 无法穿过 Cloudflare 橙云代理。</p><p class="src-bar">参考来源：<a href="https://xtls.github.io/config/transport.html" target="_blank" rel="noopener noreferrer">Xray 传输层配置手册 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="ilang-book" aria-labelledby="ilang-h2">

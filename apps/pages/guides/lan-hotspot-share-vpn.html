@@ -64,7 +64,7 @@
       "description": "手机热点与局域网共享代理速查手册：讲清为什么手机开了小火箭开热点下游设备还是直连，手把手教你用电脑开启 Allow LAN 局域网共享代理秒接游戏机、电视与头显。关联核验项目：Clash Verge Rev、v2rayN、Shadowrocket；附纯英文 iLang 自动执行协议与一手官方出处。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-05",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-16",
       "keywords": [
         "局域网共享代理",
         "手机热点共享VPN",
@@ -185,12 +185,12 @@
         
         <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
           <h2 id="checklist-h2">02 / 分步核对要点与实操避坑清单</h2>
-          <div id="step-1"><h3>1. 先避大坑：iPhone 和未 Root 安卓手机直接开个人热点，下游设备默认不走 VPN！</h3><p>很多人用 iPhone 连上小火箭，顺手打开「个人热点」让笔记本、Switch 或 Quest 头显连上来，结果下游设备死活打不开外网。这不是节点坏了，而是苹果 iOS 和原厂 Android 系统的底层硬隔离机制：热点下游流量在内核转发层直接走蜂窝网卡直连出去了，根本不经过手机本机的虚拟 VPN 接口！</p><ul><li>未越狱苹果或未 Root 安卓手机想把代理分给旁边设备用：打开 Shadowrocket 进「设置 -&gt; 代理 -&gt; 代理共享 -&gt; 启用共享」，记下页面显示的手机局域网 IP（如 172.20.10.1）和端口（如 1082），然后在连上热点的电脑、PS5 或 Switch Wi-Fi 高级设置里手动填入这个 HTTP 代理地址和端口，立刻就能通！</li><li>验收铁律：手机自己能打开 Google 毫无参考价值，必须在下游设备自己的浏览器或网络测试页里单独测通才算共享成功。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/research/shared-network-validation/">旧手机共享网络的端到端配置与验收方法（本站 DOI 报告） ↗</a> · <a href="https://source.android.com/docs/core/data/tethering-offload">Android 官方网络共享硬件卸载说明 ↗</a></p></div><div id="step-2"><h3>2. 最稳方案：用家里同一 Wi-Fi 下的电脑开启「允许局域网连接」给游戏机和电视加速</h3><p>没买软路由又想让客厅的 PS5、Switch、Apple TV 或 Meta Quest 满速下载更新，直接借用同一路由器下的 Windows 或 Mac 电脑当临时网关最稳：</p><ul><li>第一步开电脑局域网监听：在 Clash Verge Rev 设置里打开「允许局域网连接（Allow LAN）」（在 v2rayN 里勾选「允许来自局域网的连接」），查看电脑本机内网 IP（如 192.168.1.100）和端口（如 7897），并在 Windows 防火墙放行客户端核心程序入站连接。</li><li>第二步在 PS5 / Switch 填一行参数：打开游戏机已连 Wi-Fi 的详细设置，代理服务器选「使用」，地址填 192.168.1.100，端口填 7897，保存测速当场起飞；如果需要加速联机 UDP（NAT 类型提升），则需在支持虚网桥接的加速器或软路由上转发。</li></ul><p class="src-bar">一手依据：<a href="https://clash-verge-rev.github.io/">Clash Verge Rev 局域网连接说明 ↗</a> · <a href="https://fanqiang.guide/research/shared-network-validation/">旧手机共享网络的端到端配置与验收方法 ↗</a></p></div>
+          <div id="step-1"><h3>1. 先避大坑：iPhone 和未 Root 安卓手机直接开个人热点，下游设备默认不走 VPN！</h3><p>很多人用 iPhone 连上小火箭，顺手打开「个人热点」让笔记本、Switch 或 Quest 头显连上来，结果下游设备死活打不开外网。这不是节点坏了，而是苹果 iOS 和原厂 Android 系统的底层硬隔离机制：热点下游流量在内核转发层直接走蜂窝网卡直连出去了，根本不经过手机本机的虚拟 VPN 接口！</p><ul><li>未越狱苹果或未 Root 安卓手机想把代理分给旁边设备用：打开 Shadowrocket 进「设置 -&gt; 代理 -&gt; 代理共享 -&gt; 启用共享」，记下页面显示的手机局域网 IP（如 172.20.10.1）和端口（如 1082），然后在连上热点的电脑、PS5 或 Switch Wi-Fi 高级设置里手动填入这个 HTTP 代理地址和端口，立刻就能通！</li><li>验收铁律：手机自己能打开 Google 毫无参考价值，必须在下游设备自己的浏览器或网络测试页里单独测通才算共享成功。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/research/shared-network-validation/">旧手机共享网络的端到端配置与验收方法（本站 DOI 报告） ↗</a> · <a href="https://source.android.com/docs/core/data/tethering-offload" target="_blank" rel="noopener noreferrer">Android 官方网络共享硬件卸载说明 ↗</a></p></div><div id="step-2"><h3>2. 最稳方案：用家里同一 Wi-Fi 下的电脑开启「允许局域网连接」给游戏机和电视加速</h3><p>没买软路由又想让客厅的 PS5、Switch、Apple TV 或 Meta Quest 满速下载更新，直接借用同一路由器下的 Windows 或 Mac 电脑当临时网关最稳：</p><ul><li>第一步开电脑局域网监听：在 Clash Verge Rev 设置里打开「允许局域网连接（Allow LAN）」（在 v2rayN 里勾选「允许来自局域网的连接」），查看电脑本机内网 IP（如 192.168.1.100）和端口（如 7897），并在 Windows 防火墙放行客户端核心程序入站连接。</li><li>第二步在 PS5 / Switch 填一行参数：打开游戏机已连 Wi-Fi 的详细设置，代理服务器选「使用」，地址填 192.168.1.100，端口填 7897，保存测速当场起飞；如果需要加速联机 UDP（NAT 类型提升），则需在支持虚网桥接的加速器或软路由上转发。</li></ul><p class="src-bar">一手依据：<a href="https://clash-verge-rev.github.io/" target="_blank" rel="noopener noreferrer">Clash Verge Rev 局域网连接说明 ↗</a> · <a href="https://fanqiang.guide/research/shared-network-validation/">旧手机共享网络的端到端配置与验收方法 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="faq" aria-labelledby="faq-h2">
           <h2 id="faq-h2">03 / 高频问题速答</h2>
-          <div id="faq-1"><h3>Q1：电脑已经勾选了允许局域网连接，为什么手机填上电脑 IP 和端口还是连不上？</h3><p>九成被两道门拦住了：一是 Windows 自带防火墙把当前 Wi-Fi 设成了「公用网络」拦截了局域网入站端口（把网络配置文件改成专用网络或在防火墙放行 mihomo / xray 进程）；二是家用路由器开了「AP 隔离（无线客户端隔离）」，关掉隔离即可。</p><p class="src-bar">参考来源：<a href="https://clash-verge-rev.github.io/faq/windows.html">Clash Verge Rev Windows 常见问题 ↗</a></p></div>
+          <div id="faq-1"><h3>Q1：电脑已经勾选了允许局域网连接，为什么手机填上电脑 IP 和端口还是连不上？</h3><p>九成被两道门拦住了：一是 Windows 自带防火墙把当前 Wi-Fi 设成了「公用网络」拦截了局域网入站端口（把网络配置文件改成专用网络或在防火墙放行 mihomo / xray 进程）；二是家用路由器开了「AP 隔离（无线客户端隔离）」，关掉隔离即可。</p><p class="src-bar">参考来源：<a href="https://clash-verge-rev.github.io/faq/windows.html" target="_blank" rel="noopener noreferrer">Clash Verge Rev Windows 常见问题 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="ilang-book" aria-labelledby="ilang-h2">
@@ -270,7 +270,7 @@
         <div class="aside-box">
           <h2>同类长期需求速查</h2>
           <nav>
-            <a href="./return-to-china-network-guide.html">海外翻墙回国指南 →</a><a href="./client-downloads.html">客户端下载：v2rayN、Clash、Hiddify →</a><a href="./shadowrocket-platforms.html">Shadowrocket 小火箭：下载与平台 →</a><a href="./asus-merlin.html">华硕梅林路由器翻墙：固件与插件 →</a><a href="./airport-subscription-nodes.html">机场、订阅与节点的区别 →</a><a href="./vps-selection.html">VPS 选机核对表 →</a>
+            <a href="./return-to-china-network-guide.html">海外翻墙回国指南 →</a><a href="./client-downloads.html">客户端下载：v2rayN、Clash、Hiddify →</a><a href="./shadowrocket-platforms.html">Shadowrocket 小火箭：下载与平台 →</a><a href="./asus-merlin.html">华硕梅林路由器翻墙：固件与插件 →</a><a href="./airport-subscription-nodes.html">机场、订阅与节点的区别 →</a><a href="./vps-selection.html">翻墙 VPS 推荐与搬瓦工购买 →</a>
             <a href="../tools-catalog.html">检索全部 314 条工具资料 →</a>
             <a href="../merlin-routers.html">查询 58 款华硕梅林型号 →</a>
           </nav>

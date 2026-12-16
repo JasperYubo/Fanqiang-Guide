@@ -13,7 +13,7 @@
 [![Server Assistant](https://img.shields.io/badge/VPS_Assistant-v1.4.1_Debian_12-0369A1?style=flat-square)](https://fanqiang.guide/server/)
 [![DOI](https://img.shields.io/badge/Zenodo-11_DOIs-2563EB?style=flat-square)](#research)
 
-**[打开主站](https://fanqiang.guide/)** · **[IP 纯净度与泄露实时自检](https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html)** · **[服务器助手](https://fanqiang.guide/server/)** · **[MCP 与工程书](https://fanqiang.guide/ai/)** · **[GitHub 项目页](https://jasperyubo.github.io/Fanqiang-Guide/)** · **[完整目录 (314)](CATALOG.md)** · **[每日免费节点来源](free-proxies/)** · **[11 项 DOI 成果](#research)**
+**[打开主站](https://fanqiang.guide/)** · **[翻墙 VPS 与搬瓦工购买](https://fanqiang.guide/guides/vps-selection.html)** · **[IP 纯净度与泄露自检](https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html)** · **[服务器助手](https://fanqiang.guide/server/)** · **[MCP 与工程书](https://fanqiang.guide/ai/)** · **[GitHub 项目页](https://jasperyubo.github.io/Fanqiang-Guide/)** · **[完整目录 (314)](CATALOG.md)** · **[每日免费节点来源](free-proxies/)** · **[11 项 DOI 成果](#research)**
 
 </div>
 
@@ -21,18 +21,31 @@
 
 # Fanqiang Guide 华润 · 翻墙指南、知识 MCP 与 AI 服务器助手
 
-开源网络工具知识库与 Linux VPS 自愈运维体系。全库收录 **314 条工具与协议资料**（其中 297 条已完成一手仓库、商店或官网核对）、**38 篇高需求设备与排障专题指南**，提供零令牌远程 **MCP 2.6.1** 接口、**纯英文 iLang v5.0 配置与排障工程书**，以及内置 **PicoClaw + DeepSeek** 的 Debian 12 服务器助手。不卖节点，不代管用户密钥，所有实际安装、配置与排障都在你自己的设备或 VPS 上闭环验证。
+开源网络工具知识库与 Linux VPS 自愈运维体系。全库收录 **314 条工具与协议资料**（其中 297 条已完成一手仓库、商店或官网核对）、**38 篇高需求设备与排障专题指南**，提供零令牌远程 **MCP 2.6.1** 接口、**纯英文 iLang v5.0 配置与排障工程书**，以及内置 **PicoClaw + DeepSeek** 的 Debian 12 服务器助手。不卖节点，不代管用户密钥，所有实际安装、配置与排障都在你自己的设备或 VPS 上端到端验证。
+
+## 新手三秒直达（按设备与常见需求选路线）
+
+| 你用的设备或想解决的事 | 2026 主流方案与一手直达入口 |
+| --- | --- |
+| **Windows 电脑翻墙** | [v2rayN 使用与选包教程](https://fanqiang.guide/guides/v2rayn-guide.html) · [Clash Verge Rev 与活跃分支对比](https://fanqiang.guide/guides/clash-projects.html) · [FlClash / Karing 跨平台指南](https://fanqiang.guide/guides/flclash-karing-singbox-clients.html) · [关了梯子上不了网三十秒急救](https://fanqiang.guide/guides/proxy-no-internet-fix.html) |
+| **Android 安卓手机翻墙** | [v2rayNG / FlClash / CMFA 安卓替代方案（避坑已停更 CFA）](https://fanqiang.guide/guides/clash-for-android-alternatives.html) · [正版客户端下载架构核对表](https://fanqiang.guide/guides/client-downloads.html) · [华为鸿蒙 NEXT 客户端](https://fanqiang.guide/guides/harmonyos-clients.html) |
+| **iPhone / iPad 苹果翻墙** | [美区 Apple ID 零绑卡注册与买正版小火箭指南](https://fanqiang.guide/guides/us-apple-id-shadowrocket.html) · [Shadowrocket / Surge / Loon / Stash / 圈 X 横评](https://fanqiang.guide/guides/ios-clients-comparison.html) · [小火箭扫码与订阅导入](https://fanqiang.guide/guides/shadowrocket-qr.html) |
+| **macOS 苹果电脑翻墙** | [Mac 桌面客户端官方下载](https://fanqiang.guide/guides/client-downloads.html) · [Mac 提示“已损坏无法打开”一行命令放行](https://fanqiang.guide/guides/macos-damaged-app-fix.html) · [Git / Docker / Cursor 终端代理配置](https://fanqiang.guide/guides/developer-cli-git-docker-proxy.html) |
+| **自建服务器与搬瓦工 VPS 购买** | [翻墙 VPS 推荐与搬瓦工 CN2 GIA 四步购买避坑指南](https://fanqiang.guide/guides/vps-selection.html) · [搬瓦工（BandwagonHost）官方选机入口（支持支付宝）](https://bandwagonhost.cloud/) · [Debian 12 一键装 AI 自愈服务器助手](https://fanqiang.guide/server/) |
+| **每日免费节点与机场防坑** | [每日自动观测免费节点公开源](free-proxies/) · [免费节点与 Clash / V2Ray 订阅说明](https://fanqiang.guide/guides/free-nodes.html) · [机场防跑路四项硬指标](https://fanqiang.guide/guides/airport-safety-selection-guide.html) · [Sub-Store 订阅转换](https://fanqiang.guide/guides/subscription-conversion.html) |
+| **路由器与游戏机全家共享** | [华硕梅林与官改 58 款型号兼容表](https://fanqiang.guide/guides/asus-merlin.html) · [OpenWrt Nikki / OpenClash / PassWall2 对比](https://fanqiang.guide/guides/openwrt-nikki-openclash-passwall.html) · [热点与电脑共享代理给 PS5 / Switch](https://fanqiang.guide/guides/lan-hotspot-share-vpn.html) |
+| **ChatGPT 防封与出口泄露自检** | [浏览器零留存 IP 纯净度 / DNS / WebRTC 实时检测](https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html) · [ChatGPT 与 Claude 防封号分流](https://fanqiang.guide/guides/ai-chatgpt-claude-network-guide.html) · [Telegram 收码修复](https://fanqiang.guide/guides/telegram-proxy-login-fix.html) · [TikTok 黑屏排障](https://fanqiang.guide/guides/tiktok-network-region-fix.html) |
 
 ## 三条核心路径
 
 | 你的目标 | 工作方式 | 立即开始 |
 | --- | --- | --- |
 | **配好手机、电脑或路由器** | 接入远程知识 MCP，把 `autosetup` 或 `merlin` 工程书交给能操作你设备的 AI，按官方发布页安装并验证连通与重连 | [AI 接入说明](#ai) · [按设备查工具](#devices) |
-| **给自有 VPS 装网络与 AI 助手** | 自备 Debian 12 x64 VPS、Cloudflare 域名与 DeepSeek Key，一键装好 TLS 固定域名、动态 IP 同步、厂商 API 换址与中文排障助手 | [服务器助手入口](https://fanqiang.guide/server/) · [选机五项核对](https://fanqiang.guide/guides/vps-selection.html) |
+| **给自有 VPS 装网络与 AI 助手** | 选用支持 Debian 12 x64 的海外直连 VPS（如搬瓦工 CN2 GIA），配自有 Cloudflare 域名与 DeepSeek Key，一键装好 TLS 与中文排障助手 | [服务器助手入口](https://fanqiang.guide/server/) · [搬瓦工选机与购买指南](https://fanqiang.guide/guides/vps-selection.html) |
 | **自检出口纯净度与高频排障** | 在浏览器本地零留存检测出口机房属性、双栈旁路与 WebRTC 泄露，按报错一步修复断网、AI 封号、终端超时或节点被墙 | [实时泄露自检](https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html) · [高频排障矩阵](#troubleshooting) · [常见问题库](https://fanqiang.guide/answers/) |
 
 <a id="troubleshooting"></a>
-## 高频痛点与排障专题直达（38 篇指南精选）
+## 高频问题与排障专题直达（38 篇指南精选）
 
 | 常见需求与真实问题 | 一手专题指南 |
 | --- | --- |
@@ -41,7 +54,7 @@
 | **新一代跨端工具与安卓 CFA 删库替代** | [FlClash、Karing、Clash Party 与 sing-box 指南](https://fanqiang.guide/guides/flclash-karing-singbox-clients.html) · [Clash for Android 停更避坑与五大替代品](https://fanqiang.guide/guides/clash-for-android-alternatives.html) |
 | **关了梯子没网、TUN 报错与 Mac 报已损坏** | [系统代理残留断网与 TUN 三十秒急救](https://fanqiang.guide/guides/proxy-no-internet-fix.html) · [Mac 提示已损坏无法打开 xattr 放行](https://fanqiang.guide/guides/macos-damaged-app-fix.html) |
 | **程序员终端、ChatGPT 防封、电报与 TikTok** | [Git / GitHub / WSL2 / Docker / Cursor 代理配置](https://fanqiang.guide/guides/developer-cli-git-docker-proxy.html) · [ChatGPT 与 Claude 防封号分流](https://fanqiang.guide/guides/ai-chatgpt-claude-network-guide.html) · [Telegram 收码与连接修复](https://fanqiang.guide/guides/telegram-proxy-login-fix.html) · [TikTok 黑屏锁区排障](https://fanqiang.guide/guides/tiktok-network-region-fix.html) |
-| **VPS 自建方案对比、IP 被墙检测与组网** | [3x-ui、VLESS Reality、Hysteria2 与自动运维对比](https://fanqiang.guide/guides/vps-3xui-reality-vs-assistant.html) · [VPS IP 被封检测与换 IP](https://fanqiang.guide/guides/vps-ip-blocked-check-fix.html) · [Tailscale 组网与 Exit Node](https://fanqiang.guide/guides/tailscale-exit-node.html) |
+| **VPS 选机购买、自建对比与 IP 被墙救援** | [翻墙 VPS 推荐与搬瓦工购买指南](https://fanqiang.guide/guides/vps-selection.html) · [搬瓦工官方选机直达](https://bandwagonhost.cloud/) · [3x-ui、Reality 与自动运维对比](https://fanqiang.guide/guides/vps-3xui-reality-vs-assistant.html) · [VPS IP 被封检测与换 IP](https://fanqiang.guide/guides/vps-ip-blocked-check-fix.html) · [Tailscale 组网](https://fanqiang.guide/guides/tailscale-exit-node.html) |
 | **软路由 Nikki 对比、热点共享 PS5 与翻墙回国** | [OpenWrt Nikki / OpenClash / PassWall2 对比](https://fanqiang.guide/guides/openwrt-nikki-openclash-passwall.html) · [N100 软路由与旁路由避坑](https://fanqiang.guide/guides/soft-router-hardware-selection.html) · [手机热点与电脑共享代理给 PS5 / Switch](https://fanqiang.guide/guides/lan-hotspot-share-vpn.html) · [留学生翻墙回国指南](https://fanqiang.guide/guides/return-to-china-network-guide.html) · [机场挑选防跑路底线](https://fanqiang.guide/guides/airport-safety-selection-guide.html) |
 | **新手概念、分流规则、掌机与电视端** | [梯子、VPN 与代理区别](https://fanqiang.guide/guides/ladder-vpn-proxy.html) · [机场、订阅与节点说明](https://fanqiang.guide/guides/airport-subscription-nodes.html) · [规则集格式](https://fanqiang.guide/guides/ruleset-formats.html) · [订阅转换](https://fanqiang.guide/guides/subscription-conversion.html) · [鸿蒙 NEXT](https://fanqiang.guide/guides/harmonyos-clients.html) · [Apple TV](https://fanqiang.guide/guides/apple-tv-clients.html) · [Steam Deck ToMoon](https://fanqiang.guide/guides/steam-deck-tomoon.html) |
 
@@ -50,7 +63,9 @@
 <a id="server"></a>
 ## 给自己的 VPS 装上 AI 服务器助手
 
-已经有一台海外 VPS，想让手机和电脑稳定连上，出问题还能直接用中文排障？[华润服务器助手](https://fanqiang.guide/server/)把节点部署、固定域名维护和本机 AI 诊断做成了一条闭环命令：
+还没有海外 VPS？国内宽带晚高峰求稳且需支付宝直接付款，可优先从 [搬瓦工（BandwagonHost）CN2 GIA 官方选机入口](https://bandwagonhost.cloud/) 选择电子商务 CN2 GIA-E 系列（下单前关闭代理防拦截，买完在 KiwiVM 后台重装为 **Debian 12 x86_64**），详细对比与避坑见 [翻墙 VPS 推荐与搬瓦工购买指南](https://fanqiang.guide/guides/vps-selection.html)。
+
+已经有一台海外 VPS，想让手机和电脑稳定连上，出问题还能直接用中文排障？[华润服务器助手](https://fanqiang.guide/server/)把节点部署、固定域名维护和本机 AI 诊断做成了一条完整命令：
 
 1. **准备域名与 Key**：将自有域名接入 Cloudflare，在账户 API 令牌中创建 **Full account and zone access** 完整令牌；前往 [DeepSeek 开放平台](https://platform.deepseek.com) 充值 10 元起步余额并创建 API Key（VPS 与域名自备，密钥仅在自己服务器的 SSH 终端隐藏输入）。
 2. **一键安装服务与助手**：SSH 登录全新的 **Debian 12 x64** VPS（80 / 443 端口可用），执行官方安装脚本：

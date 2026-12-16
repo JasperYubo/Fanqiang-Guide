@@ -10,7 +10,7 @@
 
 {{VPS_TABLE}}
 
-[查看选机与换址条件](https://fanqiang.guide/guides/vps-selection.html)
+还没有海外 VPS？国内三网直连且支持支付宝付款，可优先前往 [搬瓦工（BandwagonHost）CN2 GIA 官方选机入口](https://bandwagonhost.cloud/) 选择 CN2 GIA-E 机型并重装为 Debian 12 x86_64，或先阅读 [翻墙 VPS 推荐与搬瓦工购买指南](https://fanqiang.guide/guides/vps-selection.html)。
 
 ## 1. 准备 Cloudflare 域名与全权限账户令牌
 

@@ -64,7 +64,7 @@
       "description": "分流规则格式与命中速查手册：根据客户端内核和规则类型选择发布者提供的文件，用一条预期代理和一条预期直连的请求检验结果。关联核验项目：Sukka Ruleset、blackmatrix7 规则集、Mihomo；附纯英文 iLang 自动执行协议与一手官方出处。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-01",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-16",
       "keywords": [
         "分流规则",
         "规则集",
@@ -184,12 +184,12 @@
         
         <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
           <h2 id="checklist-h2">02 / 分步核对要点与实操避坑清单</h2>
-          <div id="step-1"><h3>1. 按客户端选择 Sukka 的发布格式</h3><p>从 Sukka 官方目录选择对应客户端，再选择域名或 IP 类别。Mihomo 的 rule-provider 要同时匹配 behavior 与 format。sing-box 的 rule_set 要区分 source 与 binary。Surge 选项目标示供 Surge 使用的规则文件。</p><ul><li>Mihomo 按 domain、ipcidr 或 classical 确认匹配行为，再核对 yaml、text 或 mrs 文件格式。</li><li>sing-box 的源格式是 JSON，二进制规则文件常用 .srs。改扩展名不会转换数据。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/SukkaW/Surge">Sukka 规则项目 ↗</a> · <a href="https://wiki.metacubex.one/config/rule-providers/">Mihomo 规则集合 ↗</a> · <a href="https://sing-box.sagernet.org/configuration/rule-set/">sing-box 规则集文档 ↗</a></p></div><div id="step-2"><h3>2. 用两条请求验证规则与顺序</h3><p>保留原配置，先添加一个规则集并更新。挑一个应命中的域名，再挑一个应直连的域名。在本机连接日志里观察匹配规则与出站策略。</p><ul><li>若文件载入失败，核对 URL 和文件格式。</li><li>若文件已载入但走错出口，查看是否被更靠前的规则匹配。</li><li>blackmatrix7/ios_rule_script 已归档，旧文件作为历史资料保留；采用前核对更新时间与目标客户端。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/SukkaW/Surge">Sukka 规则项目 ↗</a> · <a href="https://wiki.metacubex.one/config/rule-providers/">Mihomo 规则集合 ↗</a> · <a href="https://github.com/blackmatrix7/ios_rule_script">blackmatrix7 仓库归档记录 ↗</a></p></div>
+          <div id="step-1"><h3>1. 按客户端选择 Sukka 的发布格式</h3><p>从 Sukka 官方目录选择对应客户端，再选择域名或 IP 类别。Mihomo 的 rule-provider 要同时匹配 behavior 与 format。sing-box 的 rule_set 要区分 source 与 binary。Surge 选项目标示供 Surge 使用的规则文件。</p><ul><li>Mihomo 按 domain、ipcidr 或 classical 确认匹配行为，再核对 yaml、text 或 mrs 文件格式。</li><li>sing-box 的源格式是 JSON，二进制规则文件常用 .srs。改扩展名不会转换数据。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/SukkaW/Surge" target="_blank" rel="noopener noreferrer">Sukka 规则项目 ↗</a> · <a href="https://wiki.metacubex.one/config/rule-providers/" target="_blank" rel="noopener noreferrer">Mihomo 规则集合 ↗</a> · <a href="https://sing-box.sagernet.org/configuration/rule-set/" target="_blank" rel="noopener noreferrer">sing-box 规则集文档 ↗</a></p></div><div id="step-2"><h3>2. 用两条请求验证规则与顺序</h3><p>保留原配置，先添加一个规则集并更新。挑一个应命中的域名，再挑一个应直连的域名。在本机连接日志里观察匹配规则与出站策略。</p><ul><li>若文件载入失败，核对 URL 和文件格式。</li><li>若文件已载入但走错出口，查看是否被更靠前的规则匹配。</li><li>blackmatrix7/ios_rule_script 已归档，旧文件作为历史资料保留；采用前核对更新时间与目标客户端。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/SukkaW/Surge" target="_blank" rel="noopener noreferrer">Sukka 规则项目 ↗</a> · <a href="https://wiki.metacubex.one/config/rule-providers/" target="_blank" rel="noopener noreferrer">Mihomo 规则集合 ↗</a> · <a href="https://github.com/blackmatrix7/ios_rule_script" target="_blank" rel="noopener noreferrer">blackmatrix7 仓库归档记录 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="faq" aria-labelledby="faq-h2">
           <h2 id="faq-h2">03 / 高频问题速答</h2>
-          <div id="faq-1"><h3>Q1：同名规则集能否直接在 Mihomo 和 sing-box 之间互用？</h3><p>先取项目为各内核发布的格式，再验证载入和命中。一个扩展名为 .mrs 的 Mihomo 文件不能改名后当作 sing-box 的 .srs 使用。</p><p class="src-bar">参考来源：<a href="https://github.com/SukkaW/Surge">Sukka 规则项目 ↗</a> · <a href="https://wiki.metacubex.one/config/rule-providers/">Mihomo 规则集合 ↗</a> · <a href="https://sing-box.sagernet.org/configuration/rule-set/">sing-box 规则集文档 ↗</a></p></div>
+          <div id="faq-1"><h3>Q1：同名规则集能否直接在 Mihomo 和 sing-box 之间互用？</h3><p>先取项目为各内核发布的格式，再验证载入和命中。一个扩展名为 .mrs 的 Mihomo 文件不能改名后当作 sing-box 的 .srs 使用。</p><p class="src-bar">参考来源：<a href="https://github.com/SukkaW/Surge" target="_blank" rel="noopener noreferrer">Sukka 规则项目 ↗</a> · <a href="https://wiki.metacubex.one/config/rule-providers/" target="_blank" rel="noopener noreferrer">Mihomo 规则集合 ↗</a> · <a href="https://sing-box.sagernet.org/configuration/rule-set/" target="_blank" rel="noopener noreferrer">sing-box 规则集文档 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="ilang-book" aria-labelledby="ilang-h2">
@@ -269,7 +269,7 @@
         <div class="aside-box">
           <h2>同类长期需求速查</h2>
           <nav>
-            <a href="./vps-selection.html">VPS 选机核对表 →</a><a href="./ip-purity-dns-webrtc-check.html">IP 纯净度与泄露自检 →</a><a href="./tailscale-exit-node.html">Tailscale 组网与出口 →</a><a href="./flclash-karing-singbox-clients.html">FlClash、Karing 与新一代客户端 →</a><a href="./developer-cli-git-docker-proxy.html">Git、WSL2、Docker 与终端代理 →</a><a href="./airport-safety-selection-guide.html">机场挑选与防跑路防泄密指南 →</a>
+            <a href="./vps-selection.html">翻墙 VPS 推荐与搬瓦工购买 →</a><a href="./ip-purity-dns-webrtc-check.html">IP 纯净度与泄露自检 →</a><a href="./tailscale-exit-node.html">Tailscale 组网与出口 →</a><a href="./flclash-karing-singbox-clients.html">FlClash、Karing 与新一代客户端 →</a><a href="./developer-cli-git-docker-proxy.html">Git、WSL2、Docker 与终端代理 →</a><a href="./airport-safety-selection-guide.html">机场挑选与防跑路防泄密指南 →</a>
             <a href="../tools-catalog.html">检索全部 314 条工具资料 →</a>
             <a href="../merlin-routers.html">查询 58 款华硕梅林型号 →</a>
           </nav>
