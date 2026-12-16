@@ -441,7 +441,8 @@ def build_guide_subpage(g: dict, all_guides: list[dict], idx: int, lib_by_id: di
     siblings = [all_guides[(idx + offset) % total] for offset in (1, 2, 3, 7, 13, 19)]
     sib_links = "".join(f'<a href="./{e(s["slug"])}.html">{e(s["short_title"])} →</a>' for s in siblings if s["slug"] != slug)
 
-    topic_date = g.get("published_at", TODAY)
+    topic_date = g.get("published_at", "2026-11-02")
+    mod_date = g.get("updated_at") or topic_date
     body = f"""  <main id="main">
     <section class="sub-hero">
       <div class="wrap">
@@ -507,7 +508,7 @@ def build_guide_subpage(g: dict, all_guides: list[dict], idx: int, lib_by_id: di
             "description": description,
             "inLanguage": "zh-CN",
             "datePublished": topic_date,
-            "dateModified": TODAY,
+            "dateModified": mod_date,
             "keywords": g.get("keywords", []),
             "author": {"@type": "Organization", "name": "Fanqiang Guide", "url": PAGES_BASE},
             "isAccessibleForFree": True,
@@ -788,33 +789,97 @@ def build_research_dois_page(pubs: list[dict], css_ver: str, js_ver: str) -> tup
     return rel_path, shell(rel_prefix="./", canonical_path=rel_path, title=title, description=description, body_html=body, jsonld_obj=jsonld, css_ver=css_ver, js_ver=js_ver)
 
 
+def build_pages_404(css_ver: str, js_ver: str) -> str:
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面不存在（404）｜Fanqiang Guide</title>
+  <meta name="description" content="你要查找的速查页面不存在或路径已调整，请从 Fanqiang Guide 首页、314 工具检索库或 38 篇排障速查目录重新进入。">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" sizes="96x96" href="https://jasperyubo.github.io/Fanqiang-Guide/favicon.png">
+  <link rel="stylesheet" href="https://jasperyubo.github.io/Fanqiang-Guide/style.css?v={css_ver}">
+  <script src="https://jasperyubo.github.io/Fanqiang-Guide/script.js?v={js_ver}" defer></script>
+</head>
+<body>
+  <main id="main" class="wrap" style="padding-block:88px 120px;max-width:680px">
+    <p class="eyebrow">404 NOT FOUND · FANQIANG GUIDE</p>
+    <h1 style="font-size:32px;margin-bottom:16px">你要访问的速查页面不存在</h1>
+    <p style="color:#515154;font-size:16px;line-height:1.8;margin-bottom:28px">链接可能输错或已归并到新版专题。可从下方入口直接检索全部 314 条开源代理客户端与协议记录，或查阅 38 篇分设备排障速查专页。</p>
+    <div class="sub-actions">
+      <a class="button button-primary" href="https://jasperyubo.github.io/Fanqiang-Guide/">返回速查站首页 →</a>
+      <a class="button button-soft" href="https://jasperyubo.github.io/Fanqiang-Guide/tools-catalog.html">检索 314 条开源工具 →</a>
+      <a class="button button-soft" href="https://jasperyubo.github.io/Fanqiang-Guide/merlin-routers.html">58 款华硕梅林型号 →</a>
+      <a class="button button-soft" href="{MAIN_BASE}" target="_blank" rel="noopener">打开主站与在线 AI 问答 ↗</a>
+    </div>
+  </main>
+</body>
+</html>
+"""
+
+
+def build_pages_llms(all_guides: list[dict], lib_count: int, merlin_count: int) -> str:
+    lines = [
+        "# Fanqiang Guide（翻墙与科学上网工具速查站 & 远程知识 MCP）",
+        "",
+        f"> 开源翻墙与科学上网工具核验目录（{lib_count} 条记录）、{len(all_guides)} 篇分设备选型与排障速查专页、{merlin_count} 款华硕梅林路由器硬件兼容表、11 项 Zenodo 永久 DOI 研究成果与零令牌远程知识 MCP。",
+        "",
+        "## 核心在线入口",
+        f"- [华润主站与在线 AI 问答]({MAIN_BASE})：完整深度图文指南、97 条审核问答与 `Accept: text/markdown` Agent 内容协商。",
+        f"- [远程只读知识 MCP]({MAIN_BASE}mcp)：Streamable HTTP 公共接口，提供 `search`、`get`、`query`、`get_server_setup` 与 4 本 `::ILANG::v5.0` 工程书。",
+        f"- [VPS 一键安装 AI 自愈服务器助手]({MAIN_BASE}server/)：Debian 12 x64 自动签发 Cloudflare DNS-01 证书、换 IP 官方 API 对接与中文排障。",
+        f"- [翻墙 VPS 推荐与搬瓦工 CN2 GIA 购买指南]({MAIN_BASE}guides/vps-selection.html)：三网直连线路对比、防欺诈支付宝购买步骤与开机端口检测（官方有货选机直达：https://bandwagonhost.cloud/ ）。",
+        f"- [GitHub Pages 42 页独立速查总站]({PAGES_BASE})：含 [{lib_count} 工具实时检索库]({PAGES_BASE}tools-catalog.html)、[{merlin_count} 款华硕梅林型号表]({PAGES_BASE}merlin-routers.html) 与 [11 项 DOI 文献库]({PAGES_BASE}research-dois.html)。",
+        "",
+        f"## 全部 {len(all_guides)} 篇分设备选型与排障指南",
+    ]
+    for g in all_guides:
+        slug = g["slug"]
+        lines.append(
+            f"- [{g['title']}]({MAIN_BASE}guides/{slug}.html)（[Pages 速查版]({PAGES_BASE}guides/{slug}.html)）：{nodash(g['summary'])}"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def all_generated_pages() -> dict[str, str]:
     css_ver = hashlib.sha256((PAGES_DIR / "style.css").read_bytes()).hexdigest()[:12]
     js_ver = hashlib.sha256((PAGES_DIR / "script.js").read_bytes()).hexdigest()[:12]
     all_guides, lib_by_id, merlin_items, pubs = load_all_inputs()
     outputs: dict[str, str] = {}
+    page_dates: dict[str, str] = {PAGES_BASE: TODAY}
 
     for idx, g in enumerate(all_guides):
         rel, content = build_guide_subpage(g, all_guides, idx, lib_by_id, css_ver, js_ver)
         outputs[rel] = content
+        page_dates[PAGES_BASE + rel] = g.get("updated_at") or g.get("published_at") or "2026-11-02"
 
+    latest_pub = max((p.get("publication_date", "2026-12-05") for p in pubs), default="2026-12-05")
+    hub_dates = {
+        "tools-catalog.html": "2026-12-02",
+        "merlin-routers.html": "2026-12-02",
+        "research-dois.html": latest_pub,
+    }
     for rel, content in (
         build_tools_catalog_page(lib_by_id, css_ver, js_ver),
         build_merlin_routers_page(merlin_items, css_ver, js_ver),
         build_research_dois_page(pubs, css_ver, js_ver),
     ):
         outputs[rel] = content
+        page_dates[PAGES_BASE + rel] = hub_dates[rel]
 
-    # Build complete 42-URL sitemap.xml (root + 3 hubs + 38 guides)
+    # Build complete 42-URL sitemap.xml (root + 3 hubs + 38 guides, excluding 404.html)
     urls = [PAGES_BASE] + [PAGES_BASE + rel for rel in sorted(outputs.keys())]
     sitemap_lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for u in urls:
-        sitemap_lines.append(f"  <url>\n    <loc>{e(u)}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>")
+        sitemap_lines.append(f"  <url>\n    <loc>{e(u)}</loc>\n    <lastmod>{page_dates[u]}</lastmod>\n  </url>")
     sitemap_lines.append("</urlset>\n")
     outputs["sitemap.xml"] = "\n".join(sitemap_lines)
+    outputs["404.html"] = build_pages_404(css_ver, js_ver)
+    outputs["llms.txt"] = build_pages_llms(all_guides, len(lib_by_id), len(merlin_items))
     return outputs
 
 

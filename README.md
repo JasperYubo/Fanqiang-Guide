@@ -13,13 +13,13 @@
 [![Server Assistant](https://img.shields.io/badge/VPS_Assistant-v1.4.1_Debian_12-0369A1?style=flat-square)](https://fanqiang.guide/server/)
 [![DOI](https://img.shields.io/badge/Zenodo-11_DOIs-2563EB?style=flat-square)](#research)
 
-**[打开主站](https://fanqiang.guide/)** · **[翻墙 VPS 与搬瓦工购买](https://fanqiang.guide/guides/vps-selection.html)** · **[IP 纯净度与泄露自检](https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html)** · **[服务器助手](https://fanqiang.guide/server/)** · **[MCP 与工程书](https://fanqiang.guide/ai/)** · **[GitHub 项目页](https://jasperyubo.github.io/Fanqiang-Guide/)** · **[完整目录 (314)](CATALOG.md)** · **[每日免费节点来源](free-proxies/)** · **[11 项 DOI 成果](#research)**
+**[打开主站](https://fanqiang.guide/)** · **[翻墙 VPS 与搬瓦工购买](https://fanqiang.guide/guides/vps-selection.html)** · **[IP 纯净度与泄露自检](https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html)** · **[服务器助手](https://fanqiang.guide/server/)** · **[MCP 与工程书](https://fanqiang.guide/ai/)** · **[Pages 42 页速查站](https://jasperyubo.github.io/Fanqiang-Guide/)** · **[314 工具在线检索](https://jasperyubo.github.io/Fanqiang-Guide/tools-catalog.html)** · **[58 款梅林型号表](https://jasperyubo.github.io/Fanqiang-Guide/merlin-routers.html)** · **[每日免费节点来源](free-proxies/)** · **[11 项 DOI 成果](#research)**
 
 </div>
 
 ---
 
-# Fanqiang Guide 华润 · 翻墙指南、知识 MCP 与 AI 服务器助手
+# 翻墙与科学上网指南：免费节点、Clash / v2rayN / 小火箭客户端、软路由与 VPS 自建教程（Fanqiang Guide）
 
 开源网络工具知识库与 Linux VPS 自愈运维体系。全库收录 **314 条工具与协议资料**（其中 297 条已完成一手仓库、商店或官网核对）、**38 篇高需求设备与排障专题指南**，提供零令牌远程 **MCP 2.6.1** 接口、**纯英文 iLang v5.0 配置与排障工程书**，以及内置 **PicoClaw + DeepSeek** 的 Debian 12 服务器助手。不卖节点，不代管用户密钥，所有实际安装、配置与排障都在你自己的设备或 VPS 上端到端验证。
 
@@ -57,6 +57,8 @@
 | **VPS 选机购买、自建对比与 IP 被墙救援** | [翻墙 VPS 推荐与搬瓦工购买指南](https://fanqiang.guide/guides/vps-selection.html) · [搬瓦工官方选机直达](https://bandwagonhost.cloud/) · [3x-ui、Reality 与自动运维对比](https://fanqiang.guide/guides/vps-3xui-reality-vs-assistant.html) · [VPS IP 被封检测与换 IP](https://fanqiang.guide/guides/vps-ip-blocked-check-fix.html) · [Tailscale 组网](https://fanqiang.guide/guides/tailscale-exit-node.html) |
 | **软路由 Nikki 对比、热点共享 PS5 与翻墙回国** | [OpenWrt Nikki / OpenClash / PassWall2 对比](https://fanqiang.guide/guides/openwrt-nikki-openclash-passwall.html) · [N100 软路由与旁路由避坑](https://fanqiang.guide/guides/soft-router-hardware-selection.html) · [手机热点与电脑共享代理给 PS5 / Switch](https://fanqiang.guide/guides/lan-hotspot-share-vpn.html) · [留学生翻墙回国指南](https://fanqiang.guide/guides/return-to-china-network-guide.html) · [机场挑选防跑路底线](https://fanqiang.guide/guides/airport-safety-selection-guide.html) |
 | **新手概念、分流规则、掌机与电视端** | [梯子、VPN 与代理区别](https://fanqiang.guide/guides/ladder-vpn-proxy.html) · [机场、订阅与节点说明](https://fanqiang.guide/guides/airport-subscription-nodes.html) · [规则集格式](https://fanqiang.guide/guides/ruleset-formats.html) · [订阅转换](https://fanqiang.guide/guides/subscription-conversion.html) · [鸿蒙 NEXT](https://fanqiang.guide/guides/harmonyos-clients.html) · [Apple TV](https://fanqiang.guide/guides/apple-tv-clients.html) · [Steam Deck ToMoon](https://fanqiang.guide/guides/steam-deck-tomoon.html) |
+
+> **GitHub Pages 静态速查镜像（免主站跳转，纯前端秒开）**：[42 页速查总目录](https://jasperyubo.github.io/Fanqiang-Guide/#guides-hub) · [314 条开源客户端与协议实时过滤库](https://jasperyubo.github.io/Fanqiang-Guide/tools-catalog.html) · [58 款华硕梅林与 GNUton 型号核对表](https://jasperyubo.github.io/Fanqiang-Guide/merlin-routers.html) · [浏览器本地 IP 纯净度与 WebRTC 泄露自检](https://jasperyubo.github.io/Fanqiang-Guide/guides/ip-purity-dns-webrtc-check.html) · [翻墙 VPS 推荐与搬瓦工 CN2 GIA 选机速查](https://jasperyubo.github.io/Fanqiang-Guide/guides/vps-selection.html) · [11 项 Zenodo DOI 研究文献](https://jasperyubo.github.io/Fanqiang-Guide/research-dois.html) · [AI 读仓索引 (`llms.txt`)](llms.txt)
 
 ---
 

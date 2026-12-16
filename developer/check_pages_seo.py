@@ -169,7 +169,14 @@ def validate_one_html(html_file: Path) -> dict:
 
 def main():
     require(not (PUBLIC / "robots.txt").exists(), "A project-subdirectory robots.txt cannot control this host")
-    html_files = sorted(PUBLIC.rglob("*.html"))
+    p404_file = PUBLIC / "404.html"
+    require(p404_file.is_file(), "Missing custom Pages 404.html")
+    p404 = Page()
+    p404.feed(p404_file.read_text(encoding="utf-8"))
+    require("noindex" in p404.meta.get("robots", "").lower() and len(p404.headings) == 1, "404.html must carry noindex and one H1")
+    llms_file = PUBLIC / "llms.txt"
+    require(llms_file.is_file() and llms_file.read_text(encoding="utf-8").startswith("# Fanqiang Guide"), "Missing or invalid Pages llms.txt")
+    html_files = [f for f in sorted(PUBLIC.rglob("*.html")) if f.relative_to(PUBLIC).as_posix() != "404.html"]
     require(len(html_files) >= 40, f"Expected full multi-page Pages hub, found {len(html_files)} HTML files")
 
     results = [validate_one_html(f) for f in html_files]

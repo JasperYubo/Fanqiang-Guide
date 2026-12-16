@@ -218,11 +218,14 @@ def main():
     if args.write:
         OUTPUT.write_text(expected, encoding="utf-8", newline="\n")
         sub_count = sub_mod.sync_subpages(write_mode=True)
+        (ROOT / "llms.txt").write_bytes((ROOT / "apps/pages/llms.txt").read_bytes())
         print(f"Pages entry and {sub_count} subpages/sitemap generated from the shared product contract")
     elif not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != expected:
         raise SystemExit("Pages entry is stale; run python developer/sync_pages_contract.py --write and commit the generated index.html")
     else:
         sub_mod.sync_subpages(write_mode=False)
+        if not (ROOT / "llms.txt").is_file() or (ROOT / "llms.txt").read_bytes() != (ROOT / "apps/pages/llms.txt").read_bytes():
+            raise SystemExit("Root llms.txt is missing or stale; run python developer/sync_pages_contract.py --write")
         print("Pages entry and all subpages match the shared product contract")
 
 
