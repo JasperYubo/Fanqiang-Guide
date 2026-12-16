@@ -215,9 +215,9 @@ def build_cases(public, sources, page):
     cards = "".join(f'<section><h2><a href="/cases/{c["slug"]}/">{html.escape(c["title"])}</a></h2><p>{html.escape(c["answer_summary"])}</p><p>{" · ".join(result_lines(c))}</p></section>' for c in cases)
     title = "选型与问答案例"
     body = f'<main id="main" class="wrap guide-main"><h1>{title}</h1><p class="guide-summary">按设备和需求阅读选型依据、来源及用户反馈。咨询结果与实际执行结果分别记录。</p><div class="guide-body">{cards or "<p>暂无已确认公开的案例。你可以先查阅工具指南。</p>"}</div><p><a href="/guides/index.html">阅读工具指南</a></p></main>'
-    rendered = page(title + " | Fanqiang Guide", "公开选型与问答案例，保留设备条件、选择依据、来源和准确反馈状态。", "/cases/", body, [{"@type": "CollectionPage", "name": title, "url": SITE + "/cases/"}], "/cases/index.md")
+    rendered = page(title + " | Fanqiang Guide", "公开科学上网设备选型、客户端配置与路由器排错问答案例，完整保留设备环境条件、官方来源依据与用户实测反馈状态。", "/cases/", body, [{"@type": "CollectionPage", "name": title, "url": SITE + "/cases/"}], "/cases/index.md")
     if not cases:
-        rendered = rendered.replace('content="index,follow"', 'content="noindex,follow"')
+        rendered = re.sub(r'content="index,follow[^"]*"', 'content="noindex,follow"', rendered)
     write(public, "cases/index.html", rendered)
     write(public, "cases/index.md", "# " + title + "\n\n" + ("\n".join(f'- [{mdtext(c["title"])}]({SITE}/cases/{c["slug"]}/)：{mdtext(c["answer_summary"])}' for c in cases) or "暂无已确认公开的案例。"))
     namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"

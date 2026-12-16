@@ -136,7 +136,11 @@ assert len(guides) == len(by_slug)
 def url(g): return SITE + '/guides/' + g['slug'] + '.html'
 def href(g): return '/guides/' + g['slug'] + '.html'
 def ext_attrs(u):
-    return ' target="_blank" rel="noopener noreferrer"' if u.startswith(('https://', 'http://')) and not u.startswith(SITE) else ''
+    if not u.startswith(('https://', 'http://')) or u.startswith(SITE):
+        return ''
+    if 'bandwagonhost.cloud' in u:
+        return ' target="_blank" rel="sponsored noopener noreferrer"'
+    return ' target="_blank" rel="noopener noreferrer"'
 def srcs(sources):
     return '<p class="sources">来源：' + ' · '.join(f'<a href="{e(s["url"], quote=True)}"{ext_attrs(s["url"])}>{e(s["label"])}</a>' for s in sources) + '</p>' if sources else ''
 
@@ -234,6 +238,7 @@ AUTOSETUP_GUIDE_PLACEMENTS = {
 
 for g in guides:
     topic_date = g.get('published_at', DATE)
+    modified_date = g.get('updated_at', topic_date)
     method_sources = guide_sources(g['slug'], METHOD_REPORTS)
     method_html = method_reports_html(method_sources, proxy_cores=g['slug'] == 'proxy-cores')
     method_markdown = method_reports_markdown(method_sources, proxy_cores=g['slug'] == 'proxy-cores')
@@ -246,7 +251,7 @@ for g in guides:
         paras = ''.join(f'<p>{e(p)}</p>' for p in sec['paragraphs'])
         bullets = '<ul>' + ''.join(f'<li>{e(b)}</li>' for b in sec.get('bullets', [])) + '</ul>' if sec.get('bullets') else ''
         table_html = render_checklist(sec["table"]) if "table" in sec else ""
-        bwh_cta = '<p style="margin-top:16px"><a class="button button-primary" href="https://bandwagonhost.cloud/" target="_blank" rel="noopener noreferrer">打开搬瓦工（BandwagonHost）CN2 GIA 官方选机入口 ↗</a></p>' if (g['slug'] == 'vps-selection' and i == 2) else ''
+        bwh_cta = '<p style="margin-top:16px"><a class="button button-primary" href="https://bandwagonhost.cloud/" target="_blank" rel="sponsored noopener noreferrer">打开搬瓦工（BandwagonHost）CN2 GIA 官方选机入口 ↗</a></p>' if (g['slug'] == 'vps-selection' and i == 2) else ''
         sections.append(f'<section id="section-{i}"><h2>{e(sec["heading"])}</h2>{paras}{table_html}{bullets}{bwh_cta}{srcs(sec["sources"])}</section>')
         if autosetup_placement and i == autosetup_placement[0]:
             sections.append(render_autosetup_callout(autosetup_placement[1]))
@@ -264,7 +269,7 @@ for g in guides:
     assert pure_en_book.isascii(), f"Engineering book for {g['slug']} must be 100% ASCII English"
     pure_en_html = f'<details class="pure-ilang-details"><summary>展开复制纯英文 iLang v5.0 执行工程书（适配 Claude / ChatGPT / Cursor / Grok）</summary><pre class="pure-ilang-pre"><code>{e(pure_en_book)}</code></pre></details>'
     body = f'''<main id="main" class="wrap guide-main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">翻墙指南</a><span>/</span><a href="/guides/index.html">工具指南</a><span>/</span><span>{e(g['short_title'])}</span></nav><div class="guide-header"><p class="eyebrow">FANQIANG GUIDE / 工具与问题</p><h1>{title_html}</h1><p class="guide-summary">{e(g['summary'])}</p><p class="guide-meta">整理于 {topic_date} · 具体版本、平台与型号以所引来源为准</p></div><div class="guide-layout"><div class="guide-body">{leak_widget}{''.join(sections)}<section id="questions"><h2>常见问题</h2>{faqs}</section>{method_html}<section class="handoff" id="engineering-book"><h2>交给自己的 AI 继续处理</h2><p>工程书包含本专题资料、需要确认的设备信息、检查项和交付要求。下载或直接复制下方纯英文协议给你的 AI，并告诉它你的具体需求。</p><a class="button button-primary" href="{base}.ilang" download="{g['slug']}-v1.4-{topic_date}.ilang">下载 I-Lang 工程书 ↓</a>{pure_en_html}</section><section id="related"><h2>继续阅读</h2><div class="related-links">{related}</div></section></div><aside class="guide-aside" aria-label="本页目录"><h2>本页内容</h2><nav>{leak_toc}{aside}<a href="#questions">常见问题</a>{method_toc}<a href="#engineering-book">I-Lang 工程书</a></nav><div class="aside-formats"><a href="{base}.md">Markdown 全文</a><a href="/ai/">完整 AI 资料</a></div></aside></div></main>'''
-    schemas = [{'@type':'Article','@id':url(g)+'#article','headline':g['title'],'description':g['summary'],'url':url(g),'inLanguage':'zh-CN','datePublished':topic_date,'dateModified':topic_date,'keywords':g['keywords'],'mainEntityOfPage':url(g)},
+    schemas = [{'@type':'Article','@id':url(g)+'#article','headline':g['title'],'description':g['summary'],'url':url(g),'inLanguage':'zh-CN','image':[SOCIAL_IMAGE],'datePublished':topic_date,'dateModified':modified_date,'keywords':g['keywords'],'mainEntityOfPage':url(g),'publisher':{'@type':'Organization','name':'Fanqiang Guide','url':SITE+'/'}},
                {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'翻墙指南','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'工具指南','item':SITE+'/guides/index.html'},{'@type':'ListItem','position':3,'name':g['short_title'],'item':url(g)}]}, faq_schema(g['faq'],url(g)+'#questions')]
     seo_head_title = GUIDE_SEO_TITLES.get(g['slug'], g['title']) + ' | Fanqiang Guide'
     write('guides/'+g['slug']+'.html', page(seo_head_title,g['summary'],base+'.html',body,schemas,base+'.md'))
@@ -313,7 +318,7 @@ for g in quick:
 home_md += ['## 免费节点与代理来源归档','',f'[按日期查看公开来源]({ARCHIVE})','','需要继续处理设备问题，可以把对应专题的 I-Lang 工程书交给自己的 AI。']
 write('index.md','\n'.join(home_md))
 index_body = '<main id="main" class="wrap topic-index"><h1>工具与教程专题目录</h1><p class="intro">按设备和问题查找客户端、梯子与 VPN 概念、机场订阅、免费节点和路由器教程，并沿来源继续核对。</p><div class="topic-grid">'+''.join(card(g,i) for i,g in enumerate(guides,1))+'</div></main>'
-write('guides/index.html', page('工具与教程专题目录 | Fanqiang Guide','按设备和问题查找客户端、梯子与 VPN 概念、机场订阅、免费节点和路由器教程。','/guides/index.html',index_body,[schemas[2]],'/guides/index.md'))
+write('guides/index.html', page('工具与教程专题目录 | Fanqiang Guide','按 Windows、Android、iOS、macOS 与路由器查找科学上网客户端下载、梯子与 VPN 区别、机场订阅转换、免费节点来源及 VPS 自建教程。','/guides/index.html',index_body,[schemas[2]],'/guides/index.md'))
 write('guides/index.md','# 工具与教程专题目录\n\n'+'\n\n'.join(f'## [{g["title"]}]({url(g)})\n\n{g["summary"]}' for g in guides))
 
 # The new public index carries complete answer text, without the private editorial
@@ -340,12 +345,14 @@ ai_html=sync_answer_rules((OLD/'ai/index.html').read_text(encoding='utf-8'), is_
 setup_request=(OLD/'ai/setup-request.ilang').read_text(encoding='utf-8')
 ai_html=re.sub(r'(<textarea\b[^>]*\bid="setup-request"[^>]*>).*?(</textarea>)', lambda m: m[1]+e(setup_request)+m[2], ai_html, count=1, flags=re.S)
 ai_title = '让自己的 AI 配好设备｜Fanqiang Guide'
+ai_seo_title = '科学上网 AI 自动配置与远程 MCP：Clash / 小火箭工程书 | Fanqiang Guide'
 ai_desc_match = re.search(r'<meta name="description" content="([^"]+)">', ai_html)
 ai_desc = html.unescape(ai_desc_match[1]) if ai_desc_match else '让你自己的 AI 配好设备与服务器：通过本站公共知识 MCP 与 iLang 工程书完成客户端选择、安装配置、故障排查与重连验证。'
-ai_html=re.sub(r'<title>.*?</title>', '<title>'+ai_title+'</title>',ai_html,count=1)
+ai_html=re.sub(r'<title>.*?</title>', '<title>'+e(ai_seo_title)+'</title>',ai_html,count=1)
 ai_html=ai_html.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="index,follow,max-image-preview:large">', 1)
 ai_html=ai_html.replace('<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">', 1)
-ai_og = f'<meta property="og:type" content="website"><meta property="og:site_name" content="Fanqiang Guide"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="{e(ai_title, quote=True)}"><meta property="og:description" content="{e(ai_desc, quote=True)}"><meta property="og:url" content="{SITE}/ai/"><meta property="og:image" content="{SOCIAL_IMAGE}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(SOCIAL_ALT, quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(ai_title, quote=True)}"><meta name="twitter:description" content="{e(ai_desc, quote=True)}"><meta name="twitter:image" content="{SOCIAL_IMAGE}"><meta name="twitter:image:alt" content="{e(SOCIAL_ALT, quote=True)}">'
+ai_jsonld = json.dumps({'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', '@id': SITE + '/ai/#webpage', 'name': ai_seo_title, 'description': ai_desc, 'url': SITE + '/ai/', 'inLanguage': 'zh-CN', 'isPartOf': {'@id': SITE + '/#website'}}, {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '翻墙指南', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'MCP 与工程书', 'item': SITE + '/ai/'}]}]}, ensure_ascii=False).replace('</', '<\\/')
+ai_og = f'<meta property="og:type" content="website"><meta property="og:site_name" content="Fanqiang Guide"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="{e(ai_seo_title, quote=True)}"><meta property="og:description" content="{e(ai_desc, quote=True)}"><meta property="og:url" content="{SITE}/ai/"><meta property="og:image" content="{SOCIAL_IMAGE}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(SOCIAL_ALT, quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(ai_seo_title, quote=True)}"><meta name="twitter:description" content="{e(ai_desc, quote=True)}"><meta name="twitter:image" content="{SOCIAL_IMAGE}"><meta name="twitter:image:alt" content="{e(SOCIAL_ALT, quote=True)}"><script type="application/ld+json">{ai_jsonld}</script>'
 if 'property="og:image"' not in ai_html:
     ai_html=ai_html.replace('<link rel="ai-catalog"', ai_og + '<link rel="ai-catalog"', 1)
 ai_html=re.sub(r'<h1>.*?</h1>','<h1>'+ai_title+'</h1>',ai_html,count=1)

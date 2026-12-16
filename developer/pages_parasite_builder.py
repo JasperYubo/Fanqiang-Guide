@@ -10,6 +10,7 @@ import hashlib
 import html
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES_DIR = ROOT / "apps/pages"
@@ -119,9 +120,39 @@ def nodash(val: object) -> str:
 
 
 def ext_attrs(url: str) -> str:
-    if url.startswith(("https://", "http://")) and not url.startswith((PAGES_BASE, MAIN_BASE)):
-        return ' target="_blank" rel="noopener noreferrer"'
-    return ""
+    if not url.startswith(("https://", "http://")) or url.startswith(PAGES_BASE):
+        return ""
+    if "bandwagonhost.cloud" in url:
+        return ' target="_blank" rel="sponsored noopener noreferrer"'
+    if url.startswith(MAIN_BASE):
+        return ' target="_blank" rel="noopener"'
+    return ' target="_blank" rel="noopener noreferrer"'
+
+
+def normalize_pages_anchors(raw: str) -> str:
+    tag_re = re.compile(r"<a\b([^>]*?)>", re.I)
+    href_re = re.compile(r'\bhref="([^"]*)"', re.I)
+    strip_re = re.compile(r'\s+\b(?:target|rel)="[^"]*"', re.I)
+
+    def fix_tag(m: re.Match) -> str:
+        attrs = m.group(1)
+        hm = href_re.search(attrs)
+        if not hm:
+            return m.group(0)
+        href = hm.group(1)
+        if not href.startswith(("https://", "http://")) or href.startswith(PAGES_BASE):
+            return m.group(0)
+        cleaned = strip_re.sub("", attrs)
+        if "bandwagonhost.cloud" in href:
+            return f'<a{cleaned} target="_blank" rel="sponsored noopener noreferrer">'
+        if href.startswith(MAIN_BASE):
+            return f'<a{cleaned} target="_blank" rel="noopener">'
+        return f'<a{cleaned} target="_blank" rel="noopener noreferrer">'
+
+    parts = re.split(r"(<script\b[^>]*>.*?</script>)", raw, flags=re.I | re.S)
+    for idx in range(0, len(parts), 2):
+        parts[idx] = tag_re.sub(fix_tag, parts[idx])
+    return "".join(parts)
 
 
 def e(val: object) -> str:
@@ -138,9 +169,9 @@ def pure_english_book(slug: str) -> str:
 
 def clamp_desc(text: str) -> str:
     clean = " ".join(text.split())
-    if len(clean) <= 192:
+    if len(clean) <= 155:
         return clean
-    return clean[:189].rstrip("，、；。 ") + "。"
+    return clean[:152].rstrip("，、；。 ") + "。"
 
 
 def ga4_block() -> str:
@@ -567,6 +598,7 @@ def build_tools_catalog_page(lib_by_id: dict[str, dict], css_ver: str, js_ver: s
         <input type="search" data-q placeholder="输入关键词实时筛选，如 v2rayN、FlClash、Nikki、Android、Reality..." aria-label="搜索关键词">
         <select data-col="kind" aria-label="按分类筛选"><option value="">全部分类</option>{kind_opts}</select>
       </div>
+      <h2 style="font-size:18px;margin-bottom:14px">收录开源工具与协议名录</h2>
       <p id="filter-count" style="font-size:14px;font-weight:600;margin-bottom:18px" role="status" aria-live="polite">当前匹配 {len(items)} / {len(items)} 条记录</p>
       <div class="catalog-cards">{"".join(cards)}</div>
     </section>
@@ -692,7 +724,7 @@ def build_merlin_routers_page(merlin_items: list[dict], css_ver: str, js_ver: st
 def build_research_dois_page(pubs: list[dict], css_ver: str, js_ver: str) -> tuple[str, str]:
     rel_path = "research-dois.html"
     canonical = PAGES_BASE + rel_path
-    title = "开源网络配置、泄露测量与自愈运维研究成果（11 项 DOI）｜Fanqiang Guide"
+    title = "开源代理配置、泄露测量与自愈运维研究（11 项 DOI）｜Fanqiang Guide"
     description = "汇总华润 Fanqiang Guide 全部 11 项 Zenodo 永久 DOI 出版物，包含 8 篇技术报告与规范、2 项结构化开放数据集与 1 份源码发行归档，提供在线全文、PDF 与 APA 引用。"
 
     cards = []
@@ -789,6 +821,8 @@ def all_generated_pages() -> dict[str, str]:
 def sync_subpages(write_mode: bool) -> int:
     outputs = all_generated_pages()
     for rel, content in outputs.items():
+        if rel.endswith(".html"):
+            content = normalize_pages_anchors(content)
         target = PAGES_DIR / rel
         raw = content.encode("utf-8")
         if write_mode:

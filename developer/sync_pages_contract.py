@@ -57,9 +57,13 @@ def field_guide_cards(product):
     """Keep all source links and checks readable in the standalone Pages entry."""
     escape = html.escape
     def ext_attr(u):
-        if u.startswith(("https://", "http://")) and not u.startswith((product["site_url"], product["pages_url"])):
-            return ' target="_blank" rel="noopener noreferrer"'
-        return ""
+        if not u.startswith(("https://", "http://")) or u.startswith(product["pages_url"]):
+            return ""
+        if "bandwagonhost.cloud" in u:
+            return ' target="_blank" rel="sponsored noopener noreferrer"'
+        if u.startswith(product["site_url"]):
+            return ' target="_blank" rel="noopener"'
+        return ' target="_blank" rel="noopener noreferrer"'
     cards = []
     for guide in product["field_guides"]:
         sections = []
@@ -114,7 +118,27 @@ def render(template: str, product: dict | None = None) -> str:
     rendered = re.sub(r"\{\{([A-Z_]+)\}\}", replace, template)
     if "{{" in rendered or "}}" in rendered:
         raise ValueError("Unexpanded Pages template token")
-    return rendered
+    tag_re = re.compile(r"<a\b([^>]*?)>", re.I)
+    href_re = re.compile(r'\bhref="([^"]*)"', re.I)
+    strip_re = re.compile(r'\s+\b(?:target|rel)="[^"]*"', re.I)
+    def fix_home_tag(m):
+        attrs = m.group(1)
+        hm = href_re.search(attrs)
+        if not hm:
+            return m.group(0)
+        href = hm.group(1)
+        if not href.startswith(("https://", "http://")) or href.startswith(product["pages_url"]):
+            return m.group(0)
+        cleaned = strip_re.sub("", attrs)
+        if "bandwagonhost.cloud" in href:
+            return f'<a{cleaned} target="_blank" rel="sponsored noopener noreferrer">'
+        if href.startswith(product["site_url"]):
+            return f'<a{cleaned} target="_blank" rel="noopener">'
+        return f'<a{cleaned} target="_blank" rel="noopener noreferrer">'
+    parts = re.split(r"(<script\b[^>]*>.*?</script>)", rendered, flags=re.I | re.S)
+    for idx in range(0, len(parts), 2):
+        parts[idx] = tag_re.sub(fix_home_tag, parts[idx])
+    return "".join(parts)
 
 
 class Links(HTMLParser):

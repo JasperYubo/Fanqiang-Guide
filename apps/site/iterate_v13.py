@@ -51,12 +51,13 @@ def iterate(P,page,guides,date):
     extra='\n\n## 梅林型号支持速查\n\n来源列入支持不表示本站设备实测；插件环境单独核对。\n\n| 完整型号 | 固件分支 | 来源状态 | 来源与日期 |\n| --- | --- | --- | --- |\n'+'\n'.join(mm)+f'\n\n[查询全部58条型号记录]({SITE}{MODELS})\n'
     put(P,'guides/asus-merlin.md',s[:pos]+extra+s[pos:])
     about_title='资料收录与核对方法'
-    about_desc='Fanqiang Guide 的资料选取、来源核对、状态标注与纠错方式。'
+    about_desc='Fanqiang Guide 开源代理工具与路由器固件资料的选取标准、一手来源核对流程、核验状态分级标注说明与公开 Issues 纠错反馈方式。'
     paragraphs=[('我们整理什么','Fanqiang Guide 整理客户端、代理核心、路由器固件与插件的公开资料，帮助读者确认项目身份、平台要求和官方来源。需要继续处理设备问题时，可把对应 I-Lang 工程书交给自己的 AI。'),('资料怎样核对','每条资料尽量保留第一方来源、核对日期和核对字段。已读第一方资料表示列出的字段经过来源核对；目录线索表示尚待进一步核对。来源页面列出的支持范围与实际设备测试分别记录。'),('更新日期表示什么','专题整理日期表示该页面内容的整理时间。工具与型号记录保留各自核对日期，页面更新不会自动提升记录状态。版本或来源发生变化时，应重新核对受影响字段。'),('如何反馈资料问题','若发现链接失效、平台信息有误或型号版本混淆，请通过公开仓库的 Issues 提供对应页面、项目名称和第一方依据。请勿在公开反馈里发送私密订阅、账号密码或设备密钥。')]
     body='<main id="main" class="wrap guide-main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">翻墙指南</a><span>/</span><span>'+about_title+'</span></nav><div class="guide-header"><h1>'+about_title+'</h1><p class="guide-meta">资料整理：Fanqiang Guide · '+date+'</p></div><div class="guide-body">'+''.join(f'<section><h2>{e(h)}</h2><p>{e(t)}</p></section>' for h,t in paragraphs)+f'<p><a href="https://github.com/JasperYubo/Fanqiang-Guide/issues">反馈资料问题 ↗</a> · <a href="{LIB}">浏览代理工具与开源项目资料库</a></p></div></main>'
     put(P,'guides/about.html',page(about_title+' | Fanqiang Guide',about_desc,ABOUT,body,[{'@type':'AboutPage','name':about_title,'url':SITE+ABOUT}],'/guides/about.md'))
     put(P,'guides/about.md','# '+about_title+'\n\n资料整理：Fanqiang Guide\n\n'+'\n\n'.join('## '+h+'\n\n'+t for h,t in paragraphs)+'\n\n[反馈资料问题](https://github.com/JasperYubo/Fanqiang-Guide/issues)')
     css='''
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .comparison-scroll{overflow:auto;max-width:100%;border:1px solid #dce3ed;border-radius:10px;margin:18px 0}.comparison-table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}.comparison-table caption{text-align:left;padding:14px;font-weight:700;background:#eef3ff}.comparison-table th,.comparison-table td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #e1e7f0;line-height:1.7}.comparison-table thead{background:#f5f7fb}.comparison-table small{display:block;color:#596b82;font-weight:400;margin-top:5px}.comparison-table a{color:#214fbd;text-decoration:underline}.site-search{margin-top:22px;max-width:590px}.site-search label{display:block;font-size:13px;font-weight:700;margin-bottom:9px}.site-search-row{display:flex;gap:8px}.site-search input{min-width:0;flex:1;border:1px solid #bdcbe1;border-radius:7px;padding:12px;font:inherit;background:#fff}.site-search button{border:0;cursor:pointer;white-space:nowrap}.site-search p{font-size:12px;color:#5c6e87;margin:8px 0}.site-search p a{color:#2858dc}.guide-meta a{color:#315792}.directory-entry{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:25px}.directory-entry a{color:#2858dc}.catalog-nav{display:block}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #4778e5;outline-offset:3px}@media(max-width:600px){.site-search-row{flex-wrap:wrap}.site-search input{flex-basis:210px}.site-search button{padding:12px 15px}.comparison-table{font-size:12px}}
 '''
     p=P/'assets/site-v1.3.css';put(P,'assets/site-v1.3.css',p.read_text(encoding='utf-8')+css)
@@ -72,7 +73,7 @@ def iterate(P,page,guides,date):
             form=f'<form class="site-search" role="search" action="{LIB}" method="get"><label for="site-query">查工具名称或关键词</label><div class="site-search-row"><input id="site-query" name="q" type="search" placeholder="例如 v2rayN、Hiddify、OpenClash" maxlength="120"><button class="button button-primary" type="submit">搜索资料</button></div><p><a href="{LIB}">浏览 {count} 条工具资料</a> · <a href="{MODELS}">查华硕梅林型号</a></p></form>'
             s=s.replace('<p class="hero-keywords">',form+'<p class="hero-keywords">',1)
         if p==P/'guides/index.html':
-            s=s.replace('<div class="topic-grid">',f'<div class="directory-entry"><a href="{LIB}">代理工具与开源项目资料库（{count}条）→</a><a href="{MODELS}">查询58条梅林型号记录 →</a></div><div class="topic-grid">',1)
+            s=s.replace('<div class="topic-grid">',f'<div class="directory-entry"><a href="{LIB}">代理工具与开源项目资料库（{count}条）→</a><a href="{MODELS}">查询58条梅林型号记录 →</a></div><h2 class="sr-only">全部专题指南列表</h2><div class="topic-grid">',1)
         # Keep structured authorship consistent with the visible project identity.
         def author(match):
             try:d=json.loads(match.group(1))
@@ -113,8 +114,8 @@ def iterate(P,page,guides,date):
     p=P/'llms.txt';put(P,'llms.txt',p.read_text(encoding='utf-8')+f'\n\n## 分类与设备检索\n- [代理工具与开源项目资料库]({SITE}{LIB})\n- [梅林型号支持记录]({SITE}{MODELS})\n- [客户端下载对照数据]({SITE}/data/client-comparison.json)')
     cat_path=P/'.well-known/ai-catalog.json';cat=json.loads(cat_path.read_text(encoding='utf-8'))
     cat['entries'].append({'identifier':'urn:air:fanqiang.guide:resource:client-comparison','displayName':'客户端系统与架构对照','type':'application/json','url':SITE+'/data/client-comparison.json','representativeQueries':['按系统查客户端官方发布入口','ARM64客户端安装包怎样核对']});put(P,cat_path.relative_to(P),json.dumps(cat,ensure_ascii=False,indent=2))
-    robots='User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /agent-auth/\n\nUser-agent: Google-Extended\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /agent-auth/\n\n'
-    for bot in ['GPTBot','ClaudeBot','Applebot-Extended','Bytespider','CCBot','meta-externalagent','Amazonbot']:
-        robots+='User-agent: '+bot+'\nDisallow: /\n\n'
+    robots='User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /agent-auth/\n\n'
+    for bot in ['Google-Extended','GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','PerplexityBot','Applebot-Extended','Bytespider','CCBot','meta-externalagent','Amazonbot']:
+        robots+='User-agent: '+bot+'\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /agent-auth/\n\n'
     robots+='Sitemap: '+SITE+'/sitemap.xml\nAgentmap: '+SITE+'/.well-known/ai-catalog.json\n';put(P,'robots.txt',robots)
     put(P.parent,'verification/integration-summary-v1.3.json',json.dumps({'catalog':results,'comparison_rows':len(rows),'merlin_examples':len(picks),'new_html_routes':routes},ensure_ascii=False,indent=2))

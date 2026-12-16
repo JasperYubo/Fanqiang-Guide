@@ -561,6 +561,79 @@ def build_faq_pages(public, source, page):
     return result
 
 
+def normalize_external_anchors(raw: str, own_prefix: str = SITE) -> str:
+    tag_re = re.compile(r"<a\b([^>]*?)>", re.I)
+    href_re = re.compile(r'\bhref="([^"]*)"', re.I)
+    strip_re = re.compile(r'\s+\b(?:target|rel)="[^"]*"', re.I)
+
+    def fix_tag(m: re.Match) -> str:
+        attrs = m.group(1)
+        hm = href_re.search(attrs)
+        if not hm:
+            return m.group(0)
+        href = hm.group(1)
+        if not href.startswith(("https://", "http://")) or href.startswith(own_prefix):
+            return m.group(0)
+        cleaned = strip_re.sub("", attrs)
+        if "bandwagonhost.cloud" in href:
+            return f'<a{cleaned} target="_blank" rel="sponsored noopener noreferrer">'
+        return f'<a{cleaned} target="_blank" rel="noopener noreferrer">'
+
+    parts = re.split(r"(<script\b[^>]*>.*?</script>)", raw, flags=re.I | re.S)
+    for idx in range(0, len(parts), 2):
+        parts[idx] = tag_re.sub(fix_tag, parts[idx])
+    return "".join(parts)
+
+
+def finalize_seo_surface(public: Path, guides: list[dict]) -> None:
+    for html_file in sorted(public.rglob("*.html")):
+        if html_file.name.startswith("google") and "<head>" not in html_file.read_text(encoding="utf-8"):
+            continue
+        orig = html_file.read_text(encoding="utf-8")
+        fixed = normalize_external_anchors(orig, SITE)
+        if fixed != orig:
+            html_file.write_text(fixed, encoding="utf-8", newline="\n")
+
+    date_map = {
+        SITE + "/": "2026-12-16",
+        SITE + "/ai/": "2026-12-16",
+        SITE + "/server/": "2026-12-16",
+        SITE + "/guides/index.html": "2026-12-16",
+        SITE + "/guides/about.html": "2026-12-16",
+        SITE + "/guides/library.html": "2026-12-02",
+        SITE + "/guides/merlin-models.html": "2026-12-02",
+        SITE + "/diagnostics/": "2026-11-03",
+    }
+    for g in guides:
+        date_map[f"{SITE}/guides/{g['slug']}.html"] = g.get("updated_at") or g.get("published_at") or "2026-11-02"
+
+    ET.register_namespace("", NS)
+    sm_path = public / "sitemap.xml"
+    root = ET.fromstring(sm_path.read_bytes())
+    seen_locs = set()
+    for node in list(root):
+        loc_el = node.find(f"{{{NS}}}loc")
+        if loc_el is None or not loc_el.text:
+            continue
+        loc = loc_el.text.strip()
+        seen_locs.add(loc)
+        lm_el = node.find(f"{{{NS}}}lastmod")
+        if lm_el is None:
+            lm_el = ET.SubElement(node, f"{{{NS}}}lastmod")
+        if loc in date_map:
+            lm_el.text = date_map[loc]
+        elif not (lm_el.text or "").strip():
+            lm_el.text = "2026-11-02"
+
+    diag_url = SITE + "/diagnostics/"
+    if diag_url not in seen_locs:
+        node = ET.SubElement(root, f"{{{NS}}}url")
+        ET.SubElement(node, f"{{{NS}}}loc").text = diag_url
+        ET.SubElement(node, f"{{{NS}}}lastmod").text = date_map[diag_url]
+
+    sm_path.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
@@ -590,6 +663,7 @@ def main():
     add_research_discovery(directory / "public")
     from guide_research_links import add_ai_method_reports, load_report_index
     add_ai_method_reports(directory / "public", load_report_index(directory.parents[1] / "research/publications.json"))
+    finalize_seo_surface(directory / "public", base["guides"])
     manifest = {}
     for target in sorted((directory / "public").rglob("*")):
         if target.is_file() and target.suffix != ".gz":

@@ -386,7 +386,22 @@ def render_report(item, page):
         schema["contributor"] = [{"@type": "Person", "name": advisor["name"], "description": "本报告学术顾问",
                                   **({"sameAs": "https://orcid.org/" + advisor["orcid"]} if advisor.get("orcid") else {})}
                                  for advisor in item["advisors"]]
-    rendered = page(item["title"] + " | Fanqiang Guide 研究", item["abstract"], route, body, [schema], route + "index.md")
+    seo_titles = {
+        "client-leak-purity-measurement": "出口 IP 纯净度、DNS 与 WebRTC 泄露测量规范",
+        "device-setup-protocol": "AI 设备配置协议：目标绑定、局部修复与证据验收",
+        "fanqiang-guide-system": "Fanqiang Guide：面向 AI 设备配置的知识与诊断体系",
+        "router-package-matching": "华硕梅林路由器固件与插件包兼容匹配方法",
+        "server-self-healing-ops": "自有 VPS 自愈网络运维与隔离升级验收协议",
+    }
+    head_title = seo_titles.get(item["slug"], item["title"]) + " | Fanqiang Guide 研究"
+    raw_abs = " ".join(str(item["abstract"]).split())
+    if len(raw_abs) <= 148:
+        seo_desc = raw_abs
+    else:
+        cut = raw_abs[:145]
+        dot = max(cut.rfind("。"), cut.rfind("；"))
+        seo_desc = (cut[: dot + 1] if dot >= 70 else cut.rstrip("，、；。 ") + "。")
+    rendered = page(head_title, seo_desc, route, body, [schema], route + "index.md")
     meta = [("citation_title", item["title"]), *[("citation_author", a["name"]) for a in item["creators"]],
             ("citation_publication_date", item["publication_date"].replace("-", "/")),
             ("citation_doi", item["doi"]), ("citation_pdf_url", SITE + route + "paper.pdf")]

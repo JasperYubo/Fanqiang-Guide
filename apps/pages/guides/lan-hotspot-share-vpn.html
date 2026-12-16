@@ -137,12 +137,12 @@
         <span>Fanqiang Guide<small>开源工具与排障速查</small></span>
       </a>
       <nav class="main-nav" aria-label="主导航">
-        <a class="main-site-link" href="https://fanqiang.guide/">华润主站 <span aria-hidden="true">↗</span></a>
+        <a class="main-site-link" href="https://fanqiang.guide/" target="_blank" rel="noopener">华润主站 <span aria-hidden="true">↗</span></a>
         <a href=".././#guides-hub">38 篇速查专题</a>
         <a href="../tools-catalog.html">314 工具检索</a>
         <a href="../merlin-routers.html">梅林型号表</a>
         <a href="../research-dois.html">11 项 DOI</a>
-        <a href="https://fanqiang.guide/server/">服务器助手 <span aria-hidden="true">↗</span></a>
+        <a href="https://fanqiang.guide/server/" target="_blank" rel="noopener">服务器助手 <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -164,7 +164,7 @@
         </div>
         <div class="sub-actions">
           <a class="button button-primary" href="#checklist">查看分步核对清单 ↓</a>
-          <a class="button button-soft" href="https://fanqiang.guide/guides/lan-hotspot-share-vpn.html">打开华润主站完整版与在线 AI 问答 ↗</a>
+          <a class="button button-soft" href="https://fanqiang.guide/guides/lan-hotspot-share-vpn.html" target="_blank" rel="noopener">打开华润主站完整版与在线 AI 问答 ↗</a>
         </div>
       </div>
     </section>
@@ -180,12 +180,12 @@
             <div class="kv-box"><span>关键核对环节</span><strong>先避大坑：iPhone 和未 Root 安卓手机直接开个人热点，下游设备默认不走 VPN！ / 最稳方案：用家里同一 Wi-Fi 下的电脑开启「允许局域网连接」给游戏机和电视加速</strong></div>
             <div class="kv-box"><span>资料基准与验收</span><strong>一手官方文档核对 · 改前留回退点</strong></div>
           </div>
-          <h3>本专题关联的一手开源项目核对表</h3><div class="table-wrap"><table><thead><tr><th scope="col">项目名称</th><th scope="col">适用平台</th><th scope="col">核验状态</th><th scope="col">第一方仓库 / 官网</th></tr></thead><tbody><tr><td><strong>Clash Verge Rev</strong></td><td>Windows、macOS、Linux</td><td>一手仓库已核对</td><td><a href="https://github.com/clash-verge-rev/clash-verge-rev">官方项目入口 ↗</a></td></tr><tr><td><strong>v2rayN</strong></td><td>Windows、macOS、Linux</td><td>一手仓库已核对</td><td><a href="https://github.com/2dust/v2rayN">官方项目入口 ↗</a></td></tr><tr><td><strong>Shadowrocket</strong></td><td>iOS、iPadOS、macOS、tvOS、visionOS</td><td>一手仓库已核对</td><td><a href="https://apps.apple.com/app/shadowrocket/id932747118">官方项目入口 ↗</a></td></tr></tbody></table></div>
+          <h3>本专题关联的一手开源项目核对表</h3><div class="table-wrap"><table><thead><tr><th scope="col">项目名称</th><th scope="col">适用平台</th><th scope="col">核验状态</th><th scope="col">第一方仓库 / 官网</th></tr></thead><tbody><tr><td><strong>Clash Verge Rev</strong></td><td>Windows、macOS、Linux</td><td>一手仓库已核对</td><td><a href="https://github.com/clash-verge-rev/clash-verge-rev" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr><tr><td><strong>v2rayN</strong></td><td>Windows、macOS、Linux</td><td>一手仓库已核对</td><td><a href="https://github.com/2dust/v2rayN" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr><tr><td><strong>Shadowrocket</strong></td><td>iOS、iPadOS、macOS、tvOS、visionOS</td><td>一手仓库已核对</td><td><a href="https://apps.apple.com/app/shadowrocket/id932747118" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr></tbody></table></div>
         </section>
         
         <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
           <h2 id="checklist-h2">02 / 分步核对要点与实操避坑清单</h2>
-          <div id="step-1"><h3>1. 先避大坑：iPhone 和未 Root 安卓手机直接开个人热点，下游设备默认不走 VPN！</h3><p>很多人用 iPhone 连上小火箭，顺手打开「个人热点」让笔记本、Switch 或 Quest 头显连上来，结果下游设备死活打不开外网。这不是节点坏了，而是苹果 iOS 和原厂 Android 系统的底层硬隔离机制：热点下游流量在内核转发层直接走蜂窝网卡直连出去了，根本不经过手机本机的虚拟 VPN 接口！</p><ul><li>未越狱苹果或未 Root 安卓手机想把代理分给旁边设备用：打开 Shadowrocket 进「设置 -&gt; 代理 -&gt; 代理共享 -&gt; 启用共享」，记下页面显示的手机局域网 IP（如 172.20.10.1）和端口（如 1082），然后在连上热点的电脑、PS5 或 Switch Wi-Fi 高级设置里手动填入这个 HTTP 代理地址和端口，立刻就能通！</li><li>验收铁律：手机自己能打开 Google 毫无参考价值，必须在下游设备自己的浏览器或网络测试页里单独测通才算共享成功。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/research/shared-network-validation/">旧手机共享网络的端到端配置与验收方法（本站 DOI 报告） ↗</a> · <a href="https://source.android.com/docs/core/data/tethering-offload" target="_blank" rel="noopener noreferrer">Android 官方网络共享硬件卸载说明 ↗</a></p></div><div id="step-2"><h3>2. 最稳方案：用家里同一 Wi-Fi 下的电脑开启「允许局域网连接」给游戏机和电视加速</h3><p>没买软路由又想让客厅的 PS5、Switch、Apple TV 或 Meta Quest 满速下载更新，直接借用同一路由器下的 Windows 或 Mac 电脑当临时网关最稳：</p><ul><li>第一步开电脑局域网监听：在 Clash Verge Rev 设置里打开「允许局域网连接（Allow LAN）」（在 v2rayN 里勾选「允许来自局域网的连接」），查看电脑本机内网 IP（如 192.168.1.100）和端口（如 7897），并在 Windows 防火墙放行客户端核心程序入站连接。</li><li>第二步在 PS5 / Switch 填一行参数：打开游戏机已连 Wi-Fi 的详细设置，代理服务器选「使用」，地址填 192.168.1.100，端口填 7897，保存测速当场起飞；如果需要加速联机 UDP（NAT 类型提升），则需在支持虚网桥接的加速器或软路由上转发。</li></ul><p class="src-bar">一手依据：<a href="https://clash-verge-rev.github.io/" target="_blank" rel="noopener noreferrer">Clash Verge Rev 局域网连接说明 ↗</a> · <a href="https://fanqiang.guide/research/shared-network-validation/">旧手机共享网络的端到端配置与验收方法 ↗</a></p></div>
+          <div id="step-1"><h3>1. 先避大坑：iPhone 和未 Root 安卓手机直接开个人热点，下游设备默认不走 VPN！</h3><p>很多人用 iPhone 连上小火箭，顺手打开「个人热点」让笔记本、Switch 或 Quest 头显连上来，结果下游设备死活打不开外网。这不是节点坏了，而是苹果 iOS 和原厂 Android 系统的底层硬隔离机制：热点下游流量在内核转发层直接走蜂窝网卡直连出去了，根本不经过手机本机的虚拟 VPN 接口！</p><ul><li>未越狱苹果或未 Root 安卓手机想把代理分给旁边设备用：打开 Shadowrocket 进「设置 -&gt; 代理 -&gt; 代理共享 -&gt; 启用共享」，记下页面显示的手机局域网 IP（如 172.20.10.1）和端口（如 1082），然后在连上热点的电脑、PS5 或 Switch Wi-Fi 高级设置里手动填入这个 HTTP 代理地址和端口，立刻就能通！</li><li>验收铁律：手机自己能打开 Google 毫无参考价值，必须在下游设备自己的浏览器或网络测试页里单独测通才算共享成功。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/research/shared-network-validation/" target="_blank" rel="noopener">旧手机共享网络的端到端配置与验收方法（本站 DOI 报告） ↗</a> · <a href="https://source.android.com/docs/core/data/tethering-offload" target="_blank" rel="noopener noreferrer">Android 官方网络共享硬件卸载说明 ↗</a></p></div><div id="step-2"><h3>2. 最稳方案：用家里同一 Wi-Fi 下的电脑开启「允许局域网连接」给游戏机和电视加速</h3><p>没买软路由又想让客厅的 PS5、Switch、Apple TV 或 Meta Quest 满速下载更新，直接借用同一路由器下的 Windows 或 Mac 电脑当临时网关最稳：</p><ul><li>第一步开电脑局域网监听：在 Clash Verge Rev 设置里打开「允许局域网连接（Allow LAN）」（在 v2rayN 里勾选「允许来自局域网的连接」），查看电脑本机内网 IP（如 192.168.1.100）和端口（如 7897），并在 Windows 防火墙放行客户端核心程序入站连接。</li><li>第二步在 PS5 / Switch 填一行参数：打开游戏机已连 Wi-Fi 的详细设置，代理服务器选「使用」，地址填 192.168.1.100，端口填 7897，保存测速当场起飞；如果需要加速联机 UDP（NAT 类型提升），则需在支持虚网桥接的加速器或软路由上转发。</li></ul><p class="src-bar">一手依据：<a href="https://clash-verge-rev.github.io/" target="_blank" rel="noopener noreferrer">Clash Verge Rev 局域网连接说明 ↗</a> · <a href="https://fanqiang.guide/research/shared-network-validation/" target="_blank" rel="noopener">旧手机共享网络的端到端配置与验收方法 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="faq" aria-labelledby="faq-h2">
@@ -249,9 +249,9 @@
           <h2 id="bridge-h2">05 / 华润主站深度联动与自动化工具</h2>
           <p>需要阅读本专题的完整展开长文、使用网页内置 AI 实时问答、下载独立 <code>.ilang</code> / Markdown 文件或部署自有 VPS 自愈节点，可直接进入华润主站对应入口：</p>
           <ul>
-            <li><a href="https://fanqiang.guide/guides/lan-hotspot-share-vpn.html"><strong>阅读主站《手机热点共享 VPN 与电脑局域网共享代理给 PS5、Switch、电视全攻略》完整版图文与延伸问答 ↗</strong></a></li>
-            <li><a href="https://fanqiang.guide/ai/#device-setup"><strong>连接公共只读知识 MCP（https://fanqiang.guide/mcp）自动配好设备 ↗</strong></a></li>
-            <li><a href="https://fanqiang.guide/server/"><strong>自有 Debian 12 VPS 一键安装华润 AI 自愈服务器助手 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/guides/lan-hotspot-share-vpn.html" target="_blank" rel="noopener"><strong>阅读主站《手机热点共享 VPN 与电脑局域网共享代理给 PS5、Switch、电视全攻略》完整版图文与延伸问答 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/ai/#device-setup" target="_blank" rel="noopener"><strong>连接公共只读知识 MCP（https://fanqiang.guide/mcp）自动配好设备 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/server/" target="_blank" rel="noopener"><strong>自有 Debian 12 VPS 一键安装华润 AI 自愈服务器助手 ↗</strong></a></li>
           </ul>
         </section>
       </div>
@@ -286,8 +286,8 @@
         <a href="../tools-catalog.html">314 工具检索</a>
         <a href="../merlin-routers.html">58 款梅林型号</a>
         <a href="../research-dois.html">11 项 DOI 报告</a>
-        <a href="https://fanqiang.guide/">华润主站</a>
-        <a href="https://fanqiang.guide/ai/">远程 MCP</a>
+        <a href="https://fanqiang.guide/" target="_blank" rel="noopener">华润主站</a>
+        <a href="https://fanqiang.guide/ai/" target="_blank" rel="noopener">远程 MCP</a>
         <a href="../sitemap.xml">站点地图</a>
       </nav>
     </div>

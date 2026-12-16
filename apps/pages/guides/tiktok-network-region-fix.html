@@ -144,12 +144,12 @@
         <span>Fanqiang Guide<small>开源工具与排障速查</small></span>
       </a>
       <nav class="main-nav" aria-label="主导航">
-        <a class="main-site-link" href="https://fanqiang.guide/">华润主站 <span aria-hidden="true">↗</span></a>
+        <a class="main-site-link" href="https://fanqiang.guide/" target="_blank" rel="noopener">华润主站 <span aria-hidden="true">↗</span></a>
         <a href=".././#guides-hub">38 篇速查专题</a>
         <a href="../tools-catalog.html">314 工具检索</a>
         <a href="../merlin-routers.html">梅林型号表</a>
         <a href="../research-dois.html">11 项 DOI</a>
-        <a href="https://fanqiang.guide/server/">服务器助手 <span aria-hidden="true">↗</span></a>
+        <a href="https://fanqiang.guide/server/" target="_blank" rel="noopener">服务器助手 <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -171,7 +171,7 @@
         </div>
         <div class="sub-actions">
           <a class="button button-primary" href="#checklist">查看分步核对清单 ↓</a>
-          <a class="button button-soft" href="https://fanqiang.guide/guides/tiktok-network-region-fix.html">打开华润主站完整版与在线 AI 问答 ↗</a>
+          <a class="button button-soft" href="https://fanqiang.guide/guides/tiktok-network-region-fix.html" target="_blank" rel="noopener">打开华润主站完整版与在线 AI 问答 ↗</a>
         </div>
       </div>
     </section>
@@ -187,12 +187,12 @@
             <div class="kv-box"><span>关键核对环节</span><strong>为什么明明挂了美国或日本节点，打开 TikTok 依然黑屏提示无网络连接 / 运营账号必看的出口纯净度与固定地区纪律</strong></div>
             <div class="kv-box"><span>资料基准与验收</span><strong>一手官方文档核对 · 改前留回退点</strong></div>
           </div>
-          <h3>本专题关联的一手开源项目核对表</h3><div class="table-wrap"><table><thead><tr><th scope="col">项目名称</th><th scope="col">适用平台</th><th scope="col">核验状态</th><th scope="col">第一方仓库 / 官网</th></tr></thead><tbody><tr><td><strong>Shadowrocket</strong></td><td>iOS、iPadOS、macOS、tvOS、visionOS</td><td>一手仓库已核对</td><td><a href="https://apps.apple.com/app/shadowrocket/id932747118">官方项目入口 ↗</a></td></tr><tr><td><strong>Stash</strong></td><td>iOS、iPadOS、tvOS、macOS、Android、Windows</td><td>一手仓库已核对</td><td><a href="https://stash.ws/">官方项目入口 ↗</a></td></tr><tr><td><strong>FlClash</strong></td><td>Android、Windows、macOS、Linux</td><td>一手仓库已核对</td><td><a href="https://github.com/concord-net/FlClash">官方项目入口 ↗</a></td></tr><tr><td><strong>sing-box</strong></td><td>跨平台 / 通用</td><td>一手仓库已核对</td><td><a href="https://github.com/SagerNet/sing-box">官方项目入口 ↗</a></td></tr></tbody></table></div>
+          <h3>本专题关联的一手开源项目核对表</h3><div class="table-wrap"><table><thead><tr><th scope="col">项目名称</th><th scope="col">适用平台</th><th scope="col">核验状态</th><th scope="col">第一方仓库 / 官网</th></tr></thead><tbody><tr><td><strong>Shadowrocket</strong></td><td>iOS、iPadOS、macOS、tvOS、visionOS</td><td>一手仓库已核对</td><td><a href="https://apps.apple.com/app/shadowrocket/id932747118" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr><tr><td><strong>Stash</strong></td><td>iOS、iPadOS、tvOS、macOS、Android、Windows</td><td>一手仓库已核对</td><td><a href="https://stash.ws/" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr><tr><td><strong>FlClash</strong></td><td>Android、Windows、macOS、Linux</td><td>一手仓库已核对</td><td><a href="https://github.com/concord-net/FlClash" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr><tr><td><strong>sing-box</strong></td><td>跨平台 / 通用</td><td>一手仓库已核对</td><td><a href="https://github.com/SagerNet/sing-box" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr></tbody></table></div>
         </section>
         
         <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
           <h2 id="checklist-h2">02 / 分步核对要点与实操避坑清单</h2>
-          <div id="step-1"><h3>1. 为什么明明挂了美国或日本节点，打开 TikTok 依然黑屏提示无网络连接</h3><p>跟普通海外应用只看出口 IP 不同，TikTok 手机客户端启动时第一件事是读取手机卡槽里物理 SIM 卡的移动国家码（MCC，中国大陆三家运营商为 460）。只要检测到 460 编码，客户端直接在本地触发区域锁死，返回「无网络连接（No network connection）」假报错，连网络包都不往外发。</p><p>此外，如果你用桌面浏览器看网页版或已处理卡槽环境仍打不开，九成是因为你的代理分流规则太旧，漏掉了字节海外 CDN 与 API 鉴权域名（如 byteoversea.com、tik-tokapi.com、musical.ly、ttwstatic.com），导致一半请求走了直连或香港节点（TikTok 已停止香港地区服务，走香港节点同样无法正常加载！）。</p><ul><li>电脑端零折腾直看：桌面浏览器直接打开 tiktok.com，只需把 TikTok 完整域名规则集指派给非香港的纯净节点（如美、日、台、新），无需任何额外插件秒刷。</li><li>移动端卡槽原则：专门用来运营海外账号的备用测试机建议物理拔出大陆 SIM 卡（仅连 Wi-Fi 使用），把系统地区与语言对齐目标市场，关闭定位权限后再首次安装打开官方原版 App。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/SukkaW/Surge" target="_blank" rel="noopener noreferrer">Sukka TikTok 完整分流规则集 ↗</a> · <a href="https://github.com/MetaCubeX/meta-rules-dat" target="_blank" rel="noopener noreferrer">MetaCubeX TikTok GEOSITE 规则库 ↗</a></p></div><div id="step-2"><h3>2. 运营账号必看的出口纯净度与固定地区纪律</h3><p>如果只是自己刷视频娱乐，普通共享机场的美日节点配齐规则集就够了；但如果你是做跨境带货或创作者账号，千万避开下面三个直接触发零播放限流的操作：</p><ul><li>严禁频繁横跳国家：今天挂美西、明天切日本，账号权重池会立刻异常。</li><li>严禁多人混用廉价黑名单机房 IP 发作品：发帖账号务必通过链式代理固定独享目标国原生 ISP 出口，并在本站《IP 纯净度与泄露自检》页确认无 IPv6 与 DNS 泄露。</li><li>不要安装来路不明的「破解免拔卡修改版 APK / IPA」：第三方注入版客户端极易被官方签名校验识别封号，甚至盗取你绑定的跨境店铺登录态。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html">本站 IP 纯净度与泄露自检指南 ↗</a> · <a href="https://fanqiang.guide/guides/ruleset-formats.html">本站分流规则格式与命中验证指南 ↗</a></p></div>
+          <div id="step-1"><h3>1. 为什么明明挂了美国或日本节点，打开 TikTok 依然黑屏提示无网络连接</h3><p>跟普通海外应用只看出口 IP 不同，TikTok 手机客户端启动时第一件事是读取手机卡槽里物理 SIM 卡的移动国家码（MCC，中国大陆三家运营商为 460）。只要检测到 460 编码，客户端直接在本地触发区域锁死，返回「无网络连接（No network connection）」假报错，连网络包都不往外发。</p><p>此外，如果你用桌面浏览器看网页版或已处理卡槽环境仍打不开，九成是因为你的代理分流规则太旧，漏掉了字节海外 CDN 与 API 鉴权域名（如 byteoversea.com、tik-tokapi.com、musical.ly、ttwstatic.com），导致一半请求走了直连或香港节点（TikTok 已停止香港地区服务，走香港节点同样无法正常加载！）。</p><ul><li>电脑端零折腾直看：桌面浏览器直接打开 tiktok.com，只需把 TikTok 完整域名规则集指派给非香港的纯净节点（如美、日、台、新），无需任何额外插件秒刷。</li><li>移动端卡槽原则：专门用来运营海外账号的备用测试机建议物理拔出大陆 SIM 卡（仅连 Wi-Fi 使用），把系统地区与语言对齐目标市场，关闭定位权限后再首次安装打开官方原版 App。</li></ul><p class="src-bar">一手依据：<a href="https://github.com/SukkaW/Surge" target="_blank" rel="noopener noreferrer">Sukka TikTok 完整分流规则集 ↗</a> · <a href="https://github.com/MetaCubeX/meta-rules-dat" target="_blank" rel="noopener noreferrer">MetaCubeX TikTok GEOSITE 规则库 ↗</a></p></div><div id="step-2"><h3>2. 运营账号必看的出口纯净度与固定地区纪律</h3><p>如果只是自己刷视频娱乐，普通共享机场的美日节点配齐规则集就够了；但如果你是做跨境带货或创作者账号，千万避开下面三个直接触发零播放限流的操作：</p><ul><li>严禁频繁横跳国家：今天挂美西、明天切日本，账号权重池会立刻异常。</li><li>严禁多人混用廉价黑名单机房 IP 发作品：发帖账号务必通过链式代理固定独享目标国原生 ISP 出口，并在本站《IP 纯净度与泄露自检》页确认无 IPv6 与 DNS 泄露。</li><li>不要安装来路不明的「破解免拔卡修改版 APK / IPA」：第三方注入版客户端极易被官方签名校验识别封号，甚至盗取你绑定的跨境店铺登录态。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html" target="_blank" rel="noopener">本站 IP 纯净度与泄露自检指南 ↗</a> · <a href="https://fanqiang.guide/guides/ruleset-formats.html" target="_blank" rel="noopener">本站分流规则格式与命中验证指南 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="faq" aria-labelledby="faq-h2">
@@ -256,9 +256,9 @@
           <h2 id="bridge-h2">05 / 华润主站深度联动与自动化工具</h2>
           <p>需要阅读本专题的完整展开长文、使用网页内置 AI 实时问答、下载独立 <code>.ilang</code> / Markdown 文件或部署自有 VPS 自愈节点，可直接进入华润主站对应入口：</p>
           <ul>
-            <li><a href="https://fanqiang.guide/guides/tiktok-network-region-fix.html"><strong>阅读主站《TikTok 黑屏、无网络连接与锁区问题的分流规则排障指南》完整版图文与延伸问答 ↗</strong></a></li>
-            <li><a href="https://fanqiang.guide/ai/#device-setup"><strong>连接公共只读知识 MCP（https://fanqiang.guide/mcp）自动配好设备 ↗</strong></a></li>
-            <li><a href="https://fanqiang.guide/server/"><strong>自有 Debian 12 VPS 一键安装华润 AI 自愈服务器助手 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/guides/tiktok-network-region-fix.html" target="_blank" rel="noopener"><strong>阅读主站《TikTok 黑屏、无网络连接与锁区问题的分流规则排障指南》完整版图文与延伸问答 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/ai/#device-setup" target="_blank" rel="noopener"><strong>连接公共只读知识 MCP（https://fanqiang.guide/mcp）自动配好设备 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/server/" target="_blank" rel="noopener"><strong>自有 Debian 12 VPS 一键安装华润 AI 自愈服务器助手 ↗</strong></a></li>
           </ul>
         </section>
       </div>
@@ -293,8 +293,8 @@
         <a href="../tools-catalog.html">314 工具检索</a>
         <a href="../merlin-routers.html">58 款梅林型号</a>
         <a href="../research-dois.html">11 项 DOI 报告</a>
-        <a href="https://fanqiang.guide/">华润主站</a>
-        <a href="https://fanqiang.guide/ai/">远程 MCP</a>
+        <a href="https://fanqiang.guide/" target="_blank" rel="noopener">华润主站</a>
+        <a href="https://fanqiang.guide/ai/" target="_blank" rel="noopener">远程 MCP</a>
         <a href="../sitemap.xml">站点地图</a>
       </nav>
     </div>

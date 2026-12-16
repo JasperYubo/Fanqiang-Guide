@@ -136,12 +136,12 @@
         <span>Fanqiang Guide<small>开源工具与排障速查</small></span>
       </a>
       <nav class="main-nav" aria-label="主导航">
-        <a class="main-site-link" href="https://fanqiang.guide/">华润主站 <span aria-hidden="true">↗</span></a>
+        <a class="main-site-link" href="https://fanqiang.guide/" target="_blank" rel="noopener">华润主站 <span aria-hidden="true">↗</span></a>
         <a href=".././#guides-hub">38 篇速查专题</a>
         <a href="../tools-catalog.html">314 工具检索</a>
         <a href="../merlin-routers.html">梅林型号表</a>
         <a href="../research-dois.html">11 项 DOI</a>
-        <a href="https://fanqiang.guide/server/">服务器助手 <span aria-hidden="true">↗</span></a>
+        <a href="https://fanqiang.guide/server/" target="_blank" rel="noopener">服务器助手 <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -163,7 +163,7 @@
         </div>
         <div class="sub-actions">
           <a class="button button-primary" href="#checklist">查看分步核对清单 ↓</a>
-          <a class="button button-soft" href="https://fanqiang.guide/guides/return-to-china-network-guide.html">打开华润主站完整版与在线 AI 问答 ↗</a>
+          <a class="button button-soft" href="https://fanqiang.guide/guides/return-to-china-network-guide.html" target="_blank" rel="noopener">打开华润主站完整版与在线 AI 问答 ↗</a>
         </div>
       </div>
     </section>
@@ -179,12 +179,12 @@
             <div class="kv-box"><span>关键核对环节</span><strong>「翻墙出去」和「翻墙回国」在技术与合规上完全是两套逻辑 / 用规则集实现「仅受限国内音视频走回国、其余海外本地直连」</strong></div>
             <div class="kv-box"><span>资料基准与验收</span><strong>一手官方文档核对 · 改前留回退点</strong></div>
           </div>
-          <h3>本专题关联的一手开源项目核对表</h3><div class="table-wrap"><table><thead><tr><th scope="col">项目名称</th><th scope="col">适用平台</th><th scope="col">核验状态</th><th scope="col">第一方仓库 / 官网</th></tr></thead><tbody><tr><td><strong>Tailscale</strong></td><td>Linux、Windows、macOS、FreeBSD、OpenBSD</td><td>一手仓库已核对</td><td><a href="https://github.com/tailscale/tailscale">官方项目入口 ↗</a></td></tr><tr><td><strong>Shadowrocket</strong></td><td>iOS、iPadOS、macOS、tvOS、visionOS</td><td>一手仓库已核对</td><td><a href="https://apps.apple.com/app/shadowrocket/id932747118">官方项目入口 ↗</a></td></tr><tr><td><strong>Clash Verge Rev</strong></td><td>Windows、macOS、Linux</td><td>一手仓库已核对</td><td><a href="https://github.com/clash-verge-rev/clash-verge-rev">官方项目入口 ↗</a></td></tr><tr><td><strong>sing-box</strong></td><td>跨平台 / 通用</td><td>一手仓库已核对</td><td><a href="https://github.com/SagerNet/sing-box">官方项目入口 ↗</a></td></tr></tbody></table></div>
+          <h3>本专题关联的一手开源项目核对表</h3><div class="table-wrap"><table><thead><tr><th scope="col">项目名称</th><th scope="col">适用平台</th><th scope="col">核验状态</th><th scope="col">第一方仓库 / 官网</th></tr></thead><tbody><tr><td><strong>Tailscale</strong></td><td>Linux、Windows、macOS、FreeBSD、OpenBSD</td><td>一手仓库已核对</td><td><a href="https://github.com/tailscale/tailscale" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr><tr><td><strong>Shadowrocket</strong></td><td>iOS、iPadOS、macOS、tvOS、visionOS</td><td>一手仓库已核对</td><td><a href="https://apps.apple.com/app/shadowrocket/id932747118" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr><tr><td><strong>Clash Verge Rev</strong></td><td>Windows、macOS、Linux</td><td>一手仓库已核对</td><td><a href="https://github.com/clash-verge-rev/clash-verge-rev" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr><tr><td><strong>sing-box</strong></td><td>跨平台 / 通用</td><td>一手仓库已核对</td><td><a href="https://github.com/SagerNet/sing-box" target="_blank" rel="noopener noreferrer">官方项目入口 ↗</a></td></tr></tbody></table></div>
         </section>
         
         <section class="sub-card" id="checklist" aria-labelledby="checklist-h2">
           <h2 id="checklist-h2">02 / 分步核对要点与实操避坑清单</h2>
-          <div id="step-1"><h3>1. 「翻墙出去」和「翻墙回国」在技术与合规上完全是两套逻辑</h3><p>在谷歌搜「翻墙」的人群里有相当大比例是身处北美、欧洲、日本、澳洲的留学生和华人，遇到的问题正好反过来：打开网易云音乐全灰无版权、爱优腾与 B 站提示仅限中国大陆地区播放、访问国内学校教务网或地方政务小程序超时。</p><p>千万注意一条高压红线：绝对不要租用国内阿里云、腾讯云等商业云服务器公开搭建面向多人的代理转发服务，国内机房对异常跨境代理协议监管极严，轻则秒封实例清退账号。个人合规自用只走下面两条稳路。</p><ul><li>路径一（家里有宽带且带公网或可打洞）：在国内老家路由器、NAS 或低功耗盒子上装好 Tailscale 并设为 Exit Node，你在国外只有看限制版权节目或办国内网银政务时切一下老家节点，走的是自家真实家庭宽带 IP，永不触发风控且零月租。</li><li>路径二（无国内设备条件）：只针对音视频版权检测域名按需开启正规商业回国加速应用，切忌开全局把海外本地工作学习流量绕回国内白白增加两百毫秒延迟。</li></ul><p class="src-bar">一手依据：<a href="https://tailscale.com/kb/1103/exit-nodes" target="_blank" rel="noopener noreferrer">Tailscale Exit Nodes 官方指南 ↗</a> · <a href="https://sing-box.sagernet.org/configuration/route/" target="_blank" rel="noopener noreferrer">sing-box 路由分流规则文档 ↗</a></p></div><div id="step-2"><h3>2. 用规则集实现「仅受限国内音视频走回国、其余海外本地直连」</h3><p>在海外如果把所有流量一股脑塞进回国通道，你刷本地 Google、Canvas 课程网和 YouTube 都会卡成幻灯片。正确配法是在 Shadowrocket、Surge 或 Clash Verge Rev 里将默认最终策略（FINAL / MATCH）设为 DIRECT（海外本地直连），只把特定的大陆音视频鉴权域名指给你的回国节点。</p><ul><li>验证分流是否配对：同时打开 ip.sb（应显示你所在的海外真实本地 IP）和国内视频客户端版权检测页（应正常播放不弹地区提示），两边互不干扰才算合格。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/guides/ruleset-formats.html">本站分流规则格式与命中验证指南 ↗</a></p></div>
+          <div id="step-1"><h3>1. 「翻墙出去」和「翻墙回国」在技术与合规上完全是两套逻辑</h3><p>在谷歌搜「翻墙」的人群里有相当大比例是身处北美、欧洲、日本、澳洲的留学生和华人，遇到的问题正好反过来：打开网易云音乐全灰无版权、爱优腾与 B 站提示仅限中国大陆地区播放、访问国内学校教务网或地方政务小程序超时。</p><p>千万注意一条高压红线：绝对不要租用国内阿里云、腾讯云等商业云服务器公开搭建面向多人的代理转发服务，国内机房对异常跨境代理协议监管极严，轻则秒封实例清退账号。个人合规自用只走下面两条稳路。</p><ul><li>路径一（家里有宽带且带公网或可打洞）：在国内老家路由器、NAS 或低功耗盒子上装好 Tailscale 并设为 Exit Node，你在国外只有看限制版权节目或办国内网银政务时切一下老家节点，走的是自家真实家庭宽带 IP，永不触发风控且零月租。</li><li>路径二（无国内设备条件）：只针对音视频版权检测域名按需开启正规商业回国加速应用，切忌开全局把海外本地工作学习流量绕回国内白白增加两百毫秒延迟。</li></ul><p class="src-bar">一手依据：<a href="https://tailscale.com/kb/1103/exit-nodes" target="_blank" rel="noopener noreferrer">Tailscale Exit Nodes 官方指南 ↗</a> · <a href="https://sing-box.sagernet.org/configuration/route/" target="_blank" rel="noopener noreferrer">sing-box 路由分流规则文档 ↗</a></p></div><div id="step-2"><h3>2. 用规则集实现「仅受限国内音视频走回国、其余海外本地直连」</h3><p>在海外如果把所有流量一股脑塞进回国通道，你刷本地 Google、Canvas 课程网和 YouTube 都会卡成幻灯片。正确配法是在 Shadowrocket、Surge 或 Clash Verge Rev 里将默认最终策略（FINAL / MATCH）设为 DIRECT（海外本地直连），只把特定的大陆音视频鉴权域名指给你的回国节点。</p><ul><li>验证分流是否配对：同时打开 ip.sb（应显示你所在的海外真实本地 IP）和国内视频客户端版权检测页（应正常播放不弹地区提示），两边互不干扰才算合格。</li></ul><p class="src-bar">一手依据：<a href="https://fanqiang.guide/guides/ruleset-formats.html" target="_blank" rel="noopener">本站分流规则格式与命中验证指南 ↗</a></p></div>
         </section>
         
         <section class="sub-card" id="faq" aria-labelledby="faq-h2">
@@ -248,9 +248,9 @@
           <h2 id="bridge-h2">05 / 华润主站深度联动与自动化工具</h2>
           <p>需要阅读本专题的完整展开长文、使用网页内置 AI 实时问答、下载独立 <code>.ilang</code> / Markdown 文件或部署自有 VPS 自愈节点，可直接进入华润主站对应入口：</p>
           <ul>
-            <li><a href="https://fanqiang.guide/guides/return-to-china-network-guide.html"><strong>阅读主站《海外华人与留学生翻墙回国指南：穿梭、自建回国节点与解锁国内音视频版权》完整版图文与延伸问答 ↗</strong></a></li>
-            <li><a href="https://fanqiang.guide/ai/#device-setup"><strong>连接公共只读知识 MCP（https://fanqiang.guide/mcp）自动配好设备 ↗</strong></a></li>
-            <li><a href="https://fanqiang.guide/server/"><strong>自有 Debian 12 VPS 一键安装华润 AI 自愈服务器助手 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/guides/return-to-china-network-guide.html" target="_blank" rel="noopener"><strong>阅读主站《海外华人与留学生翻墙回国指南：穿梭、自建回国节点与解锁国内音视频版权》完整版图文与延伸问答 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/ai/#device-setup" target="_blank" rel="noopener"><strong>连接公共只读知识 MCP（https://fanqiang.guide/mcp）自动配好设备 ↗</strong></a></li>
+            <li><a href="https://fanqiang.guide/server/" target="_blank" rel="noopener"><strong>自有 Debian 12 VPS 一键安装华润 AI 自愈服务器助手 ↗</strong></a></li>
           </ul>
         </section>
       </div>
@@ -285,8 +285,8 @@
         <a href="../tools-catalog.html">314 工具检索</a>
         <a href="../merlin-routers.html">58 款梅林型号</a>
         <a href="../research-dois.html">11 项 DOI 报告</a>
-        <a href="https://fanqiang.guide/">华润主站</a>
-        <a href="https://fanqiang.guide/ai/">远程 MCP</a>
+        <a href="https://fanqiang.guide/" target="_blank" rel="noopener">华润主站</a>
+        <a href="https://fanqiang.guide/ai/" target="_blank" rel="noopener">远程 MCP</a>
         <a href="../sitemap.xml">站点地图</a>
       </nav>
     </div>
