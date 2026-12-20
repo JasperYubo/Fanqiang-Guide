@@ -31,8 +31,6 @@
 
 - [来源 1 · stash.ws](https://stash.ws/)
 - [来源 2 · stash.ws](https://stash.ws/download)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/stash)
-- [来源 5 · stash.ws](https://stash.ws/zh/macos/pricing)
-- [来源 6 · apps.apple.com](https://apps.apple.com/app/stash-rule-based-proxy/id1596063349)
-- [来源 7 · stash.ws](https://stash.ws/zh/android)
+- [来源 3 · stash.ws](https://stash.ws/zh/macos/pricing)
+- [来源 4 · apps.apple.com](https://apps.apple.com/app/stash-rule-based-proxy/id1596063349)
+- [来源 5 · stash.ws](https://stash.ws/zh/android)

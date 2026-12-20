@@ -30,6 +30,4 @@ web 工具读到官网功能简介；普通 HTTP 另一次读取返回 403。只
 ## 来源
 
 - [来源 1 · egernapp.com](https://egernapp.com/)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/egern)
-- [来源 4 · apps.apple.com](https://apps.apple.com/app/egern/id1616105820)
+- [来源 2 · apps.apple.com](https://apps.apple.com/app/egern/id1616105820)

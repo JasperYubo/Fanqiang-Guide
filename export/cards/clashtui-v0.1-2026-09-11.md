@@ -30,8 +30,6 @@ GitHub 项目编号 720305309 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/JohanChane/clashtui)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/clashtui)
-- [来源 4 · api.github.com](https://api.github.com/repositories/720305309)
-- [来源 5 · github.com](https://github.com/JohanChane/clashtui/blob/main/README.md)
-- [来源 6 · github.com](https://github.com/JohanChane/clashtui/releases/tag/v0.3.1)
+- [来源 2 · api.github.com](https://api.github.com/repositories/720305309)
+- [来源 3 · github.com](https://github.com/JohanChane/clashtui/blob/main/README.md)
+- [来源 4 · github.com](https://github.com/JohanChane/clashtui/releases/tag/v0.3.1)

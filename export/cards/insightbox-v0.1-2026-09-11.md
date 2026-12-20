@@ -30,6 +30,4 @@ InsightBox 是面向 Android 的代理客户端；参考目录标注使用 Xray 
 ## 来源
 
 - [来源 1 · t.me](https://t.me/s/v2rayInsight)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/insightbox)
-- [来源 4 · t.me](https://t.me/v2rayInsight/315)
+- [来源 2 · t.me](https://t.me/v2rayInsight/315)

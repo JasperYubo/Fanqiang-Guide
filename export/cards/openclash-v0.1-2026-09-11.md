@@ -30,6 +30,4 @@
 ## 来源
 
 - [来源 1 · github.com](https://github.com/vernesong/OpenClash)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/openclash)
-- [来源 4 · github.com](https://github.com/vernesong/OpenClash/releases/tag/v0.47.156)
+- [来源 2 · github.com](https://github.com/vernesong/OpenClash/releases/tag/v0.47.156)

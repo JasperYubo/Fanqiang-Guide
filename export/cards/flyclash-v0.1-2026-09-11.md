@@ -30,9 +30,7 @@ GitHub 项目编号 963602293 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/Devi766/Diodos)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/flyclash)
-- [来源 4 · github.com](https://github.com/GtxFury/FlyClash)
-- [来源 5 · api.github.com](https://api.github.com/repositories/963602293)
-- [来源 6 · github.com](https://github.com/Devi766/Diodos/blob/main/README.md)
-- [来源 7 · github.com](https://github.com/GtxFury/FlyClash/releases/tag/v0.2.9)
+- [来源 2 · github.com](https://github.com/GtxFury/FlyClash)
+- [来源 3 · api.github.com](https://api.github.com/repositories/963602293)
+- [来源 4 · github.com](https://github.com/Devi766/Diodos/blob/main/README.md)
+- [来源 5 · github.com](https://github.com/GtxFury/FlyClash/releases/tag/v0.2.9)

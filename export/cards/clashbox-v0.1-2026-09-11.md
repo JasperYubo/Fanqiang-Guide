@@ -30,7 +30,5 @@ GitHub 项目编号 937008603 确认当前仓库及归档标记。项目资料�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/xiaobaigroup/ClashBox)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/clashbox)
-- [来源 4 · api.github.com](https://api.github.com/repositories/937008603)
-- [来源 5 · github.com](https://github.com/xiaobaigroup/ClashBox/blob/main/README.md)
+- [来源 2 · api.github.com](https://api.github.com/repositories/937008603)
+- [来源 3 · github.com](https://github.com/xiaobaigroup/ClashBox/blob/main/README.md)

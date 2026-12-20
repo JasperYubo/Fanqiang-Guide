@@ -30,5 +30,3 @@ VPSUS 是面向 iOS 的代理客户端。
 ## 来源
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/us/app/vpsus/id6761466149)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/vpsus)

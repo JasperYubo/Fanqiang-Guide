@@ -30,5 +30,3 @@ MConnect 是面向 Android 的代理客户端。
 ## 来源
 
 - [来源 1 · t.me](https://t.me/mconnectofficial)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/mconnect)

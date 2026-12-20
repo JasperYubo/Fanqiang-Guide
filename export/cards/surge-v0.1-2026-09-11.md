@@ -32,6 +32,4 @@
 - [来源 1 · nssurge.com](https://nssurge.com/)
 - [来源 2 · apps.apple.com](https://apps.apple.com/app/surge-5/id1442620678)
 - [来源 3 · manual.nssurge.com](https://manual.nssurge.com/)
-- [来源 4 · huarun.win](https://huarun.win/)
-- [来源 5 · huarun.win](https://huarun.win/apps/surge)
-- [来源 6 · nssurge.com](https://nssurge.com/buy_now)
+- [来源 4 · nssurge.com](https://nssurge.com/buy_now)

@@ -31,5 +31,3 @@ App Store 列出的兼容条件：iOS/iPadOS 14+、macOS 11+、tvOS 17+、vision
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/app/quantumult-x/id1443988620)
 - [来源 2 · apps.apple.com](https://apps.apple.com/us/app/quantumult-x/id1443988620)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/quantumult-x)

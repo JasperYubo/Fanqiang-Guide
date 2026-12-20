@@ -30,9 +30,7 @@ GitHub 项目编号 1233572903 确认当前仓库及归档标记。 本次按所
 ## 来源
 
 - [来源 1 · github.com](https://github.com/AstraFoundry/KumoApp)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/kumoapp)
-- [来源 4 · github.com](https://github.com/ProjectKumo/KumoApp)
-- [来源 5 · api.github.com](https://api.github.com/repositories/1233572903)
-- [来源 6 · github.com](https://github.com/AstraFoundry/KumoApp/blob/main/README.md)
-- [来源 7 · github.com](https://github.com/ProjectKumo/KumoApp/releases/tag/0.0.15)
+- [来源 2 · github.com](https://github.com/ProjectKumo/KumoApp)
+- [来源 3 · api.github.com](https://api.github.com/repositories/1233572903)
+- [来源 4 · github.com](https://github.com/AstraFoundry/KumoApp/blob/main/README.md)
+- [来源 5 · github.com](https://github.com/ProjectKumo/KumoApp/releases/tag/0.0.15)

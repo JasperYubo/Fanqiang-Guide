@@ -30,8 +30,6 @@ GitHub 项目编号 844339130 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/Elziy/sing-box-for-apple)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/sing-box-for-apple)
-- [来源 4 · api.github.com](https://api.github.com/repositories/844339130)
-- [来源 5 · github.com](https://github.com/Elziy/sing-box-for-apple/blob/main/README.md)
-- [来源 6 · github.com](https://github.com/Elziy/sing-box-for-apple/releases/tag/2.1.3)
+- [来源 2 · api.github.com](https://api.github.com/repositories/844339130)
+- [来源 3 · github.com](https://github.com/Elziy/sing-box-for-apple/blob/main/README.md)
+- [来源 4 · github.com](https://github.com/Elziy/sing-box-for-apple/releases/tag/2.1.3)

@@ -31,5 +31,3 @@ Pixel-Proxy 是面向 iOS、macOS 的代理客户端；参考目录标注使用 
 
 - [来源 1 · casper-vpn.com](https://casper-vpn.com/)
 - [来源 2 · apps.apple.com](https://apps.apple.com/us/app/pixel-proxy/id6754511751)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/pixel-proxy)

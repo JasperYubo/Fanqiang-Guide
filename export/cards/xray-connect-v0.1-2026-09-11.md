@@ -30,5 +30,3 @@ XRay Connect 是面向 iOS 的代理客户端；参考目录标注使用 Xray �
 ## 来源
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/us/app/xray-connect/id6746749546)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/xray-connect)

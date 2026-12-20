@@ -30,8 +30,6 @@ GitHub 项目编号 905638090 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/NodePassProject/Anywhere)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/anywhere)
-- [来源 4 · api.github.com](https://api.github.com/repositories/905638090)
-- [来源 5 · github.com](https://github.com/NodePassProject/Anywhere/blob/main/README.md)
-- [来源 6 · apps.apple.com](https://apps.apple.com/us/app/id6758235178)
+- [来源 2 · api.github.com](https://api.github.com/repositories/905638090)
+- [来源 3 · github.com](https://github.com/NodePassProject/Anywhere/blob/main/README.md)
+- [来源 4 · apps.apple.com](https://apps.apple.com/us/app/id6758235178)

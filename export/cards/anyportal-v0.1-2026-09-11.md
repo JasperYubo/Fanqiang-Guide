@@ -30,9 +30,7 @@ GitHub 项目编号 868373513 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/AnyPortal/AnyPortal)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/anyportal)
-- [来源 4 · api.github.com](https://api.github.com/repositories/868373513)
-- [来源 5 · github.com](https://github.com/AnyPortal/AnyPortal/blob/main/README.md)
-- [来源 6 · github.com](https://github.com/AnyPortal/AnyPortal/releases/tag/v0.6.31%2B105)
-- [来源 7 · github.com](https://github.com/AnyPortal/AnyPortal/commit/fc84e74a57bee37858d38db74f87b73cae6f3bb1)
+- [来源 2 · api.github.com](https://api.github.com/repositories/868373513)
+- [来源 3 · github.com](https://github.com/AnyPortal/AnyPortal/blob/main/README.md)
+- [来源 4 · github.com](https://github.com/AnyPortal/AnyPortal/releases/tag/v0.6.31%2B105)
+- [来源 5 · github.com](https://github.com/AnyPortal/AnyPortal/commit/fc84e74a57bee37858d38db74f87b73cae6f3bb1)

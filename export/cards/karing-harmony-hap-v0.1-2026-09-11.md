@@ -30,9 +30,7 @@ GitHub 项目编号 1262134570 确认当前仓库及归档标记。 本次按所
 ## 来源
 
 - [来源 1 · github.com](https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/karing-harmony-hap)
-- [来源 4 · api.github.com](https://api.github.com/repositories/1262134570)
-- [来源 5 · github.com](https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap/blob/main/README.md)
-- [来源 6 · github.com](https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap/releases/tag/v1.0.9-beta)
-- [来源 7 · github.com](https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap#readme)
+- [来源 2 · api.github.com](https://api.github.com/repositories/1262134570)
+- [来源 3 · github.com](https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap/blob/main/README.md)
+- [来源 4 · github.com](https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap/releases/tag/v1.0.9-beta)
+- [来源 5 · github.com](https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap#readme)

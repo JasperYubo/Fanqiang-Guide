@@ -30,8 +30,6 @@ GitHub 项目编号 608729942 确认当前仓库及归档标记。仓库已归�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/daeuniverse/daed)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/daed)
-- [来源 4 · api.github.com](https://api.github.com/repositories/608729942)
-- [来源 5 · github.com](https://github.com/daeuniverse/daed/blob/main/README.md)
-- [来源 6 · github.com](https://github.com/daeuniverse/daed/releases/tag/v1.27.0)
+- [来源 2 · api.github.com](https://api.github.com/repositories/608729942)
+- [来源 3 · github.com](https://github.com/daeuniverse/daed/blob/main/README.md)
+- [来源 4 · github.com](https://github.com/daeuniverse/daed/releases/tag/v1.27.0)

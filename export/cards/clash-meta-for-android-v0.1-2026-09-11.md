@@ -30,7 +30,5 @@ README 使用 Clash.Meta 名称描述内核，并说明 Android 专用内核分�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/MetaCubeX/ClashMetaForAndroid)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/clash-meta-for-android)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/HEAD/README.md)
-- [来源 5 · github.com](https://github.com/MetaCubeX/ClashMetaForAndroid/releases/tag/v2.11.33)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/HEAD/README.md)
+- [来源 3 · github.com](https://github.com/MetaCubeX/ClashMetaForAndroid/releases/tag/v2.11.33)

@@ -30,9 +30,7 @@ GitHub 项目编号 974891469 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/5VNetwork/VX)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/vproxy)
-- [来源 4 · api.github.com](https://api.github.com/repositories/974891469)
-- [来源 5 · github.com](https://github.com/5VNetwork/VX/blob/main/README.md)
-- [来源 6 · github.com](https://github.com/5VNetwork/VX/releases/tag/v3.10.5)
-- [来源 7 · apps.apple.com](https://apps.apple.com/us/app/vx-proxy-client/id6744701950)
+- [来源 2 · api.github.com](https://api.github.com/repositories/974891469)
+- [来源 3 · github.com](https://github.com/5VNetwork/VX/blob/main/README.md)
+- [来源 4 · github.com](https://github.com/5VNetwork/VX/releases/tag/v3.10.5)
+- [来源 5 · apps.apple.com](https://apps.apple.com/us/app/vx-proxy-client/id6744701950)

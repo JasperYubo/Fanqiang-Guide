@@ -32,7 +32,5 @@ README 列出 Mihomo 和 Smart 核心；官方安装页列 Windows/macOS/Linux�
 
 - [来源 1 · github.com](https://github.com/mihomo-party-org/clash-party)
 - [来源 2 · clashparty.org](https://clashparty.org/docs/install)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/clash-party)
-- [来源 5 · raw.githubusercontent.com](https://raw.githubusercontent.com/mihomo-party-org/clash-party/HEAD/README.md)
-- [来源 6 · github.com](https://github.com/mihomo-party-org/clash-party/releases/tag/v2.0.2)
+- [来源 3 · raw.githubusercontent.com](https://raw.githubusercontent.com/mihomo-party-org/clash-party/HEAD/README.md)
+- [来源 4 · github.com](https://github.com/mihomo-party-org/clash-party/releases/tag/v2.0.2)

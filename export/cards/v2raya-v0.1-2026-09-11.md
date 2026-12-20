@@ -30,8 +30,6 @@ GitHub 项目编号 216103835 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/v2rayA/v2rayA)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/v2raya)
-- [来源 4 · api.github.com](https://api.github.com/repositories/216103835)
-- [来源 5 · github.com](https://github.com/v2rayA/v2rayA/blob/main/README.md)
-- [来源 6 · github.com](https://github.com/v2rayA/v2rayA/releases/tag/v2.4.18)
+- [来源 2 · api.github.com](https://api.github.com/repositories/216103835)
+- [来源 3 · github.com](https://github.com/v2rayA/v2rayA/blob/main/README.md)
+- [来源 4 · github.com](https://github.com/v2rayA/v2rayA/releases/tag/v2.4.18)

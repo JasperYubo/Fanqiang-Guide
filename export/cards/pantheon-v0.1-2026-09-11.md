@@ -30,5 +30,3 @@ Pantheon 是面向 Windows 的代理客户端；参考目录标注使用 sing-bo
 ## 来源
 
 - [来源 1 · github.com](https://github.com/Zephyruso/Pantheon)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/pantheon)

@@ -31,7 +31,5 @@ README 同时列出 Xray 与 sing-box；修正参考目录只列 Xray 的单核�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/2dust/v2rayN)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/v2rayn)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/2dust/v2rayN/HEAD/README.md)
-- [来源 5 · github.com](https://github.com/2dust/v2rayN/releases/tag/7.24.9)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/2dust/v2rayN/HEAD/README.md)
+- [来源 3 · github.com](https://github.com/2dust/v2rayN/releases/tag/7.24.9)

@@ -30,6 +30,4 @@ v2RAGE 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心�
 ## 来源
 
 - [来源 1 · v2rage.com](https://v2rage.com/)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/v2rage)
-- [来源 4 · apps.apple.com](https://apps.apple.com/us/app/v2rage/id6761075402)
+- [来源 2 · apps.apple.com](https://apps.apple.com/us/app/v2rage/id6761075402)

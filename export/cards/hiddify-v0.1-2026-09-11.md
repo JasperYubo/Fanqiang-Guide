@@ -30,8 +30,6 @@ README 明确列出五个平台与 sing-box；对自动选路能力只确认文�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/hiddify/hiddify-app)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/hiddify)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/hiddify/hiddify-app/HEAD/README.md)
-- [来源 5 · github.com](https://github.com/hiddify/hiddify-app/releases/tag/v4.1.1)
-- [来源 6 · apps.apple.com](https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/hiddify/hiddify-app/HEAD/README.md)
+- [来源 3 · github.com](https://github.com/hiddify/hiddify-app/releases/tag/v4.1.1)
+- [来源 4 · apps.apple.com](https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532)

@@ -30,7 +30,5 @@ README 说明订阅只解析出站，分流规则会忽略；项目声明 Google
 ## 来源
 
 - [来源 1 · github.com](https://github.com/MatsuriDayo/NekoBoxForAndroid)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/nekobox-for-android)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/HEAD/README.md)
-- [来源 5 · github.com](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/tag/1.4.2)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/HEAD/README.md)
+- [来源 3 · github.com](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/tag/1.4.2)

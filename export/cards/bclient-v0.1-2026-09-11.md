@@ -30,5 +30,3 @@ BClient 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心�
 ## 来源
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/us/app/bclient/id6760386281)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/bclient)

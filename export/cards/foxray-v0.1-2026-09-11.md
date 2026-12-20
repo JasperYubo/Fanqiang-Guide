@@ -30,5 +30,3 @@ FoXray 是面向 iOS、macOS 的代理客户端；参考目录标注使用 Xray 
 ## 来源
 
 - [来源 1 · github.com](https://github.com/fofapro/foXray)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/foxray)

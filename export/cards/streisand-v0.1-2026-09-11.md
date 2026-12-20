@@ -31,5 +31,3 @@ iOS/iPadOS 14+；Mac 兼容运行要求 macOS 12+ 且 M1 或更新芯片；visio
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/app/streisand/id6450534064)
 - [来源 2 · apps.apple.com](https://apps.apple.com/us/app/streisand/id6450534064)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/streisand)

@@ -30,5 +30,3 @@ Bamboo Dragonfly 是面向 iOS 的代理客户端。
 ## 来源
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/us/app/bamboo-dragonfly/id6473621095)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/bamboo-dragonfly)

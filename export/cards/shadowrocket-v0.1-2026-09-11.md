@@ -31,5 +31,3 @@ App Store 列出的兼容条件：iOS/iPadOS 13+、macOS 10.15+、tvOS 17+、vis
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/app/shadowrocket/id932747118)
 - [来源 2 · apps.apple.com](https://apps.apple.com/us/app/shadowrocket/id932747118)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/shadowrocket)

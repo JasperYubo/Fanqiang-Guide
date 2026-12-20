@@ -30,8 +30,6 @@ GitHub 项目编号 723641271 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/akashaProxy/akashaProxy)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/akashaproxy)
-- [来源 4 · api.github.com](https://api.github.com/repositories/723641271)
-- [来源 5 · github.com](https://github.com/akashaProxy/akashaProxy/blob/master/readme.md)
-- [来源 6 · github.com](https://github.com/akashaProxy/akashaProxy/releases/tag/20260825-e3ba5d6)
+- [来源 2 · api.github.com](https://api.github.com/repositories/723641271)
+- [来源 3 · github.com](https://github.com/akashaProxy/akashaProxy/blob/master/readme.md)
+- [来源 4 · github.com](https://github.com/akashaProxy/akashaProxy/releases/tag/20260825-e3ba5d6)

@@ -30,6 +30,4 @@ Tunna 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心。
 ## 来源
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/us/app/tunna/id6471652937)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/tunna)
-- [来源 4 · apps.apple.com](https://apps.apple.com/app/tunna/id6471652937)
+- [来源 2 · apps.apple.com](https://apps.apple.com/app/tunna/id6471652937)

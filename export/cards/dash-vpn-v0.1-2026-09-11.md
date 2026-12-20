@@ -30,6 +30,4 @@ Dash VPN 是面向 iOS、macOS 的代理客户端。
 ## 来源
 
 - [来源 1 · getdashvpn.com](https://getdashvpn.com/)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/dash-vpn)
-- [来源 4 · apps.apple.com](https://apps.apple.com/us/app/dash-vpn-for-outline-vless/id6758860923)
+- [来源 2 · apps.apple.com](https://apps.apple.com/us/app/dash-vpn-for-outline-vless/id6758860923)

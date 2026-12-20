@@ -30,8 +30,6 @@ GitHub 项目编号 1021309496 确认当前仓库及归档标记。 本次按所
 ## 来源
 
 - [来源 1 · github.com](https://github.com/boxproxy/box)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/box-for-android)
-- [来源 4 · api.github.com](https://api.github.com/repositories/1021309496)
-- [来源 5 · github.com](https://github.com/boxproxy/box/blob/master/README.md)
-- [来源 6 · github.com](https://github.com/boxproxy/box/releases/tag/1.2.8)
+- [来源 2 · api.github.com](https://api.github.com/repositories/1021309496)
+- [来源 3 · github.com](https://github.com/boxproxy/box/blob/master/README.md)
+- [来源 4 · github.com](https://github.com/boxproxy/box/releases/tag/1.2.8)

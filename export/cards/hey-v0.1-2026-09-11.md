@@ -30,7 +30,5 @@ GitHub 项目编号 1256383958 确认当前仓库及归档标记。项目资料�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/popsiclelmlm/Hey)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/hey)
-- [来源 4 · api.github.com](https://api.github.com/repositories/1256383958)
-- [来源 5 · github.com](https://github.com/popsiclelmlm/Hey/blob/main/README.md)
+- [来源 2 · api.github.com](https://api.github.com/repositories/1256383958)
+- [来源 3 · github.com](https://github.com/popsiclelmlm/Hey/blob/main/README.md)

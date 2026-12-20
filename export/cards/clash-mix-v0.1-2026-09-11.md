@@ -30,6 +30,4 @@ GitHub 项目编号 611344135 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/AXEVO/Clash-MIX)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/clash-mix)
-- [来源 4 · api.github.com](https://api.github.com/repositories/611344135)
+- [来源 2 · api.github.com](https://api.github.com/repositories/611344135)

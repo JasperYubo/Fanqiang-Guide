@@ -30,7 +30,5 @@ README 列出默认版 Android 6.0+ 与 legacy 版 Android 5.0+；不把 Linux/m
 ## 来源
 
 - [来源 1 · github.com](https://github.com/ExclaveNetwork/Exclave)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/exclave)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/ExclaveNetwork/Exclave/HEAD/README.md)
-- [来源 5 · github.com](https://github.com/ExclaveNetwork/Exclave/releases/tag/0.17.56)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/ExclaveNetwork/Exclave/HEAD/README.md)
+- [来源 3 · github.com](https://github.com/ExclaveNetwork/Exclave/releases/tag/0.17.56)

@@ -30,6 +30,4 @@
 ## 来源
 
 - [来源 1 · github.com](https://github.com/fw876/helloworld)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/shadowsocksr-plus)
-- [来源 4 · github.com](https://github.com/fw876/helloworld/releases/tag/v196.9)
+- [来源 2 · github.com](https://github.com/fw876/helloworld/releases/tag/v196.9)

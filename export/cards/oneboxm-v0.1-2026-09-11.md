@@ -31,5 +31,3 @@ OneBoxM 是面向 iOS 的代理客户端；参考目录标注使用 sing-box 核
 
 - [来源 1 · www.sing-box.net](https://www.sing-box.net/)
 - [来源 2 · apps.apple.com](https://apps.apple.com/us/app/oneboxm/id6759716475)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/oneboxm)

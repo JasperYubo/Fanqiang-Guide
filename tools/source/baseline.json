@@ -15,10 +15,7 @@
       "https://apps.apple.com/app/shadowrocket/id932747118"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/shadowrocket"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -37,7 +34,7 @@
       "规则代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/shadowrocket",
+      "source_url": "https://apps.apple.com/app/shadowrocket/id932747118",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "小火箭",
@@ -87,10 +84,7 @@
       "https://github.com/appshubcc/Bettbox"
     ],
     "repository": "https://github.com/appshubcc/Bettbox",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/bettbox"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -109,7 +103,7 @@
       "Mihomo"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/bettbox",
+      "source_url": "https://github.com/appshubcc/Bettbox",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -165,10 +159,7 @@
       "https://github.com/chen08209/FlClash"
     ],
     "repository": "https://github.com/chen08209/FlClash",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/flclash"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -187,7 +178,7 @@
       "跨平台"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/flclash",
+      "source_url": "https://github.com/chen08209/FlClash",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -244,10 +235,7 @@
       "https://github.com/SagerNet/sing-box"
     ],
     "repository": "https://github.com/SagerNet/sing-box",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/sing-box"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -266,7 +254,7 @@
       "官方项目"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/sing-box",
+      "source_url": "https://github.com/SagerNet/sing-box",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "官方图形客户端",
@@ -326,10 +314,7 @@
       "https://github.com/hiddify/hiddify-app"
     ],
     "repository": "https://github.com/hiddify/hiddify-app",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/hiddify"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -348,7 +333,7 @@
       "多端通用"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/hiddify",
+      "source_url": "https://github.com/hiddify/hiddify-app",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Hiddify Next",
@@ -406,10 +391,7 @@
       "https://github.com/clash-verge-rev/clash-verge-rev"
     ],
     "repository": "https://github.com/clash-verge-rev/clash-verge-rev",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-verge-rev"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -428,7 +410,7 @@
       "桌面端"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-verge-rev",
+      "source_url": "https://github.com/clash-verge-rev/clash-verge-rev",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -478,10 +460,7 @@
       "https://github.com/2dust/v2rayNG"
     ],
     "repository": "https://github.com/2dust/v2rayNG",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/v2rayng"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -500,7 +479,7 @@
       "Android"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/v2rayng",
+      "source_url": "https://github.com/2dust/v2rayNG",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -551,10 +530,7 @@
       "https://github.com/MetaCubeX/ClashMetaForAndroid"
     ],
     "repository": "https://github.com/MetaCubeX/ClashMetaForAndroid",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-meta-for-android"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -571,7 +547,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-meta-for-android",
+      "source_url": "https://github.com/MetaCubeX/ClashMetaForAndroid",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "CMFA",
@@ -617,10 +593,7 @@
       "https://stash.ws/"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/stash"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -639,7 +612,7 @@
       "Clash 配置"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/stash",
+      "source_url": "https://stash.ws/",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -695,10 +668,7 @@
       "https://apps.apple.com/app/surge-5/id1442620678"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/surge"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -717,7 +687,7 @@
       "专业工具"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/surge",
+      "source_url": "https://apps.apple.com/app/surge-5/id1442620678",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -771,10 +741,7 @@
       "https://apps.apple.com/app/quantumult-x/id1443988620"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/quantumult-x"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -791,7 +758,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/quantumult-x",
+      "source_url": "https://apps.apple.com/app/quantumult-x/id1443988620",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "圈 X",
@@ -836,10 +803,7 @@
       "https://apps.apple.com/app/loon/id1373567447"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/loon"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -858,7 +822,7 @@
       "网络调试"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/loon",
+      "source_url": "https://apps.apple.com/app/loon/id1373567447",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -909,10 +873,7 @@
       "https://clash.md/"
     ],
     "repository": "https://github.com/TokenPLS/Hako-Client",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-by-hako"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -931,7 +892,7 @@
       "Apple 平台"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-by-hako",
+      "source_url": "https://clash.md/",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Hako",
@@ -995,10 +956,7 @@
       "https://github.com/KaringX/karing"
     ],
     "repository": "https://github.com/KaringX/karing",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/karing"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1017,7 +975,7 @@
       "多端通用"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/karing",
+      "source_url": "https://github.com/KaringX/karing",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1079,10 +1037,7 @@
       "https://egernapp.com/"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/egern"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1099,7 +1054,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/egern",
+      "source_url": "https://egernapp.com/",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1147,10 +1102,7 @@
       "https://github.com/Nemu-x/ClashFest"
     ],
     "repository": "https://github.com/Nemu-x/ClashFest",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clashfest"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1169,7 +1121,7 @@
       "Android TV"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clashfest",
+      "source_url": "https://github.com/Nemu-x/ClashFest",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1215,10 +1167,7 @@
       "https://github.com/ExclaveNetwork/Exclave"
     ],
     "repository": "https://github.com/ExclaveNetwork/Exclave",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/exclave"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1235,7 +1184,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/exclave",
+      "source_url": "https://github.com/ExclaveNetwork/Exclave",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1274,10 +1223,7 @@
       "https://github.com/MatsuriDayo/NekoBoxForAndroid"
     ],
     "repository": "https://github.com/MatsuriDayo/NekoBoxForAndroid",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/nekobox-for-android"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1294,7 +1240,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/nekobox-for-android",
+      "source_url": "https://github.com/MatsuriDayo/NekoBoxForAndroid",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "NekoBox",
@@ -1337,10 +1283,7 @@
       "https://github.com/xchacha20-poly1305/husi"
     ],
     "repository": "https://github.com/xchacha20-poly1305/husi",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/husi"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1357,7 +1300,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/husi",
+      "source_url": "https://github.com/xchacha20-poly1305/husi",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "虎兕",
@@ -1398,10 +1341,7 @@
       "https://github.com/YumeYucca/YumeBox"
     ],
     "repository": "https://github.com/YumeYucca/YumeBox",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/yumebox"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1418,7 +1358,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/yumebox",
+      "source_url": "https://github.com/YumeYucca/YumeBox",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1453,10 +1393,7 @@
       "https://github.com/shadowsocks/shadowsocks-android"
     ],
     "repository": "https://github.com/shadowsocks/shadowsocks-android",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/shadowsocks-android"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1473,7 +1410,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/shadowsocks-android",
+      "source_url": "https://github.com/shadowsocks/shadowsocks-android",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1513,10 +1450,7 @@
       "https://github.com/OneXray/OneXray"
     ],
     "repository": "https://github.com/OneXray/OneXray",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/onexray"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1535,7 +1469,7 @@
       "多平台"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/onexray",
+      "source_url": "https://github.com/OneXray/OneXray",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1591,10 +1525,7 @@
       "https://github.com/Elegying/SSRVPN"
     ],
     "repository": "https://github.com/Elegying/SSRVPN",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/ssrvpn"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1621,7 +1552,7 @@
       "Mihomo"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/ssrvpn",
+      "source_url": "https://github.com/Elegying/SSRVPN",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1677,10 +1608,7 @@
       "https://mapleafgo.github.io/singcast/"
     ],
     "repository": "https://github.com/mapleafgo/singcast",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/singcast"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1699,7 +1627,7 @@
       "sing-box"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/singcast",
+      "source_url": "https://mapleafgo.github.io/singcast/",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "原 Clash for Flutter",
@@ -1751,10 +1679,7 @@
       "https://apps.apple.com/app/streisand/id6450534064"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/streisand"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1771,7 +1696,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/streisand",
+      "source_url": "https://apps.apple.com/app/streisand/id6450534064",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1817,10 +1742,7 @@
       "https://github.com/fofapro/foXray"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/foxray"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1845,7 +1767,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/foxray",
+      "source_url": "https://github.com/fofapro/foXray",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1884,10 +1806,7 @@
       "https://github.com/libnyanpasu/clash-nyanpasu"
     ],
     "repository": "https://github.com/libnyanpasu/clash-nyanpasu",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-nyanpasu"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1904,7 +1823,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-nyanpasu",
+      "source_url": "https://github.com/libnyanpasu/clash-nyanpasu",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -1945,10 +1864,7 @@
       "https://github.com/mihomo-party-org/clash-party"
     ],
     "repository": "https://github.com/mihomo-party-org/clash-party",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-party"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -1965,7 +1881,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-party",
+      "source_url": "https://github.com/mihomo-party-org/clash-party",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2006,10 +1922,7 @@
       "https://github.com/GUI-for-Cores/GUI.for.Clash"
     ],
     "repository": "https://github.com/GUI-for-Cores/GUI.for.Clash",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/gui-for-clash"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2026,7 +1939,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/gui-for-clash",
+      "source_url": "https://github.com/GUI-for-Cores/GUI.for.Clash",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2067,10 +1980,7 @@
       "https://github.com/xishang0128/sparkle"
     ],
     "repository": "https://github.com/xishang0128/sparkle",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/sparkle"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2087,7 +1997,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/sparkle",
+      "source_url": "https://github.com/xishang0128/sparkle",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2128,10 +2038,7 @@
       "https://github.com/2dust/v2rayN"
     ],
     "repository": "https://github.com/2dust/v2rayN",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/v2rayn"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2150,7 +2057,7 @@
       "多核心"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/v2rayn",
+      "source_url": "https://github.com/2dust/v2rayN",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2195,10 +2102,7 @@
       "https://github.com/AnyPortal/AnyPortal"
     ],
     "repository": "https://github.com/AnyPortal/AnyPortal",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/anyportal"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2217,7 +2121,7 @@
       "多核心"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/anyportal",
+      "source_url": "https://github.com/AnyPortal/AnyPortal",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "fv2ray",
@@ -2279,10 +2183,7 @@
       "https://github.com/MetaCubeX/ClashX.Meta"
     ],
     "repository": "https://github.com/MetaCubeX/ClashX.Meta",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clashx-meta"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2299,7 +2200,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clashx-meta",
+      "source_url": "https://github.com/MetaCubeX/ClashX.Meta",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2336,10 +2237,7 @@
       "https://github.com/yanue/V2rayU"
     ],
     "repository": "https://github.com/yanue/V2rayU",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/v2rayu"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2356,7 +2254,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/v2rayu",
+      "source_url": "https://github.com/yanue/V2rayU",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2391,10 +2289,7 @@
       "https://getsurfboard.com/"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/surfboard"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2411,7 +2306,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/surfboard",
+      "source_url": "https://getsurfboard.com/",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2451,10 +2346,7 @@
       "https://t.me/s/v2rayInsight"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/insightbox"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2479,7 +2371,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/insightbox",
+      "source_url": "https://t.me/s/v2rayInsight",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "原 v2rayInsight",
@@ -2517,10 +2409,7 @@
       "https://github.com/SaeedDev94/Xray"
     ],
     "repository": "https://github.com/SaeedDev94/Xray",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/xray-gui"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2537,7 +2426,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/xray-gui",
+      "source_url": "https://github.com/SaeedDev94/Xray",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2577,10 +2466,7 @@
       "https://github.com/KaringX/clashmi"
     ],
     "repository": "https://github.com/KaringX/clashmi",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-mi"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2599,7 +2485,7 @@
       "四端通用"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-mi",
+      "source_url": "https://github.com/KaringX/clashmi",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2663,10 +2549,7 @@
       "https://github.com/pluralplay/FlClashX"
     ],
     "repository": "https://github.com/pluralplay/FlClashX",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/flclashx"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2685,7 +2568,7 @@
       "FlClash 分支"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/flclashx",
+      "source_url": "https://github.com/pluralplay/FlClashX",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2737,10 +2620,7 @@
       "https://github.com/HatsuneMikuUwU/MikuBoxForAndroid"
     ],
     "repository": "https://github.com/HatsuneMikuUwU/MikuBoxForAndroid",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/mikubox-for-android"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2757,7 +2637,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/mikubox-for-android",
+      "source_url": "https://github.com/HatsuneMikuUwU/MikuBoxForAndroid",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2792,10 +2672,7 @@
       "https://github.com/roseforljh/KunBox"
     ],
     "repository": "https://github.com/roseforljh/KunBox",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/kunbox"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2814,7 +2691,7 @@
       "Android"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/kunbox",
+      "source_url": "https://github.com/roseforljh/KunBox",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2861,10 +2738,7 @@
       "https://github.com/starifly/NekoBoxForAndroid"
     ],
     "repository": "https://github.com/starifly/NekoBoxForAndroid",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/nekobox-by-starifly"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2883,7 +2757,7 @@
       "社区分支"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/nekobox-by-starifly",
+      "source_url": "https://github.com/starifly/NekoBoxForAndroid",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -2924,10 +2798,7 @@
       "https://github.com/Happ-proxy/happ-desktop"
     ],
     "repository": "https://github.com/Happ-proxy/happ-desktop",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/happ-proxy"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -2946,7 +2817,7 @@
       "四端通用"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/happ-proxy",
+      "source_url": "https://github.com/Happ-proxy/happ-desktop",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3000,8 +2871,7 @@
     "official_urls": [],
     "repository": "https://github.com/aimy1/clash-xiaoy",
     "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-xiaoy"
+      "https://github.com/aimy1/clash-xiaoy"
     ],
     "verification": {
       "status": "reference_only",
@@ -3029,7 +2899,7 @@
       "社区分支"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-xiaoy",
+      "source_url": "https://github.com/aimy1/clash-xiaoy",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3081,10 +2951,7 @@
       "https://github.com/MonadBoxLab/MonadBox"
     ],
     "repository": "https://github.com/MonadBoxLab/MonadBox",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/monadbox"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3103,7 +2970,7 @@
       "平板适配"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/monadbox",
+      "source_url": "https://github.com/MonadBoxLab/MonadBox",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3141,10 +3008,7 @@
       "https://t.me/mconnectofficial"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/mconnect"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3171,7 +3035,7 @@
       "Android"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/mconnect",
+      "source_url": "https://t.me/mconnectofficial",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Mundo Connect",
@@ -3213,10 +3077,7 @@
       "https://github.com/5VNetwork/VX"
     ],
     "repository": "https://github.com/5VNetwork/VX",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/vproxy"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3235,7 +3096,7 @@
       "四端通用"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/vproxy",
+      "source_url": "https://github.com/5VNetwork/VX",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "VX",
@@ -3287,10 +3148,7 @@
       "https://github.com/GtxFury/FlyClash"
     ],
     "repository": "https://github.com/GtxFury/FlyClash",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/flyclash"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3307,7 +3165,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/flyclash",
+      "source_url": "https://github.com/GtxFury/FlyClash",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3344,10 +3202,7 @@
       "https://github.com/SUDOKU-ASCII/sudoku-android"
     ],
     "repository": "https://github.com/SUDOKU-ASCII/sudoku-android",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/sudodroid"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3364,7 +3219,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/sudodroid",
+      "source_url": "https://github.com/SUDOKU-ASCII/sudoku-android",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3403,10 +3258,7 @@
       "https://github.com/taamarin/box_for_magisk"
     ],
     "repository": "https://github.com/taamarin/box_for_magisk",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/box-for-root"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3425,7 +3277,7 @@
       "需要 Root"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/box-for-root",
+      "source_url": "https://github.com/taamarin/box_for_magisk",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "BFR",
@@ -3465,10 +3317,7 @@
       "https://github.com/GitMetaio/Surfing"
     ],
     "repository": "https://github.com/GitMetaio/Surfing",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/surfing"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3487,7 +3336,7 @@
       "需要 Root"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/surfing",
+      "source_url": "https://github.com/GitMetaio/Surfing",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3525,10 +3374,7 @@
       "https://github.com/CHIZI-0618/box4magisk"
     ],
     "repository": "https://github.com/CHIZI-0618/box4magisk",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/box4magisk"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3547,7 +3393,7 @@
       "需要 Root"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/box4magisk",
+      "source_url": "https://github.com/CHIZI-0618/box4magisk",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3586,10 +3432,7 @@
       "https://github.com/boxproxy/box"
     ],
     "repository": "https://github.com/boxproxy/box",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/box-for-android"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3608,7 +3451,7 @@
       "需要 Root"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/box-for-android",
+      "source_url": "https://github.com/boxproxy/box",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3647,10 +3490,7 @@
       "https://github.com/akashaProxy/akashaProxy"
     ],
     "repository": "https://github.com/akashaProxy/akashaProxy",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/akashaproxy"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3669,7 +3509,7 @@
       "需要 Root"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/akashaproxy",
+      "source_url": "https://github.com/akashaProxy/akashaProxy",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3708,10 +3548,7 @@
       "https://github.com/AXEVO/Clash-MIX"
     ],
     "repository": "https://github.com/AXEVO/Clash-MIX",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-mix"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3730,7 +3567,7 @@
       "需要 Root"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-mix",
+      "source_url": "https://github.com/AXEVO/Clash-MIX",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3770,10 +3607,7 @@
       "https://apps.apple.com/app/pharos-pro/id1456610173"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/pharos-pro"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3790,7 +3624,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/pharos-pro",
+      "source_url": "https://apps.apple.com/app/pharos-pro/id1456610173",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "水滴",
@@ -3834,10 +3668,7 @@
       "https://github.com/NodePassProject/Anywhere"
     ],
     "repository": "https://github.com/NodePassProject/Anywhere",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/anywhere"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3856,7 +3687,7 @@
       "原生协议栈"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/anywhere",
+      "source_url": "https://github.com/NodePassProject/Anywhere",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3902,10 +3733,7 @@
       "https://github.com/NodePassProject/Everywhere"
     ],
     "repository": "https://github.com/NodePassProject/Everywhere",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/everywhere"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3924,7 +3752,7 @@
       "三核心"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/everywhere",
+      "source_url": "https://github.com/NodePassProject/Everywhere",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -3970,10 +3798,7 @@
       "https://apps.apple.com/app/connect-now/id6749354119"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/connect-now"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -3992,7 +3817,7 @@
       "Mihomo"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/connect-now",
+      "source_url": "https://apps.apple.com/app/connect-now/id6749354119",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4038,10 +3863,7 @@
       "https://incy.cc/"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/incy"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4060,7 +3882,7 @@
       "跨平台"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/incy",
+      "source_url": "https://incy.cc/",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4112,10 +3934,7 @@
       "https://apps.apple.com/us/app/nextin/id6754002454"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/nextin"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4134,7 +3953,7 @@
       "Clash Meta"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/nextin",
+      "source_url": "https://apps.apple.com/us/app/nextin/id6754002454",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4181,10 +4000,7 @@
       "https://github.com/Elziy/sing-box-for-apple"
     ],
     "repository": "https://github.com/Elziy/sing-box-for-apple",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/sing-box-for-apple"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4201,7 +4017,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/sing-box-for-apple",
+      "source_url": "https://github.com/Elziy/sing-box-for-apple",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4239,10 +4055,7 @@
       "https://apps.apple.com/app/tunna/id6471652937"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/tunna"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4259,7 +4072,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/tunna",
+      "source_url": "https://apps.apple.com/app/tunna/id6471652937",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4302,10 +4115,7 @@
       "https://apps.apple.com/app/loon-lite/id6444029612"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/loon-lite"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4322,7 +4132,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/loon-lite",
+      "source_url": "https://apps.apple.com/app/loon-lite/id6444029612",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4369,10 +4179,7 @@
       "https://github.com/GUI-for-Cores/GUI.for.SingBox"
     ],
     "repository": "https://github.com/GUI-for-Cores/GUI.for.SingBox",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/gui-for-singbox"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4391,7 +4198,7 @@
       "桌面工具"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/gui-for-singbox",
+      "source_url": "https://github.com/GUI-for-Cores/GUI.for.SingBox",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4431,10 +4238,7 @@
       "https://github.com/666OS/ClashMac"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clashmac"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4453,7 +4257,7 @@
       "原生 macOS"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clashmac",
+      "source_url": "https://github.com/666OS/ClashMac",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4493,10 +4297,7 @@
       "https://github.com/throneproj/Throne"
     ],
     "repository": "https://github.com/throneproj/Throne",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/throne"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4513,7 +4314,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/throne",
+      "source_url": "https://github.com/throneproj/Throne",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4553,10 +4354,7 @@
       "https://github.com/dododook/FlowZ"
     ],
     "repository": "https://github.com/dododook/FlowZ",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/flowz"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4575,7 +4373,7 @@
       "sing-box"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/flowz",
+      "source_url": "https://github.com/dododook/FlowZ",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4616,10 +4414,7 @@
       "https://github.com/OneOhCloud/OneBox"
     ],
     "repository": "https://github.com/OneOhCloud/OneBox",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/onebox"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4638,7 +4433,7 @@
       "sing-box"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/onebox",
+      "source_url": "https://github.com/OneOhCloud/OneBox",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4681,10 +4476,7 @@
       "https://github.com/zn0wii/satelite-proxy"
     ],
     "repository": "https://github.com/zn0wii/satelite-proxy",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/satelite"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4703,7 +4495,7 @@
       "多内核桌面"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/satelite",
+      "source_url": "https://github.com/zn0wii/satelite-proxy",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Satelite Proxy",
@@ -4751,10 +4543,7 @@
       "https://github.com/Sitoi/ClashBar"
     ],
     "repository": "https://github.com/Sitoi/ClashBar",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clashbar"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4771,7 +4560,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clashbar",
+      "source_url": "https://github.com/Sitoi/ClashBar",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4808,10 +4597,7 @@
       "https://github.com/ProjectKumo/KumoApp"
     ],
     "repository": "https://github.com/ProjectKumo/KumoApp",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/kumoapp"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4828,7 +4614,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/kumoapp",
+      "source_url": "https://github.com/ProjectKumo/KumoApp",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4865,10 +4651,7 @@
       "https://github.com/okunvei/singboard_for_mac"
     ],
     "repository": "https://github.com/okunvei/singboard_for_mac",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/singboard-for-mac"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4887,7 +4670,7 @@
       "macOS"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/singboard-for-mac",
+      "source_url": "https://github.com/okunvei/singboard_for_mac",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4924,10 +4707,7 @@
       "https://github.com/frank-vpl/IRBox"
     ],
     "repository": "https://github.com/frank-vpl/IRBox",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/irbox"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -4946,7 +4726,7 @@
       "多协议"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/irbox",
+      "source_url": "https://github.com/frank-vpl/IRBox",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -4983,10 +4763,7 @@
       "https://github.com/netchx/netch"
     ],
     "repository": "https://github.com/netchx/netch",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/netch"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5003,7 +4780,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/netch",
+      "source_url": "https://github.com/netchx/netch",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5040,10 +4817,7 @@
       "https://github.com/Zephyruso/Pantheon"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/pantheon"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5068,7 +4842,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/pantheon",
+      "source_url": "https://github.com/Zephyruso/Pantheon",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5106,10 +4880,7 @@
       "https://github.com/Kindness-Kismet/Stelliberty"
     ],
     "repository": "https://github.com/Kindness-Kismet/Stelliberty",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/stelliberty"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5128,7 +4899,7 @@
       "跨平台"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/stelliberty",
+      "source_url": "https://github.com/Kindness-Kismet/Stelliberty",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5168,10 +4939,7 @@
       "https://github.com/821869798/carton"
     ],
     "repository": "https://github.com/821869798/carton",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/carton"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5190,7 +4958,7 @@
       "原生桌面"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/carton",
+      "source_url": "https://github.com/821869798/carton",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5229,10 +4997,7 @@
       "https://github.com/snakem982/Pandora-Box"
     ],
     "repository": "https://github.com/snakem982/Pandora-Box",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/pandora-box"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5249,7 +5014,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/pandora-box",
+      "source_url": "https://github.com/snakem982/Pandora-Box",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5289,10 +5054,7 @@
       "https://github.com/JohanChane/clashtui"
     ],
     "repository": "https://github.com/JohanChane/clashtui",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clashtui"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5311,7 +5073,7 @@
       "终端界面"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clashtui",
+      "source_url": "https://github.com/JohanChane/clashtui",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5352,10 +5114,7 @@
       "https://github.com/xinggaoya/sing-box-windows"
     ],
     "repository": "https://github.com/xinggaoya/sing-box-windows",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/sing-box-windows"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5372,7 +5131,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/sing-box-windows",
+      "source_url": "https://github.com/xinggaoya/sing-box-windows",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5413,10 +5172,7 @@
       "https://github.com/qr243vbi/nekobox"
     ],
     "repository": "https://github.com/qr243vbi/nekobox",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/nekobox-for-pc"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5435,7 +5191,7 @@
       "NyameBox"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/nekobox-for-pc",
+      "source_url": "https://github.com/qr243vbi/nekobox",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "NyameBox",
@@ -5475,10 +5231,7 @@
       "https://github.com/PhoenixNil/XrayUI-dev"
     ],
     "repository": "https://github.com/PhoenixNil/XrayUI-dev",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/xrayui"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5497,7 +5250,7 @@
       "WinUI"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/xrayui",
+      "source_url": "https://github.com/PhoenixNil/XrayUI-dev",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5535,10 +5288,7 @@
       "https://github.com/yaog6700-bit/Swell-Proxy"
     ],
     "repository": "https://github.com/yaog6700-bit/Swell-Proxy",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/swell-proxy"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5557,7 +5307,7 @@
       "WinUI"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/swell-proxy",
+      "source_url": "https://github.com/yaog6700-bit/Swell-Proxy",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5596,10 +5346,7 @@
       "https://github.com/MatsuriDayo/nekoray/releases/latest"
     ],
     "repository": "https://github.com/MatsuriDayo/nekoray",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/nekoray"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5616,7 +5363,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/nekoray",
+      "source_url": "https://github.com/MatsuriDayo/nekoray/releases/latest",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5654,10 +5401,7 @@
       "https://github.com/SUDOKU-ASCII/sudoku-desktop"
     ],
     "repository": "https://github.com/SUDOKU-ASCII/sudoku-desktop",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/sudoku-desktop"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5674,7 +5418,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/sudoku-desktop",
+      "source_url": "https://github.com/SUDOKU-ASCII/sudoku-desktop",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5715,10 +5459,7 @@
       "https://github.com/ClashDotNetFramework/ClashDotNetFramework"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-net"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5743,7 +5484,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-net",
+      "source_url": "https://github.com/ClashDotNetFramework/ClashDotNetFramework",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "ClashDotNetFramework",
@@ -5789,10 +5530,7 @@
       "https://github.com/2dust/clashN"
     ],
     "repository": "https://github.com/2dust/clashN",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clashn"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5809,7 +5547,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clashn",
+      "source_url": "https://github.com/2dust/clashN",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5846,10 +5584,7 @@
       "https://github.com/sxueck/lvory"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/lvory"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5874,7 +5609,7 @@
     },
     "tags": [],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/lvory",
+      "source_url": "https://github.com/sxueck/lvory",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5911,10 +5646,7 @@
       "https://github.com/v2rayA/v2rayA"
     ],
     "repository": "https://github.com/v2rayA/v2rayA",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/v2raya"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5933,7 +5665,7 @@
       "Web GUI"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/v2raya",
+      "source_url": "https://github.com/v2rayA/v2rayA",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -5970,10 +5702,7 @@
       "https://github.com/daeuniverse/dae"
     ],
     "repository": "https://github.com/daeuniverse/dae",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/dae"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -5992,7 +5721,7 @@
       "eBPF 代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/dae",
+      "source_url": "https://github.com/daeuniverse/dae",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -6029,10 +5758,7 @@
       "https://github.com/daeuniverse/daed"
     ],
     "repository": "https://github.com/daeuniverse/daed",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/daed"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6051,7 +5777,7 @@
       "eBPF 代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/daed",
+      "source_url": "https://github.com/daeuniverse/daed",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -6091,10 +5817,7 @@
       "https://github.com/Juewuy/ShellCrash"
     ],
     "repository": "https://github.com/Juewuy/ShellCrash",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/shellcrash"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6113,7 +5836,7 @@
       "终端脚本"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/shellcrash",
+      "source_url": "https://github.com/Juewuy/ShellCrash",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -6154,10 +5877,7 @@
       "https://github.com/xiaobaigroup/ClashBox"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clashbox"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6176,7 +5896,7 @@
       "鸿蒙原生"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clashbox",
+      "source_url": "https://github.com/xiaobaigroup/ClashBox",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "ClashNEXT",
@@ -6217,10 +5937,7 @@
       "https://github.com/xiaoli8571/NekoBox4Harmony"
     ],
     "repository": "https://github.com/xiaoli8571/NekoBox4Harmony",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/nekobox-for-harmony"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6239,7 +5956,7 @@
       "鸿蒙原生"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/nekobox-for-harmony",
+      "source_url": "https://github.com/xiaoli8571/NekoBox4Harmony",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "NekoBox4Harmony",
@@ -6289,10 +6006,7 @@
       "https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/karing-harmony-hap"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6311,7 +6025,7 @@
       "第三方移植 · Beta"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/karing-harmony-hap",
+      "source_url": "https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Karing 鸿蒙第三方移植",
@@ -6363,10 +6077,7 @@
       "https://github.com/popsiclelmlm/Hey"
     ],
     "repository": "https://github.com/popsiclelmlm/Hey",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/hey"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6385,7 +6096,7 @@
       "鸿蒙原生"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/hey",
+      "source_url": "https://github.com/popsiclelmlm/Hey",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -6424,10 +6135,7 @@
       "https://github.com/vernesong/OpenClash"
     ],
     "repository": "https://github.com/vernesong/OpenClash",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/openclash"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6446,7 +6154,7 @@
       "路由代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/openclash",
+      "source_url": "https://github.com/vernesong/OpenClash",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -6485,10 +6193,7 @@
       "https://github.com/xiaorouji/openwrt-passwall"
     ],
     "repository": "https://github.com/xiaorouji/openwrt-passwall",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/passwall"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6507,7 +6212,7 @@
       "路由插件"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/passwall",
+      "source_url": "https://github.com/xiaorouji/openwrt-passwall",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "PassWall 2",
@@ -6547,10 +6252,7 @@
       "https://github.com/nikkinikki-org/OpenWrt-nikki"
     ],
     "repository": "https://github.com/nikkinikki-org/OpenWrt-nikki",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/nikki"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6569,7 +6271,7 @@
       "路由代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/nikki",
+      "source_url": "https://github.com/nikkinikki-org/OpenWrt-nikki",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -6608,10 +6310,7 @@
       "https://github.com/immortalwrt/homeproxy"
     ],
     "repository": "https://github.com/immortalwrt/homeproxy",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/homeproxy"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6630,7 +6329,7 @@
       "路由代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/homeproxy",
+      "source_url": "https://github.com/immortalwrt/homeproxy",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -6671,10 +6370,7 @@
       "https://github.com/fw876/helloworld"
     ],
     "repository": "https://github.com/fw876/helloworld",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/shadowsocksr-plus"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6693,7 +6389,7 @@
       "路由插件"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/shadowsocksr-plus",
+      "source_url": "https://github.com/fw876/helloworld",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "SSR-Plus",
@@ -6730,10 +6426,7 @@
       "https://apps.apple.com/us/app/orbit-x/id6762544103"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/orbit-x"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6752,7 +6445,7 @@
       "规则代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/orbit-x",
+      "source_url": "https://apps.apple.com/us/app/orbit-x/id6762544103",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -6799,10 +6492,7 @@
       "https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/v2box"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6830,7 +6520,7 @@
       "多协议"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/v2box",
+      "source_url": "https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -6877,10 +6567,7 @@
       "https://getoutline.org/"
     ],
     "repository": "https://github.com/Jigsaw-Code/outline-apps",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/outline"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6899,7 +6586,7 @@
       "Outline"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/outline",
+      "source_url": "https://getoutline.org/",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Outline App",
@@ -6946,10 +6633,7 @@
       "https://apps.apple.com/us/app/potatso/id1239860606"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/potatso"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -6968,7 +6652,7 @@
       "规则代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/potatso",
+      "source_url": "https://apps.apple.com/us/app/potatso/id1239860606",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -7015,10 +6699,7 @@
       "https://apps.apple.com/us/app/onlynet-vpn-client/id6502987522"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/onlynet"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7037,7 +6718,7 @@
       "规则代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/onlynet",
+      "source_url": "https://apps.apple.com/us/app/onlynet-vpn-client/id6502987522",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "OnlyNet -VPN Client",
@@ -7083,10 +6764,7 @@
       "https://apps.apple.com/us/app/jamjams/id6477182037"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/jamjams"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7105,7 +6783,7 @@
       "多协议"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/jamjams",
+      "source_url": "https://apps.apple.com/us/app/jamjams/id6477182037",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -7153,10 +6831,7 @@
       "https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/rabbithole"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7175,7 +6850,7 @@
       "规则代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/rabbithole",
+      "source_url": "https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "RabbitHole – VPN client",
@@ -7225,10 +6900,7 @@
       "https://apps.apple.com/us/app/shadowclash/id6760091330"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/shadowclash"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7256,7 +6928,7 @@
       "Clash 配置"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/shadowclash",
+      "source_url": "https://apps.apple.com/us/app/shadowclash/id6760091330",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -7301,10 +6973,7 @@
       "https://apps.apple.com/us/app/bamboo-dragonfly/id6473621095"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/bamboo-dragonfly"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7323,7 +6992,7 @@
       "订阅管理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/bamboo-dragonfly",
+      "source_url": "https://apps.apple.com/us/app/bamboo-dragonfly/id6473621095",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -7367,10 +7036,7 @@
       "https://apps.apple.com/us/app/oneok-vpn/id6761477404"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/oneok-vpn"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7397,7 +7063,7 @@
       "多协议"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/oneok-vpn",
+      "source_url": "https://apps.apple.com/us/app/oneok-vpn/id6761477404",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -7441,10 +7107,7 @@
       "https://apps.apple.com/us/app/xtunnel/id6741881458"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/xtunnel"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7463,7 +7126,7 @@
       "规则代理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/xtunnel",
+      "source_url": "https://apps.apple.com/us/app/xtunnel/id6741881458",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -7510,10 +7173,7 @@
       "https://apps.apple.com/us/app/v2rage/id6761075402"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/v2rage"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7532,7 +7192,7 @@
       "自备节点"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/v2rage",
+      "source_url": "https://apps.apple.com/us/app/v2rage/id6761075402",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -7579,10 +7239,7 @@
       "https://apps.apple.com/us/app/openvxs-vpn/id6757167153"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/openvxs"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7601,7 +7258,7 @@
       "面板客户端"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/openvxs",
+      "source_url": "https://apps.apple.com/us/app/openvxs-vpn/id6757167153",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "OpenVXS VPN",
@@ -7650,10 +7307,7 @@
       "https://apps.apple.com/us/app/dash-vpn-for-outline-vless/id6758860923"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/dash-vpn"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7672,7 +7326,7 @@
       "多协议"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/dash-vpn",
+      "source_url": "https://apps.apple.com/us/app/dash-vpn-for-outline-vless/id6758860923",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Dash VPN for Outline & VLESS",
@@ -7722,10 +7376,7 @@
       "https://apps.apple.com/us/app/ship-fastly-network-tool/id6736895153"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/ship"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7744,7 +7395,7 @@
       "网络调试"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/ship",
+      "source_url": "https://apps.apple.com/us/app/ship-fastly-network-tool/id6736895153",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Ship - Fastly Network Tool",
@@ -7790,10 +7441,7 @@
       "https://apps.apple.com/us/app/voxiproxytun/id6768408266"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/voxiproxytun"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7812,7 +7460,7 @@
       "订阅管理"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/voxiproxytun",
+      "source_url": "https://apps.apple.com/us/app/voxiproxytun/id6768408266",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -7858,10 +7506,7 @@
       "https://apps.apple.com/us/app/vpsus/id6761466149"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/vpsus"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7880,7 +7525,7 @@
       "自备配置"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/vpsus",
+      "source_url": "https://apps.apple.com/us/app/vpsus/id6761466149",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -7926,10 +7571,7 @@
       "https://apps.apple.com/us/app/clash-lite/id6761357475"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-lite"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -7956,7 +7598,7 @@
       "Mihomo"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-lite",
+      "source_url": "https://apps.apple.com/us/app/clash-lite/id6761357475",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -8002,10 +7644,7 @@
       "https://apps.apple.com/us/app/linkclashx/id6757075299"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/linkclashx"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8024,7 +7663,7 @@
       "Mihomo"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/linkclashx",
+      "source_url": "https://apps.apple.com/us/app/linkclashx/id6757075299",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -8070,10 +7709,7 @@
       "https://apps.apple.com/us/app/meow-smart-vpn/id6778303404"
     ],
     "repository": "https://github.com/meow-rs/meow-ios",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/meow"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8092,7 +7728,7 @@
       "meow-rs"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/meow",
+      "source_url": "https://apps.apple.com/us/app/meow-smart-vpn/id6778303404",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Meow - Smart VPN",
@@ -8142,10 +7778,7 @@
       "https://apps.apple.com/us/app/clash-plus-smart-proxy-tool/id6774378761"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/clash-plus"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8164,7 +7797,7 @@
       "Mihomo"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/clash-plus",
+      "source_url": "https://apps.apple.com/us/app/clash-plus-smart-proxy-tool/id6774378761",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Clash Plus - Smart Proxy Tool",
@@ -8212,10 +7845,7 @@
       "https://apps.apple.com/us/app/panvell/id6780153714"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/panvell"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8234,7 +7864,7 @@
       "ClashMeta"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/panvell",
+      "source_url": "https://apps.apple.com/us/app/panvell/id6780153714",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -8284,10 +7914,7 @@
       "https://github.com/chenx-dust/FlClash-Patched"
     ],
     "repository": "https://github.com/chenx-dust/FlClash-Patched",
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/flclash-patched"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8306,7 +7933,7 @@
       "FlClash 分支"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/flclash-patched",
+      "source_url": "https://github.com/chenx-dust/FlClash-Patched",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -8349,10 +7976,7 @@
       "https://apps.apple.com/us/app/oneboxm/id6759716475"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/oneboxm"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8380,7 +8004,7 @@
       "sing-box"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/oneboxm",
+      "source_url": "https://apps.apple.com/us/app/oneboxm/id6759716475",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -8427,10 +8051,7 @@
       "https://apps.apple.com/us/app/xray-connect/id6746749546"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/xray-connect"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8449,7 +8070,7 @@
       "Xray"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/xray-connect",
+      "source_url": "https://apps.apple.com/us/app/xray-connect/id6746749546",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -8493,10 +8114,7 @@
       "https://apps.apple.com/us/app/%D0%B8%D0%B7%D0%B8-vpn/id6746414734"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/vpn"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8515,7 +8133,7 @@
       "VLESS Reality"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/vpn",
+      "source_url": "https://apps.apple.com/us/app/%D0%B8%D0%B7%D0%B8-vpn/id6746414734",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -8562,10 +8180,7 @@
       "https://apps.apple.com/us/app/vpnet-fast-proxy-client/id6756558545"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/vpnet"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8584,7 +8199,7 @@
       "自备节点"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/vpnet",
+      "source_url": "https://apps.apple.com/us/app/vpnet-fast-proxy-client/id6756558545",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "VPNET — Fast Proxy Client",
@@ -8633,10 +8248,7 @@
       "https://apps.apple.com/us/app/susi-connect/id6759531907"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/susi-connect"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8655,7 +8267,7 @@
       "Xray"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/susi-connect",
+      "source_url": "https://apps.apple.com/us/app/susi-connect/id6759531907",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -8703,10 +8315,7 @@
       "https://apps.apple.com/us/app/bclient/id6760386281"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/bclient"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8725,7 +8334,7 @@
       "Xray"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/bclient",
+      "source_url": "https://apps.apple.com/us/app/bclient/id6760386281",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -8775,10 +8384,7 @@
       "https://apps.apple.com/us/app/wisp-vpn-vless-xray-reality/id6767654269"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/wisp"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8797,7 +8403,7 @@
       "Xray"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/wisp",
+      "source_url": "https://apps.apple.com/us/app/wisp-vpn-vless-xray-reality/id6767654269",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "alias": "Wisp VPN — Vless Xray Reality",
@@ -8847,10 +8453,7 @@
       "https://apps.apple.com/us/app/xrayclient/id6738344532"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/xrayclient"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8869,7 +8472,7 @@
       "Xray"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/xrayclient",
+      "source_url": "https://apps.apple.com/us/app/xrayclient/id6738344532",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [
@@ -8917,10 +8520,7 @@
       "https://apps.apple.com/us/app/pixel-proxy/id6754511751"
     ],
     "repository": null,
-    "discovery_sources": [
-      "https://huarun.win/",
-      "https://huarun.win/apps/pixel-proxy"
-    ],
+    "discovery_sources": [],
     "verification": {
       "status": "reference_only",
       "checked_at": "2026-09-11",
@@ -8948,7 +8548,7 @@
       "Xray"
     ],
     "source_claims": {
-      "source_url": "https://huarun.win/apps/pixel-proxy",
+      "source_url": "https://apps.apple.com/us/app/pixel-proxy/id6754511751",
       "captured_at": "2026-09-11",
       "independently_verified": false,
       "platforms": [

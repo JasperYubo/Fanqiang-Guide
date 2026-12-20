@@ -31,8 +31,6 @@
 ## 来源
 
 - [来源 1 · github.com](https://github.com/SagerNet/sing-box)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/sing-box)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/SagerNet/sing-box/HEAD/README.md)
-- [来源 5 · github.com](https://github.com/SagerNet/sing-box/releases/tag/v1.14.0)
-- [来源 6 · apps.apple.com](https://apps.apple.com/us/app/sing-box-mt/id6785326793)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/SagerNet/sing-box/HEAD/README.md)
+- [来源 3 · github.com](https://github.com/SagerNet/sing-box/releases/tag/v1.14.0)
+- [来源 4 · apps.apple.com](https://apps.apple.com/us/app/sing-box-mt/id6785326793)

@@ -30,7 +30,5 @@ incy 是面向 Android、iOS、macOS 的代理客户端。
 ## 来源
 
 - [来源 1 · incy.cc](https://incy.cc/)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/incy)
-- [来源 4 · apps.apple.com](https://apps.apple.com/app/incy/id6756943388)
-- [来源 5 · play.google.com](https://play.google.com/store/apps/details?id=llc.itdev.incy)
+- [来源 2 · apps.apple.com](https://apps.apple.com/app/incy/id6756943388)
+- [来源 3 · play.google.com](https://play.google.com/store/apps/details?id=llc.itdev.incy)

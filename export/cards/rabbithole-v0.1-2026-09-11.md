@@ -30,5 +30,3 @@ RabbitHole 是面向 iOS、macOS 的代理客户端。
 ## 来源
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/rabbithole)

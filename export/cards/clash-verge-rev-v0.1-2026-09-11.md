@@ -30,7 +30,5 @@ README 明确列出 Windows、Linux、macOS，并说明内置 Clash.Meta(mihomo)
 ## 来源
 
 - [来源 1 · github.com](https://github.com/clash-verge-rev/clash-verge-rev)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/clash-verge-rev)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/HEAD/README.md)
-- [来源 5 · github.com](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.2)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/HEAD/README.md)
+- [来源 3 · github.com](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.2)

@@ -30,9 +30,7 @@ GitHub 项目编号 1101683503 确认当前仓库及归档标记。 本次按所
 ## 来源
 
 - [来源 1 · github.com](https://github.com/Kindness-Kismet/stelliberty)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/stelliberty)
-- [来源 4 · github.com](https://github.com/Kindness-Kismet/Stelliberty)
-- [来源 5 · api.github.com](https://api.github.com/repositories/1101683503)
-- [来源 6 · github.com](https://github.com/Kindness-Kismet/stelliberty/blob/main/README.md)
-- [来源 7 · github.com](https://github.com/Kindness-Kismet/stelliberty/releases/tag/v2.0.30)
+- [来源 2 · github.com](https://github.com/Kindness-Kismet/Stelliberty)
+- [来源 3 · api.github.com](https://api.github.com/repositories/1101683503)
+- [来源 4 · github.com](https://github.com/Kindness-Kismet/stelliberty/blob/main/README.md)
+- [来源 5 · github.com](https://github.com/Kindness-Kismet/stelliberty/releases/tag/v2.0.30)

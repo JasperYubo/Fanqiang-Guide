@@ -30,8 +30,6 @@ GitHub 项目编号 7190986 确认当前仓库及归档标记。 本次按所列
 ## 来源
 
 - [来源 1 · github.com](https://github.com/shadowsocks/shadowsocks-android)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/shadowsocks-android)
-- [来源 4 · api.github.com](https://api.github.com/repositories/7190986)
-- [来源 5 · github.com](https://github.com/shadowsocks/shadowsocks-android/blob/master/README.md)
-- [来源 6 · github.com](https://github.com/shadowsocks/shadowsocks-android/releases/tag/v5.3.5-nightly)
+- [来源 2 · api.github.com](https://api.github.com/repositories/7190986)
+- [来源 3 · github.com](https://github.com/shadowsocks/shadowsocks-android/blob/master/README.md)
+- [来源 4 · github.com](https://github.com/shadowsocks/shadowsocks-android/releases/tag/v5.3.5-nightly)

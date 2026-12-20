@@ -30,6 +30,4 @@ README 要求 OpenWrt >=24.10、Linux >=5.13、firewall4；尚未测试其他环
 ## 来源
 
 - [来源 1 · github.com](https://github.com/nikkinikki-org/OpenWrt-nikki)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/nikki)
-- [来源 4 · github.com](https://github.com/nikkinikki-org/OpenWrt-nikki/releases/tag/v1.26.1)
+- [来源 2 · github.com](https://github.com/nikkinikki-org/OpenWrt-nikki/releases/tag/v1.26.1)

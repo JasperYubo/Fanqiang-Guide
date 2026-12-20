@@ -30,9 +30,7 @@ GitHub 项目编号 920984934 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/Happ-proxy/happ-desktop)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/happ-proxy)
-- [来源 4 · api.github.com](https://api.github.com/repositories/920984934)
-- [来源 5 · github.com](https://github.com/Happ-proxy/happ-desktop/blob/main/README.md)
-- [来源 6 · github.com](https://github.com/Happ-proxy/happ-desktop/releases/tag/4.2.1)
-- [来源 7 · apps.apple.com](https://apps.apple.com/us/app/happ-proxy-utility/id6504287215)
+- [来源 2 · api.github.com](https://api.github.com/repositories/920984934)
+- [来源 3 · github.com](https://github.com/Happ-proxy/happ-desktop/blob/main/README.md)
+- [来源 4 · github.com](https://github.com/Happ-proxy/happ-desktop/releases/tag/4.2.1)
+- [来源 5 · apps.apple.com](https://apps.apple.com/us/app/happ-proxy-utility/id6504287215)

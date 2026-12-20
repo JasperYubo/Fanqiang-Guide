@@ -30,8 +30,6 @@ README 列出 Android 和 Windows/macOS/Linux 打包流程，libcore/go.mod 明�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/xchacha20-poly1305/husi)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/husi)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/README.md)
-- [来源 5 · raw.githubusercontent.com](https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/libcore/go.mod)
-- [来源 6 · github.com](https://github.com/xchacha20-poly1305/husi/releases/tag/v2.1.0)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/README.md)
+- [来源 3 · raw.githubusercontent.com](https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/libcore/go.mod)
+- [来源 4 · github.com](https://github.com/xchacha20-poly1305/husi/releases/tag/v2.1.0)

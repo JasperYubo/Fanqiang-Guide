@@ -31,8 +31,6 @@ FlClash 的派生客户端，增加 Android TV 操作适配与 Remnawave 面板�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/pluralplay/FlClashX)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/flclashx)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README.md)
-- [来源 5 · raw.githubusercontent.com](https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README_EN.md)
-- [来源 6 · github.com](https://github.com/pluralplay/FlClashX/releases/tag/v0.4.2)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README.md)
+- [来源 3 · raw.githubusercontent.com](https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README_EN.md)
+- [来源 4 · github.com](https://github.com/pluralplay/FlClashX/releases/tag/v0.4.2)

@@ -30,8 +30,6 @@ GitHub 项目编号 1201296081 确认当前仓库及归档标记。 本次按所
 ## 来源
 
 - [来源 1 · github.com](https://github.com/Nemu-x/ClashFest)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/clashfest)
-- [来源 4 · api.github.com](https://api.github.com/repositories/1201296081)
-- [来源 5 · github.com](https://github.com/Nemu-x/ClashFest/blob/feat/init-clashfest/README.md)
-- [来源 6 · github.com](https://github.com/Nemu-x/ClashFest/releases/tag/v1.0.0)
+- [来源 2 · api.github.com](https://api.github.com/repositories/1201296081)
+- [来源 3 · github.com](https://github.com/Nemu-x/ClashFest/blob/feat/init-clashfest/README.md)
+- [来源 4 · github.com](https://github.com/Nemu-x/ClashFest/releases/tag/v1.0.0)

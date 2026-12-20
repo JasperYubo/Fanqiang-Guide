@@ -31,5 +31,3 @@ V2Box 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心。
 
 - [来源 1 · hexasoftware.dev](https://hexasoftware.dev/)
 - [来源 2 · apps.apple.com](https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/v2box)

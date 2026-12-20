@@ -30,6 +30,4 @@ Connect Now 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 ## 来源
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/us/app/connect-now/id6749354119)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/connect-now)
-- [来源 4 · apps.apple.com](https://apps.apple.com/app/connect-now/id6749354119)
+- [来源 2 · apps.apple.com](https://apps.apple.com/app/connect-now/id6749354119)

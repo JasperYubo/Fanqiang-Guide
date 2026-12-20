@@ -32,5 +32,3 @@ README 提及多种固件兼容，但需要相应权限、iptables/nftables 和�
 
 - [来源 1 · github.com](https://github.com/Juewuy/ShellCrash)
 - [来源 2 · github.com](https://github.com/juewuy/ShellCrash)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/shellcrash)

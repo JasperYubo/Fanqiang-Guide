@@ -31,5 +31,3 @@ ShadowClash 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 
 - [来源 1 · fuzzypn.com](https://fuzzypn.com/)
 - [来源 2 · apps.apple.com](https://apps.apple.com/us/app/shadowclash/id6760091330)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/shadowclash)

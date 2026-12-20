@@ -30,8 +30,6 @@ GitHub 项目编号 666542599 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/SaeedDev94/Xray)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/xray-gui)
-- [来源 4 · api.github.com](https://api.github.com/repositories/666542599)
-- [来源 5 · github.com](https://github.com/SaeedDev94/Xray/blob/master/README.md)
-- [来源 6 · github.com](https://github.com/SaeedDev94/Xray/releases/tag/v12.6.0)
+- [来源 2 · api.github.com](https://api.github.com/repositories/666542599)
+- [来源 3 · github.com](https://github.com/SaeedDev94/Xray/blob/master/README.md)
+- [来源 4 · github.com](https://github.com/SaeedDev94/Xray/releases/tag/v12.6.0)

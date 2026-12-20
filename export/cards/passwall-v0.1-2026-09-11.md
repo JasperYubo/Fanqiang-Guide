@@ -31,5 +31,3 @@
 
 - [来源 1 · github.com](https://github.com/xiaorouji/openwrt-passwall)
 - [来源 2 · github.com](https://github.com/Openwrt-Passwall/openwrt-passwall)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/passwall)

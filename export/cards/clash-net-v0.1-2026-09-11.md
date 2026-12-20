@@ -30,10 +30,8 @@ Clash 系列历史 Windows 客户端资料条目；参考目录标记发行已�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/ClashDotNetFramework/ClashDotNetFramework)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/clash-net)
-- [来源 4 · github.com](https://github.com/sqzxcv/ClashDotNetFramework-src)
-- [来源 5 · github.com](https://github.com/sqzxcv/ClashDotNetFramework-src/commit/b1a70e377de94714793825999b364085f090fd3c)
-- [来源 6 · github.com](https://github.com/sqzxcv/ClashDotNetFramework-src/blob/b1a70e377de94714793825999b364085f090fd3c/ClashDotNetFramework/ClashDotNetFramework.csproj)
-- [来源 7 · github.com](https://github.com/Sherman-Liu/ClashDotNetFramework/blob/7b685fe15eff318e4203426732a3d28ada158b56/README.md)
-- [来源 8 · github.com](https://github.com/qidd2021/ClashDotNetFramework/blob/af41475228c837b6f70007b505f9a58481238761/README.md)
+- [来源 2 · github.com](https://github.com/sqzxcv/ClashDotNetFramework-src)
+- [来源 3 · github.com](https://github.com/sqzxcv/ClashDotNetFramework-src/commit/b1a70e377de94714793825999b364085f090fd3c)
+- [来源 4 · github.com](https://github.com/sqzxcv/ClashDotNetFramework-src/blob/b1a70e377de94714793825999b364085f090fd3c/ClashDotNetFramework/ClashDotNetFramework.csproj)
+- [来源 5 · github.com](https://github.com/Sherman-Liu/ClashDotNetFramework/blob/7b685fe15eff318e4203426732a3d28ada158b56/README.md)
+- [来源 6 · github.com](https://github.com/qidd2021/ClashDotNetFramework/blob/af41475228c837b6f70007b505f9a58481238761/README.md)

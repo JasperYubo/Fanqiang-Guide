@@ -30,8 +30,6 @@ GitHub 项目编号 1088809592 确认当前仓库及归档标记。 本次按所
 ## 来源
 
 - [来源 1 · github.com](https://github.com/appshubcc/Bettbox)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/bettbox)
-- [来源 4 · api.github.com](https://api.github.com/repositories/1088809592)
-- [来源 5 · github.com](https://github.com/appshubcc/Bettbox/blob/main/README.md)
-- [来源 6 · github.com](https://github.com/appshubcc/Bettbox/releases/tag/v1.19.1)
+- [来源 2 · api.github.com](https://api.github.com/repositories/1088809592)
+- [来源 3 · github.com](https://github.com/appshubcc/Bettbox/blob/main/README.md)
+- [来源 4 · github.com](https://github.com/appshubcc/Bettbox/releases/tag/v1.19.1)

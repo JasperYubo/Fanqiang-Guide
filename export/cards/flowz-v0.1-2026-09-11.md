@@ -30,8 +30,6 @@ GitHub 项目编号 1157697280 确认当前仓库及归档标记。 本次按所
 ## 来源
 
 - [来源 1 · github.com](https://github.com/dododook/FlowZ)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/flowz)
-- [来源 4 · api.github.com](https://api.github.com/repositories/1157697280)
-- [来源 5 · github.com](https://github.com/dododook/FlowZ/blob/main/README.md)
-- [来源 6 · github.com](https://github.com/dododook/FlowZ/releases/tag/v4.3.3)
+- [来源 2 · api.github.com](https://api.github.com/repositories/1157697280)
+- [来源 3 · github.com](https://github.com/dododook/FlowZ/blob/main/README.md)
+- [来源 4 · github.com](https://github.com/dododook/FlowZ/releases/tag/v4.3.3)

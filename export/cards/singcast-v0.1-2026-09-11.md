@@ -31,8 +31,6 @@ GitHub 项目编号 307047753 确认当前仓库及归档标记。 本次按所�
 
 - [来源 1 · mapleafgo.github.io](https://mapleafgo.github.io/singcast/)
 - [来源 2 · github.com](https://github.com/mapleafgo/singcast)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/singcast)
-- [来源 5 · api.github.com](https://api.github.com/repositories/307047753)
-- [来源 6 · github.com](https://github.com/mapleafgo/singcast/blob/singcast/README.md)
-- [来源 7 · github.com](https://github.com/mapleafgo/singcast/releases/tag/v1.2.2)
+- [来源 3 · api.github.com](https://api.github.com/repositories/307047753)
+- [来源 4 · github.com](https://github.com/mapleafgo/singcast/blob/singcast/README.md)
+- [来源 5 · github.com](https://github.com/mapleafgo/singcast/releases/tag/v1.2.2)

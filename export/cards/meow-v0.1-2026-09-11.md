@@ -31,7 +31,5 @@ GitHub 项目编号 1213325027 确认当前仓库及归档标记。 本次按所
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/us/app/meow-smart-vpn/id6778303404)
 - [来源 2 · github.com](https://github.com/meow-rs/meow-ios)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/meow)
-- [来源 5 · api.github.com](https://api.github.com/repositories/1213325027)
-- [来源 6 · github.com](https://github.com/meow-rs/meow-ios/blob/main/README.md)
+- [来源 3 · api.github.com](https://api.github.com/repositories/1213325027)
+- [来源 4 · github.com](https://github.com/meow-rs/meow-ios/blob/main/README.md)

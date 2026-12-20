@@ -30,8 +30,6 @@ GitHub 项目编号 715654254 确认当前仓库及归档标记。 本次按所�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/snakem982/Pandora-Box)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/pandora-box)
-- [来源 4 · api.github.com](https://api.github.com/repositories/715654254)
-- [来源 5 · github.com](https://github.com/snakem982/Pandora-Box/blob/v3/README.md)
-- [来源 6 · github.com](https://github.com/snakem982/Pandora-Box/releases/tag/v1.0.23)
+- [来源 2 · api.github.com](https://api.github.com/repositories/715654254)
+- [来源 3 · github.com](https://github.com/snakem982/Pandora-Box/blob/v3/README.md)
+- [来源 4 · github.com](https://github.com/snakem982/Pandora-Box/releases/tag/v1.0.23)

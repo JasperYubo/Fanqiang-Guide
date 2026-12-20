@@ -30,6 +30,4 @@ Wisp 是面向 iOS、macOS 的代理客户端；参考目录标注使用 Xray �
 ## 来源
 
 - [来源 1 · getwisp.top](https://getwisp.top/)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/wisp)
-- [来源 4 · apps.apple.com](https://apps.apple.com/us/app/wisp-vpn-vless-xray-reality/id6767654269)
+- [来源 2 · apps.apple.com](https://apps.apple.com/us/app/wisp-vpn-vless-xray-reality/id6767654269)

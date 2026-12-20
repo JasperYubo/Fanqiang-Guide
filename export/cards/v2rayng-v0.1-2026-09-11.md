@@ -31,7 +31,5 @@ README 同时列出 Xray core 与 v2fly core；修正参考目录只有 Xray 的
 ## 来源
 
 - [来源 1 · github.com](https://github.com/2dust/v2rayNG)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/v2rayng)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/2dust/v2rayNG/HEAD/README.md)
-- [来源 5 · github.com](https://github.com/2dust/v2rayNG/releases/tag/2.2.6)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/2dust/v2rayNG/HEAD/README.md)
+- [来源 3 · github.com](https://github.com/2dust/v2rayNG/releases/tag/2.2.6)

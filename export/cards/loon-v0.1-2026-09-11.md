@@ -31,5 +31,3 @@ Mac 为商店列出的兼容运行，要求 macOS 11+ 且 M1 或更新芯片；�
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/app/loon/id1373567447)
 - [来源 2 · apps.apple.com](https://apps.apple.com/us/app/loon/id1373567447)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/loon)

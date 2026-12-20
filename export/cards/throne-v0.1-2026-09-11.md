@@ -31,7 +31,5 @@ README 列出 Windows、Linux、macOS；自述 Formerly Nekoray，但未将独�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/throneproj/Throne)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/throne)
-- [来源 4 · raw.githubusercontent.com](https://raw.githubusercontent.com/throneproj/Throne/HEAD/README.md)
-- [来源 5 · github.com](https://github.com/throneproj/Throne/releases/tag/1.2.4)
+- [来源 2 · raw.githubusercontent.com](https://raw.githubusercontent.com/throneproj/Throne/HEAD/README.md)
+- [来源 3 · github.com](https://github.com/throneproj/Throne/releases/tag/1.2.4)

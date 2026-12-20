@@ -30,6 +30,4 @@ Android 网络流量处理工具，提供配置管理、内置编辑器和调试
 ## 来源
 
 - [来源 1 · getsurfboard.com](https://getsurfboard.com/)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/surfboard)
-- [来源 4 · github.com](https://github.com/getsurfboard/surfboard/releases/tag/mobile-2.34.4)
+- [来源 2 · github.com](https://github.com/getsurfboard/surfboard/releases/tag/mobile-2.34.4)

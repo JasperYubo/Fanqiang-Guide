@@ -30,9 +30,7 @@ GitHub 项目编号 488177011 确认当前仓库及归档标记。仓库已归�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/MatsuriDayo/nekoray)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/nekoray)
-- [来源 4 · github.com](https://github.com/MatsuriDayo/nekoray/releases/latest)
-- [来源 5 · api.github.com](https://api.github.com/repositories/488177011)
-- [来源 6 · github.com](https://github.com/MatsuriDayo/nekoray/blob/main/README.md)
-- [来源 7 · github.com](https://github.com/MatsuriDayo/nekoray/releases/tag/4.0.1)
+- [来源 2 · github.com](https://github.com/MatsuriDayo/nekoray/releases/latest)
+- [来源 3 · api.github.com](https://api.github.com/repositories/488177011)
+- [来源 4 · github.com](https://github.com/MatsuriDayo/nekoray/blob/main/README.md)
+- [来源 5 · github.com](https://github.com/MatsuriDayo/nekoray/releases/tag/4.0.1)

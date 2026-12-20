@@ -30,6 +30,4 @@ VPNET 是面向 iOS 的代理客户端。
 ## 来源
 
 - [来源 1 · vpnet-client.com](https://vpnet-client.com/)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/vpnet)
-- [来源 4 · apps.apple.com](https://apps.apple.com/us/app/vpnet-fast-proxy-client/id6756558545)
+- [来源 2 · apps.apple.com](https://apps.apple.com/us/app/vpnet-fast-proxy-client/id6756558545)

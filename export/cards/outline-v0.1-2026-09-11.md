@@ -31,9 +31,7 @@ GitHub 项目编号 125118418 确认当前仓库及归档标记。 本次按所�
 
 - [来源 1 · getoutline.org](https://getoutline.org/)
 - [来源 2 · github.com](https://github.com/OutlineFoundation/outline-apps)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/outline)
-- [来源 5 · api.github.com](https://api.github.com/repositories/125118418)
-- [来源 6 · github.com](https://github.com/OutlineFoundation/outline-apps/blob/master/README.md)
-- [来源 7 · apps.apple.com](https://apps.apple.com/us/app/outline-app/id1356177741)
-- [来源 8 · github.com](https://github.com/Jigsaw-Code/outline-apps)
+- [来源 3 · api.github.com](https://api.github.com/repositories/125118418)
+- [来源 4 · github.com](https://github.com/OutlineFoundation/outline-apps/blob/master/README.md)
+- [来源 5 · apps.apple.com](https://apps.apple.com/us/app/outline-app/id1356177741)
+- [来源 6 · github.com](https://github.com/Jigsaw-Code/outline-apps)

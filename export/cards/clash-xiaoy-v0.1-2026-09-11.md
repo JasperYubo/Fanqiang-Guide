@@ -30,7 +30,5 @@ clash-xiaoy 是面向 Windows、macOS 的代理客户端；参考目录标注使
 ## 来源
 
 - [来源 1 · github.com](https://github.com/aimy1/clash-xiaoy)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/clash-xiaoy)
-- [来源 4 · github.com](https://github.com/aimy1/clash-xiaoy/releases/tag/v2.7.20)
-- [来源 5 · api.github.com](https://api.github.com/repos/aimy1/clash-xiaoy)
+- [来源 2 · github.com](https://github.com/aimy1/clash-xiaoy/releases/tag/v2.7.20)
+- [来源 3 · api.github.com](https://api.github.com/repos/aimy1/clash-xiaoy)

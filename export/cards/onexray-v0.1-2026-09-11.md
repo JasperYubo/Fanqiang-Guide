@@ -31,8 +31,6 @@ README 确认五个平台并列出 Linux 下载项，补上目录遗漏的 Linux
 
 - [来源 1 · github.com](https://github.com/OneXray/OneXray)
 - [来源 2 · onexray.com](https://onexray.com)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/onexray)
-- [来源 5 · raw.githubusercontent.com](https://raw.githubusercontent.com/OneXray/OneXray/HEAD/README.md)
-- [来源 6 · github.com](https://github.com/OneXray/OneXray/releases/tag/v26.9.1)
-- [来源 7 · apps.apple.com](https://apps.apple.com/us/app/onexray/id6745748773)
+- [来源 3 · raw.githubusercontent.com](https://raw.githubusercontent.com/OneXray/OneXray/HEAD/README.md)
+- [来源 4 · github.com](https://github.com/OneXray/OneXray/releases/tag/v26.9.1)
+- [来源 5 · apps.apple.com](https://apps.apple.com/us/app/onexray/id6745748773)

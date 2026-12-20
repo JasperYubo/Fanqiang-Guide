@@ -31,5 +31,3 @@
 ## 来源
 
 - [来源 1 · github.com](https://github.com/immortalwrt/homeproxy)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/homeproxy)

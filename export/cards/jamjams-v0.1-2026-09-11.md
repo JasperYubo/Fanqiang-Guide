@@ -30,6 +30,4 @@ Jamjams 是面向 iOS 的代理客户端。
 ## 来源
 
 - [来源 1 · jamjamsapp.com](https://jamjamsapp.com/)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/jamjams)
-- [来源 4 · apps.apple.com](https://apps.apple.com/us/app/jamjams/id6477182037)
+- [来源 2 · apps.apple.com](https://apps.apple.com/us/app/jamjams/id6477182037)

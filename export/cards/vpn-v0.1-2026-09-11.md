@@ -30,5 +30,3 @@
 ## 来源
 
 - [来源 1 · apps.apple.com](https://apps.apple.com/us/app/%D0%B8%D0%B7%D0%B8-vpn/id6746414734)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/vpn)

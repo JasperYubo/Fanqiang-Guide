@@ -34,7 +34,5 @@ README 明确列出 Clash Premium、Mihomo、Clash Rust、Meow，安装文档覆
 
 - [来源 1 · github.com](https://github.com/libnyanpasu/clash-nyanpasu)
 - [来源 2 · nyanpasu.org](https://nyanpasu.org/tutorial/install)
-- [来源 3 · huarun.win](https://huarun.win/)
-- [来源 4 · huarun.win](https://huarun.win/apps/clash-nyanpasu)
-- [来源 5 · raw.githubusercontent.com](https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/HEAD/README.md)
-- [来源 6 · github.com](https://github.com/libnyanpasu/clash-nyanpasu/releases/tag/v1.6.1)
+- [来源 3 · raw.githubusercontent.com](https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/HEAD/README.md)
+- [来源 4 · github.com](https://github.com/libnyanpasu/clash-nyanpasu/releases/tag/v1.6.1)

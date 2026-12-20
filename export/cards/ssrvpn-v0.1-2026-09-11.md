@@ -30,6 +30,4 @@ SSRVPN 是面向 Android、Windows、macOS 的代理客户端；参考目录标�
 ## 来源
 
 - [来源 1 · github.com](https://github.com/Elegying/SSRVPN)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/ssrvpn)
-- [来源 4 · github.com](https://github.com/Elegying/SSRVPN/releases/tag/v4.0.38)
+- [来源 2 · github.com](https://github.com/Elegying/SSRVPN/releases/tag/v4.0.38)

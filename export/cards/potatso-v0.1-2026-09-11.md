@@ -30,6 +30,4 @@ Potatso 是面向 iOS 的代理客户端。
 ## 来源
 
 - [来源 1 · potatso.com](https://potatso.com/)
-- [来源 2 · huarun.win](https://huarun.win/)
-- [来源 3 · huarun.win](https://huarun.win/apps/potatso)
-- [来源 4 · apps.apple.com](https://apps.apple.com/us/app/potatso/id1239860606)
+- [来源 2 · apps.apple.com](https://apps.apple.com/us/app/potatso/id1239860606)
