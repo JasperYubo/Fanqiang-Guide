@@ -26,7 +26,6 @@ AnyPortal 是面向 Android、Windows、macOS、Linux 的代理客户端；参�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/AnyPortal/AnyPortal](<https://github.com/AnyPortal/AnyPortal>)
 - 代码仓库：[https://github.com/AnyPortal/AnyPortal](<https://github.com/AnyPortal/AnyPortal>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/anyportal](<https://huarun.win/apps/anyportal>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/anyportal-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/anyportal-v0.1-2026-09-11.md>)
 
@@ -46,7 +45,6 @@ Anywhere 是面向 iOS 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/NodePassProject/Anywhere](<https://github.com/NodePassProject/Anywhere>)
 - 代码仓库：[https://github.com/NodePassProject/Anywhere](<https://github.com/NodePassProject/Anywhere>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/anywhere](<https://huarun.win/apps/anywhere>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/anywhere-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/anywhere-v0.1-2026-09-11.md>)
 
@@ -65,7 +63,6 @@ Bamboo Dragonfly 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/bamboo-dragonfly/id6473621095](<https://apps.apple.com/us/app/bamboo-dragonfly/id6473621095>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/bamboo-dragonfly](<https://huarun.win/apps/bamboo-dragonfly>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/bamboo-dragonfly-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/bamboo-dragonfly-v0.1-2026-09-11.md>)
 
@@ -85,7 +82,6 @@ BClient 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心�
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/bclient/id6760386281](<https://apps.apple.com/us/app/bclient/id6760386281>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/bclient](<https://huarun.win/apps/bclient>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/bclient-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/bclient-v0.1-2026-09-11.md>)
 
@@ -106,7 +102,6 @@ Bettbox 是面向 Android、Windows、macOS、Linux 的代理客户端；参考�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/appshubcc/Bettbox](<https://github.com/appshubcc/Bettbox>)
 - 代码仓库：[https://github.com/appshubcc/Bettbox](<https://github.com/appshubcc/Bettbox>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/bettbox](<https://huarun.win/apps/bettbox>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/bettbox-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/bettbox-v0.1-2026-09-11.md>)
 
@@ -150,7 +145,6 @@ Carton 是面向 Windows 的代理客户端；参考目录标注使用 sing-box 
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/821869798/carton](<https://github.com/821869798/carton>)
 - 代码仓库：[https://github.com/821869798/carton](<https://github.com/821869798/carton>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/carton](<https://huarun.win/apps/carton>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/carton-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/carton-v0.1-2026-09-11.md>)
 
@@ -195,7 +189,6 @@ Clash by Hako 是面向 iOS、macOS 的代理客户端；参考目录标注使�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://clash.md/](<https://clash.md/>)
 - 代码仓库：[https://github.com/TokenPLS/Hako-Client](<https://github.com/TokenPLS/Hako-Client>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-by-hako](<https://huarun.win/apps/clash-by-hako>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clash-by-hako-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clash-by-hako-v0.1-2026-09-11.md>)
 
@@ -215,7 +208,6 @@ Clash Lite 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/clash-lite/id6761357475](<https://apps.apple.com/us/app/clash-lite/id6761357475>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-lite](<https://huarun.win/apps/clash-lite>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clash-lite-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clash-lite-v0.1-2026-09-11.md>)
 
@@ -237,7 +229,7 @@ Clash.Meta 的 Android 图形客户端，项目 README 列出系统和处理器�
 - 项目入口（核对范围见上方）：[https://github.com/MetaCubeX/ClashMetaForAndroid](<https://github.com/MetaCubeX/ClashMetaForAndroid>)
 - 代码仓库：[https://github.com/MetaCubeX/ClashMetaForAndroid](<https://github.com/MetaCubeX/ClashMetaForAndroid>)
 - 第一方核对依据：[https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/HEAD/README.md](<https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-meta-for-android](<https://huarun.win/apps/clash-meta-for-android>)；[https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/HEAD/README.md](<https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/HEAD/README.md](<https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/HEAD/README.md>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/HEAD/README.md](<https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/HEAD/README.md>)
 
@@ -261,7 +253,7 @@ Clash.Meta 的 Android 图形客户端，项目 README 列出系统和处理器�
 - 项目入口（核对范围见上方）：[https://github.com/KaringX/clashmi](<https://github.com/KaringX/clashmi>)；[https://clashmi.app](<https://clashmi.app>)
 - 代码仓库：[https://github.com/KaringX/clashmi](<https://github.com/KaringX/clashmi>)
 - 第一方核对依据：[https://raw.githubusercontent.com/KaringX/clashmi/HEAD/README.md](<https://raw.githubusercontent.com/KaringX/clashmi/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-mi](<https://huarun.win/apps/clash-mi>)；[https://raw.githubusercontent.com/KaringX/clashmi/HEAD/README.md](<https://raw.githubusercontent.com/KaringX/clashmi/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/KaringX/clashmi/HEAD/README.md](<https://raw.githubusercontent.com/KaringX/clashmi/HEAD/README.md>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/KaringX/clashmi/HEAD/README.md](<https://raw.githubusercontent.com/KaringX/clashmi/HEAD/README.md>)
 
@@ -284,7 +276,7 @@ Clash.Meta 的 Android 图形客户端，项目 README 列出系统和处理器�
 - 项目入口（核对范围见上方）：[https://github.com/libnyanpasu/clash-nyanpasu](<https://github.com/libnyanpasu/clash-nyanpasu>)；[https://nyanpasu.org/tutorial/install](<https://nyanpasu.org/tutorial/install>)
 - 代码仓库：[https://github.com/libnyanpasu/clash-nyanpasu](<https://github.com/libnyanpasu/clash-nyanpasu>)
 - 第一方核对依据：[https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/HEAD/README.md](<https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/HEAD/README.md>)；[https://nyanpasu.org/tutorial/install](<https://nyanpasu.org/tutorial/install>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-nyanpasu](<https://huarun.win/apps/clash-nyanpasu>)；[https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/HEAD/README.md](<https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/HEAD/README.md>)；[https://nyanpasu.org/tutorial/install](<https://nyanpasu.org/tutorial/install>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/HEAD/README.md](<https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/HEAD/README.md>)；[https://nyanpasu.org/tutorial/install](<https://nyanpasu.org/tutorial/install>)
 - 资料中的关联：uses_core → Clash Premium；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/HEAD/README.md](<https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/HEAD/README.md>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
@@ -313,7 +305,7 @@ Mihomo 图形客户端，提供配置覆写、WebDAV 备份与 Sub-Store 集成�
 - 项目入口（核对范围见上方）：[https://github.com/mihomo-party-org/clash-party](<https://github.com/mihomo-party-org/clash-party>)；[https://clashparty.org/docs/install](<https://clashparty.org/docs/install>)
 - 代码仓库：[https://github.com/mihomo-party-org/clash-party](<https://github.com/mihomo-party-org/clash-party>)
 - 第一方核对依据：[https://raw.githubusercontent.com/mihomo-party-org/clash-party/HEAD/README.md](<https://raw.githubusercontent.com/mihomo-party-org/clash-party/HEAD/README.md>)；[https://clashparty.org/docs/install](<https://clashparty.org/docs/install>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-party](<https://huarun.win/apps/clash-party>)；[https://raw.githubusercontent.com/mihomo-party-org/clash-party/HEAD/README.md](<https://raw.githubusercontent.com/mihomo-party-org/clash-party/HEAD/README.md>)；[https://clashparty.org/docs/install](<https://clashparty.org/docs/install>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/mihomo-party-org/clash-party/HEAD/README.md](<https://raw.githubusercontent.com/mihomo-party-org/clash-party/HEAD/README.md>)；[https://clashparty.org/docs/install](<https://clashparty.org/docs/install>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/mihomo-party-org/clash-party/HEAD/README.md](<https://raw.githubusercontent.com/mihomo-party-org/clash-party/HEAD/README.md>)
 - 资料中的关联：uses_core → Smart Core；资料状态：primary_reviewed
@@ -338,7 +330,6 @@ Clash Plus 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://clashplus.io/](<https://clashplus.io/>)；[https://apps.apple.com/us/app/clash-plus-smart-proxy-tool/id6774378761](<https://apps.apple.com/us/app/clash-plus-smart-proxy-tool/id6774378761>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-plus](<https://huarun.win/apps/clash-plus>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clash-plus-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clash-plus-v0.1-2026-09-11.md>)
 
@@ -360,7 +351,7 @@ Clash Plus 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 - 项目入口（核对范围见上方）：[https://github.com/clash-verge-rev/clash-verge-rev](<https://github.com/clash-verge-rev/clash-verge-rev>)
 - 代码仓库：[https://github.com/clash-verge-rev/clash-verge-rev](<https://github.com/clash-verge-rev/clash-verge-rev>)
 - 第一方核对依据：[https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/HEAD/README.md](<https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-verge-rev](<https://huarun.win/apps/clash-verge-rev>)；[https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/HEAD/README.md](<https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/HEAD/README.md](<https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/HEAD/README.md>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/HEAD/README.md](<https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/HEAD/README.md>)
 
@@ -383,7 +374,6 @@ clash-xiaoy 是面向 Windows、macOS 的代理客户端；参考目录标注使
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/aimy1/clash-xiaoy](<https://github.com/aimy1/clash-xiaoy>)
 - 代码仓库：[https://github.com/aimy1/clash-xiaoy](<https://github.com/aimy1/clash-xiaoy>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-xiaoy](<https://huarun.win/apps/clash-xiaoy>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clash-xiaoy-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clash-xiaoy-v0.1-2026-09-11.md>)
 
@@ -403,7 +393,6 @@ ClashBar 是面向 macOS 的代理客户端；参考目录标注使用 Mihomo �
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/Sitoi/ClashBar](<https://github.com/Sitoi/ClashBar>)
 - 代码仓库：[https://github.com/Sitoi/ClashBar](<https://github.com/Sitoi/ClashBar>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clashbar](<https://huarun.win/apps/clashbar>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clashbar-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clashbar-v0.1-2026-09-11.md>)
 
@@ -424,7 +413,6 @@ ClashBox 是面向 HarmonyOS 的代理客户端；参考目录标注使用 Mihom
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。目录主链接是 GitHub，但 repositoryUrl 为空；不能将发行/资料仓库自动认定为源码仓库。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/xiaobaigroup/ClashBox](<https://github.com/xiaobaigroup/ClashBox>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clashbox](<https://huarun.win/apps/clashbox>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clashbox-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clashbox-v0.1-2026-09-11.md>)
 
@@ -445,7 +433,6 @@ ClashFest 是面向 Android 的代理客户端；参考目录标注使用 Mihomo
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/Nemu-x/ClashFest](<https://github.com/Nemu-x/ClashFest>)
 - 代码仓库：[https://github.com/Nemu-x/ClashFest](<https://github.com/Nemu-x/ClashFest>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clashfest](<https://huarun.win/apps/clashfest>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clashfest-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clashfest-v0.1-2026-09-11.md>)
 
@@ -465,7 +452,6 @@ ClashMac 是面向 macOS 的代理客户端；参考目录标注使用 Mihomo �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。目录主链接是 GitHub，但 repositoryUrl 为空；不能将发行/资料仓库自动认定为源码仓库。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/666OS/ClashMac](<https://github.com/666OS/ClashMac>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clashmac](<https://huarun.win/apps/clashmac>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clashmac-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clashmac-v0.1-2026-09-11.md>)
 
@@ -485,7 +471,6 @@ ClashN 是面向 Windows 的代理客户端；参考目录标注使用 Mihomo �
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/2dust/clashN](<https://github.com/2dust/clashN>)
 - 代码仓库：[https://github.com/2dust/clashN](<https://github.com/2dust/clashN>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clashn](<https://huarun.win/apps/clashn>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clashn-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clashn-v0.1-2026-09-11.md>)
 
@@ -506,7 +491,6 @@ ClashTui 是面向 Linux、Windows、macOS 的代理客户端；参考目录标�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/JohanChane/clashtui](<https://github.com/JohanChane/clashtui>)
 - 代码仓库：[https://github.com/JohanChane/clashtui](<https://github.com/JohanChane/clashtui>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clashtui](<https://huarun.win/apps/clashtui>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clashtui-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clashtui-v0.1-2026-09-11.md>)
 
@@ -526,7 +510,6 @@ ClashX Meta 是面向 macOS 的代理客户端；参考目录标注使用 Mihomo
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/MetaCubeX/ClashX.Meta](<https://github.com/MetaCubeX/ClashX.Meta>)
 - 代码仓库：[https://github.com/MetaCubeX/ClashX.Meta](<https://github.com/MetaCubeX/ClashX.Meta>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clashx-meta](<https://huarun.win/apps/clashx-meta>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clashx-meta-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clashx-meta-v0.1-2026-09-11.md>)
 
@@ -546,7 +529,6 @@ Connect Now 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/app/connect-now/id6749354119](<https://apps.apple.com/app/connect-now/id6749354119>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/connect-now](<https://huarun.win/apps/connect-now>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/connect-now-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/connect-now-v0.1-2026-09-11.md>)
 
@@ -566,7 +548,6 @@ Dash VPN 是面向 iOS、macOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://getdashvpn.com/](<https://getdashvpn.com/>)；[https://apps.apple.com/us/app/dash-vpn-for-outline-vless/id6758860923](<https://apps.apple.com/us/app/dash-vpn-for-outline-vless/id6758860923>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/dash-vpn](<https://huarun.win/apps/dash-vpn>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/dash-vpn-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/dash-vpn-v0.1-2026-09-11.md>)
 
@@ -585,7 +566,7 @@ Dash VPN 是面向 iOS、macOS 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://egernapp.com/](<https://egernapp.com/>)
 - 第一方核对依据：[https://egernapp.com/](<https://egernapp.com/>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/egern](<https://huarun.win/apps/egern>)；[https://egernapp.com/](<https://egernapp.com/>)
+- 参考来源（不等于独立核验）：[https://egernapp.com/](<https://egernapp.com/>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/egern-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/egern-v0.1-2026-09-11.md>)
 
@@ -606,7 +587,6 @@ Everywhere 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/NodePassProject/Everywhere](<https://github.com/NodePassProject/Everywhere>)
 - 代码仓库：[https://github.com/NodePassProject/Everywhere](<https://github.com/NodePassProject/Everywhere>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/everywhere](<https://huarun.win/apps/everywhere>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/everywhere-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/everywhere-v0.1-2026-09-11.md>)
 
@@ -626,7 +606,7 @@ Android 代理客户端，提供分组订阅、路由和代理链；部分协议
 - 项目入口（核对范围见上方）：[https://github.com/ExclaveNetwork/Exclave](<https://github.com/ExclaveNetwork/Exclave>)
 - 代码仓库：[https://github.com/ExclaveNetwork/Exclave](<https://github.com/ExclaveNetwork/Exclave>)
 - 第一方核对依据：[https://raw.githubusercontent.com/ExclaveNetwork/Exclave/HEAD/README.md](<https://raw.githubusercontent.com/ExclaveNetwork/Exclave/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/exclave](<https://huarun.win/apps/exclave>)；[https://raw.githubusercontent.com/ExclaveNetwork/Exclave/HEAD/README.md](<https://raw.githubusercontent.com/ExclaveNetwork/Exclave/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/ExclaveNetwork/Exclave/HEAD/README.md](<https://raw.githubusercontent.com/ExclaveNetwork/Exclave/HEAD/README.md>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/exclave-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/exclave-v0.1-2026-09-11.md>)
 
@@ -648,7 +628,7 @@ Android 代理客户端，提供分组订阅、路由和代理链；部分协议
 - 项目入口（核对范围见上方）：[https://github.com/chen08209/FlClash](<https://github.com/chen08209/FlClash>)
 - 代码仓库：[https://github.com/chen08209/FlClash](<https://github.com/chen08209/FlClash>)
 - 第一方核对依据：[https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md](<https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/flclash](<https://huarun.win/apps/flclash>)；[https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md](<https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md](<https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md](<https://raw.githubusercontent.com/chen08209/FlClash/HEAD/README.md>)
 
@@ -671,7 +651,6 @@ FlClash Patched 是面向 Android、iOS、Windows、macOS、Linux 的代理客�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/chenx-dust/FlClash-Patched](<https://github.com/chenx-dust/FlClash-Patched>)
 - 代码仓库：[https://github.com/chenx-dust/FlClash-Patched](<https://github.com/chenx-dust/FlClash-Patched>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/flclash-patched](<https://huarun.win/apps/flclash-patched>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/flclash-patched-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/flclash-patched-v0.1-2026-09-11.md>)
 
@@ -693,7 +672,7 @@ FlClash 的派生客户端，增加 Android TV 操作适配与 Remnawave 面板�
 - 项目入口（核对范围见上方）：[https://github.com/pluralplay/FlClashX](<https://github.com/pluralplay/FlClashX>)
 - 代码仓库：[https://github.com/pluralplay/FlClashX](<https://github.com/pluralplay/FlClashX>)
 - 第一方核对依据：[https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README.md](<https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README.md>)；[https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README_EN.md](<https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README_EN.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/flclashx](<https://huarun.win/apps/flclashx>)；[https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README.md](<https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README.md>)；[https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README_EN.md](<https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README_EN.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README.md](<https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README.md>)；[https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README_EN.md](<https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README_EN.md>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README.md](<https://raw.githubusercontent.com/pluralplay/FlClashX/HEAD/README.md>)
 - 资料中的关联：fork_of → FlClash；资料状态：primary_reviewed
@@ -718,7 +697,6 @@ FlowZ 是面向 Windows、macOS 的代理客户端；参考目录标注使用 si
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/dododook/FlowZ](<https://github.com/dododook/FlowZ>)
 - 代码仓库：[https://github.com/dododook/FlowZ](<https://github.com/dododook/FlowZ>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/flowz](<https://huarun.win/apps/flowz>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/flowz-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/flowz-v0.1-2026-09-11.md>)
 
@@ -738,7 +716,6 @@ FlyClash 是面向 Android、Windows、macOS 的代理客户端；参考目录�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/GtxFury/FlyClash](<https://github.com/GtxFury/FlyClash>)
 - 代码仓库：[https://github.com/GtxFury/FlyClash](<https://github.com/GtxFury/FlyClash>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/flyclash](<https://huarun.win/apps/flyclash>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/flyclash-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/flyclash-v0.1-2026-09-11.md>)
 
@@ -757,7 +734,6 @@ FoXray 是面向 iOS、macOS 的代理客户端；参考目录标注使用 Xray 
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。目录主链接是 GitHub，但 repositoryUrl 为空；不能将发行/资料仓库自动认定为源码仓库。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/fofapro/foXray](<https://github.com/fofapro/foXray>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/foxray](<https://huarun.win/apps/foxray>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/foxray-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/foxray-v0.1-2026-09-11.md>)
 
@@ -801,7 +777,7 @@ FoXray 是面向 iOS、macOS 的代理客户端；参考目录标注使用 Xray 
 - 项目入口（核对范围见上方）：[https://github.com/GUI-for-Cores/GUI.for.Clash](<https://github.com/GUI-for-Cores/GUI.for.Clash>)；[https://gui-for-cores.github.io/guide/gfc/how-to-use](<https://gui-for-cores.github.io/guide/gfc/how-to-use>)；[https://gui-for-cores.github.io/guide/01-install](<https://gui-for-cores.github.io/guide/01-install>)
 - 代码仓库：[https://github.com/GUI-for-Cores/GUI.for.Clash](<https://github.com/GUI-for-Cores/GUI.for.Clash>)
 - 第一方核对依据：[https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.Clash/HEAD/README.md](<https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.Clash/HEAD/README.md>)；[https://gui-for-cores.github.io/guide/gfc/how-to-use](<https://gui-for-cores.github.io/guide/gfc/how-to-use>)；[https://gui-for-cores.github.io/guide/01-install](<https://gui-for-cores.github.io/guide/01-install>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/gui-for-clash](<https://huarun.win/apps/gui-for-clash>)；[https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.Clash/HEAD/README.md](<https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.Clash/HEAD/README.md>)；[https://gui-for-cores.github.io/guide/gfc/how-to-use](<https://gui-for-cores.github.io/guide/gfc/how-to-use>)；[https://gui-for-cores.github.io/guide/01-install](<https://gui-for-cores.github.io/guide/01-install>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.Clash/HEAD/README.md](<https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.Clash/HEAD/README.md>)；[https://gui-for-cores.github.io/guide/gfc/how-to-use](<https://gui-for-cores.github.io/guide/gfc/how-to-use>)；[https://gui-for-cores.github.io/guide/01-install](<https://gui-for-cores.github.io/guide/01-install>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
 - 关联来源：[https://gui-for-cores.github.io/guide/gfc/how-to-use](<https://gui-for-cores.github.io/guide/gfc/how-to-use>)
 
@@ -825,7 +801,7 @@ sing-box 的桌面图形管理界面，属于 GUI.for.Cores 项目系列。
 - 项目入口（核对范围见上方）：[https://github.com/GUI-for-Cores/GUI.for.SingBox](<https://github.com/GUI-for-Cores/GUI.for.SingBox>)；[https://gui-for-cores.github.io/guide/gfs/](<https://gui-for-cores.github.io/guide/gfs/>)；[https://gui-for-cores.github.io/guide/01-install](<https://gui-for-cores.github.io/guide/01-install>)
 - 代码仓库：[https://github.com/GUI-for-Cores/GUI.for.SingBox](<https://github.com/GUI-for-Cores/GUI.for.SingBox>)
 - 第一方核对依据：[https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.SingBox/HEAD/README.md](<https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.SingBox/HEAD/README.md>)；[https://gui-for-cores.github.io/guide/gfs/](<https://gui-for-cores.github.io/guide/gfs/>)；[https://gui-for-cores.github.io/guide/01-install](<https://gui-for-cores.github.io/guide/01-install>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/gui-for-singbox](<https://huarun.win/apps/gui-for-singbox>)；[https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.SingBox/HEAD/README.md](<https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.SingBox/HEAD/README.md>)；[https://gui-for-cores.github.io/guide/gfs/](<https://gui-for-cores.github.io/guide/gfs/>)；[https://gui-for-cores.github.io/guide/01-install](<https://gui-for-cores.github.io/guide/01-install>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.SingBox/HEAD/README.md](<https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.SingBox/HEAD/README.md>)；[https://gui-for-cores.github.io/guide/gfs/](<https://gui-for-cores.github.io/guide/gfs/>)；[https://gui-for-cores.github.io/guide/01-install](<https://gui-for-cores.github.io/guide/01-install>)
 - 资料中的关联：uses_core → sing-box；资料状态：primary_reviewed
 - 关联来源：[https://gui-for-cores.github.io/guide/gfs/](<https://gui-for-cores.github.io/guide/gfs/>)
 
@@ -848,7 +824,6 @@ Happ Proxy 是面向 Android、iOS、Windows、macOS 的代理客户端；参考
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/Happ-proxy/happ-desktop](<https://github.com/Happ-proxy/happ-desktop>)
 - 代码仓库：[https://github.com/Happ-proxy/happ-desktop](<https://github.com/Happ-proxy/happ-desktop>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/happ-proxy](<https://huarun.win/apps/happ-proxy>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/happ-proxy-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/happ-proxy-v0.1-2026-09-11.md>)
 
@@ -869,7 +844,6 @@ Hey 是面向 HarmonyOS 的代理客户端；参考目录标注使用 Xray 核�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/popsiclelmlm/Hey](<https://github.com/popsiclelmlm/Hey>)
 - 代码仓库：[https://github.com/popsiclelmlm/Hey](<https://github.com/popsiclelmlm/Hey>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/hey](<https://huarun.win/apps/hey>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/hey-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/hey-v0.1-2026-09-11.md>)
 
@@ -892,7 +866,7 @@ Hey 是面向 HarmonyOS 的代理客户端；参考目录标注使用 Xray 核�
 - 项目入口（核对范围见上方）：[https://github.com/hiddify/hiddify-app](<https://github.com/hiddify/hiddify-app>)
 - 代码仓库：[https://github.com/hiddify/hiddify-app](<https://github.com/hiddify/hiddify-app>)
 - 第一方核对依据：[https://raw.githubusercontent.com/hiddify/hiddify-app/HEAD/README.md](<https://raw.githubusercontent.com/hiddify/hiddify-app/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/hiddify](<https://huarun.win/apps/hiddify>)；[https://raw.githubusercontent.com/hiddify/hiddify-app/HEAD/README.md](<https://raw.githubusercontent.com/hiddify/hiddify-app/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/hiddify/hiddify-app/HEAD/README.md](<https://raw.githubusercontent.com/hiddify/hiddify-app/HEAD/README.md>)
 - 资料中的关联：uses_core → sing-box；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/hiddify/hiddify-app/HEAD/README.md](<https://raw.githubusercontent.com/hiddify/hiddify-app/HEAD/README.md>)
 
@@ -916,7 +890,7 @@ Hey 是面向 HarmonyOS 的代理客户端；参考目录标注使用 Xray 核�
 - 项目入口（核对范围见上方）：[https://github.com/xchacha20-poly1305/husi](<https://github.com/xchacha20-poly1305/husi>)
 - 代码仓库：[https://github.com/xchacha20-poly1305/husi](<https://github.com/xchacha20-poly1305/husi>)
 - 第一方核对依据：[https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/README.md](<https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/README.md>)；[https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/libcore/go.mod](<https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/libcore/go.mod>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/husi](<https://huarun.win/apps/husi>)；[https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/README.md](<https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/README.md>)；[https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/libcore/go.mod](<https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/libcore/go.mod>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/README.md](<https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/README.md>)；[https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/libcore/go.mod](<https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/libcore/go.mod>)
 - 资料中的关联：uses_core → sing-box；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/libcore/go.mod](<https://raw.githubusercontent.com/xchacha20-poly1305/husi/HEAD/libcore/go.mod>)
 
@@ -937,7 +911,6 @@ incy 是面向 Android、iOS、macOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://incy.cc/](<https://incy.cc/>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/incy](<https://huarun.win/apps/incy>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/incy-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/incy-v0.1-2026-09-11.md>)
 
@@ -957,7 +930,6 @@ InsightBox 是面向 Android 的代理客户端；参考目录标注使用 Xray 
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://t.me/s/v2rayInsight](<https://t.me/s/v2rayInsight>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/insightbox](<https://huarun.win/apps/insightbox>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/insightbox-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/insightbox-v0.1-2026-09-11.md>)
 
@@ -1002,7 +974,6 @@ IRBox 是面向 Windows、macOS 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/frank-vpl/IRBox](<https://github.com/frank-vpl/IRBox>)
 - 代码仓库：[https://github.com/frank-vpl/IRBox](<https://github.com/frank-vpl/IRBox>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/irbox](<https://huarun.win/apps/irbox>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/irbox-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/irbox-v0.1-2026-09-11.md>)
 
@@ -1021,7 +992,6 @@ Jamjams 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://jamjamsapp.com/](<https://jamjamsapp.com/>)；[https://apps.apple.com/us/app/jamjams/id6477182037](<https://apps.apple.com/us/app/jamjams/id6477182037>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/jamjams](<https://huarun.win/apps/jamjams>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/jamjams-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/jamjams-v0.1-2026-09-11.md>)
 
@@ -1043,7 +1013,7 @@ Jamjams 是面向 iOS 的代理客户端。
 - 项目入口（核对范围见上方）：[https://github.com/KaringX/karing](<https://github.com/KaringX/karing>)
 - 代码仓库：[https://github.com/KaringX/karing](<https://github.com/KaringX/karing>)
 - 第一方核对依据：[https://raw.githubusercontent.com/KaringX/karing/HEAD/README.md](<https://raw.githubusercontent.com/KaringX/karing/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/karing](<https://huarun.win/apps/karing>)；[https://raw.githubusercontent.com/KaringX/karing/HEAD/README.md](<https://raw.githubusercontent.com/KaringX/karing/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/KaringX/karing/HEAD/README.md](<https://raw.githubusercontent.com/KaringX/karing/HEAD/README.md>)
 - 资料中的关联：uses_core → sing-box；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/KaringX/karing/HEAD/README.md](<https://raw.githubusercontent.com/KaringX/karing/HEAD/README.md>)
 
@@ -1066,7 +1036,6 @@ Karing Harmony HAP 是面向 HarmonyOS 的代理客户端；参考目录标注�
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。保留独立移植版实体，不合并到 Karing；参考目录给出的代码公开状态尚未独立核验。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap](<https://github.com/ks-lm-kf/harmony-kslmkf-karing-hap>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/karing-harmony-hap](<https://huarun.win/apps/karing-harmony-hap>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/karing-harmony-hap-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/karing-harmony-hap-v0.1-2026-09-11.md>)
 
@@ -1086,7 +1055,6 @@ KumoApp 是面向 macOS 的代理客户端；参考目录标注使用 Mihomo 核
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/ProjectKumo/KumoApp](<https://github.com/ProjectKumo/KumoApp>)
 - 代码仓库：[https://github.com/ProjectKumo/KumoApp](<https://github.com/ProjectKumo/KumoApp>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/kumoapp](<https://huarun.win/apps/kumoapp>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/kumoapp-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/kumoapp-v0.1-2026-09-11.md>)
 
@@ -1106,7 +1074,6 @@ KunBox 是面向 Android 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/roseforljh/KunBox](<https://github.com/roseforljh/KunBox>)
 - 代码仓库：[https://github.com/roseforljh/KunBox](<https://github.com/roseforljh/KunBox>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/kunbox](<https://huarun.win/apps/kunbox>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/kunbox-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/kunbox-v0.1-2026-09-11.md>)
 
@@ -1147,7 +1114,6 @@ LinkClashX 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/linkclashx/id6757075299](<https://apps.apple.com/us/app/linkclashx/id6757075299>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/linkclashx](<https://huarun.win/apps/linkclashx>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/linkclashx-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/linkclashx-v0.1-2026-09-11.md>)
 
@@ -1168,7 +1134,7 @@ LinkClashX 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/app/loon/id1373567447](<https://apps.apple.com/app/loon/id1373567447>)；[https://apps.apple.com/us/app/loon/id1373567447](<https://apps.apple.com/us/app/loon/id1373567447>)
 - 第一方核对依据：[https://apps.apple.com/us/app/loon/id1373567447](<https://apps.apple.com/us/app/loon/id1373567447>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/loon](<https://huarun.win/apps/loon>)；[https://apps.apple.com/us/app/loon/id1373567447](<https://apps.apple.com/us/app/loon/id1373567447>)
+- 参考来源（不等于独立核验）：[https://apps.apple.com/us/app/loon/id1373567447](<https://apps.apple.com/us/app/loon/id1373567447>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/loon-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/loon-v0.1-2026-09-11.md>)
 
@@ -1186,7 +1152,6 @@ Loon Lite 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/app/loon-lite/id6444029612](<https://apps.apple.com/app/loon-lite/id6444029612>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/loon-lite](<https://huarun.win/apps/loon-lite>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/loon-lite-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/loon-lite-v0.1-2026-09-11.md>)
 
@@ -1205,7 +1170,6 @@ lvory 是面向 Windows 的代理客户端；参考目录标注使用 sing-box �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。目录主链接是 GitHub，但 repositoryUrl 为空；不能将发行/资料仓库自动认定为源码仓库。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/sxueck/lvory](<https://github.com/sxueck/lvory>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/lvory](<https://huarun.win/apps/lvory>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/lvory-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/lvory-v0.1-2026-09-11.md>)
 
@@ -1225,7 +1189,6 @@ MConnect 是面向 Android 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://t.me/mconnectofficial](<https://t.me/mconnectofficial>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/mconnect](<https://huarun.win/apps/mconnect>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/mconnect-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/mconnect-v0.1-2026-09-11.md>)
 
@@ -1246,7 +1209,6 @@ Meow 是面向 iOS 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/meow-smart-vpn/id6778303404](<https://apps.apple.com/us/app/meow-smart-vpn/id6778303404>)
 - 代码仓库：[https://github.com/meow-rs/meow-ios](<https://github.com/meow-rs/meow-ios>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/meow](<https://huarun.win/apps/meow>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/meow-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/meow-v0.1-2026-09-11.md>)
 
@@ -1266,7 +1228,6 @@ MikuBox for Android 是面向 Android 的代理客户端；参考目录标注使
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/HatsuneMikuUwU/MikuBoxForAndroid](<https://github.com/HatsuneMikuUwU/MikuBoxForAndroid>)
 - 代码仓库：[https://github.com/HatsuneMikuUwU/MikuBoxForAndroid](<https://github.com/HatsuneMikuUwU/MikuBoxForAndroid>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/mikubox-for-android](<https://huarun.win/apps/mikubox-for-android>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/mikubox-for-android-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/mikubox-for-android-v0.1-2026-09-11.md>)
 
@@ -1287,7 +1248,6 @@ MonadBox 是面向 Android 的代理客户端；参考目录标注使用 Mihomo 
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/MonadBoxLab/MonadBox](<https://github.com/MonadBoxLab/MonadBox>)
 - 代码仓库：[https://github.com/MonadBoxLab/MonadBox](<https://github.com/MonadBoxLab/MonadBox>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/monadbox](<https://huarun.win/apps/monadbox>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/monadbox-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/monadbox-v0.1-2026-09-11.md>)
 
@@ -1308,7 +1268,6 @@ NekoBox by starifly 是面向 Android 的代理客户端；参考目录标注使
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/starifly/NekoBoxForAndroid](<https://github.com/starifly/NekoBoxForAndroid>)
 - 代码仓库：[https://github.com/starifly/NekoBoxForAndroid](<https://github.com/starifly/NekoBoxForAndroid>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/nekobox-by-starifly](<https://huarun.win/apps/nekobox-by-starifly>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/nekobox-by-starifly-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/nekobox-by-starifly-v0.1-2026-09-11.md>)
 
@@ -1330,7 +1289,7 @@ NekoBox by starifly 是面向 Android 的代理客户端；参考目录标注使
 - 项目入口（核对范围见上方）：[https://github.com/MatsuriDayo/NekoBoxForAndroid](<https://github.com/MatsuriDayo/NekoBoxForAndroid>)
 - 代码仓库：[https://github.com/MatsuriDayo/NekoBoxForAndroid](<https://github.com/MatsuriDayo/NekoBoxForAndroid>)
 - 第一方核对依据：[https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/HEAD/README.md](<https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/nekobox-for-android](<https://huarun.win/apps/nekobox-for-android>)；[https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/HEAD/README.md](<https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/HEAD/README.md](<https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/HEAD/README.md>)
 - 资料中的关联：uses_core → sing-box；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/HEAD/README.md](<https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/HEAD/README.md>)
 
@@ -1354,7 +1313,6 @@ NekoBox for Harmony 是面向 HarmonyOS 的代理客户端；参考目录标注�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/xiaoli8571/NekoBox4Harmony](<https://github.com/xiaoli8571/NekoBox4Harmony>)
 - 代码仓库：[https://github.com/xiaoli8571/NekoBox4Harmony](<https://github.com/xiaoli8571/NekoBox4Harmony>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/nekobox-for-harmony](<https://huarun.win/apps/nekobox-for-harmony>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/nekobox-for-harmony-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/nekobox-for-harmony-v0.1-2026-09-11.md>)
 
@@ -1376,7 +1334,6 @@ NekoBox for PC 是面向 Windows、Linux 的代理客户端；参考目录标注
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/qr243vbi/nekobox](<https://github.com/qr243vbi/nekobox>)
 - 代码仓库：[https://github.com/qr243vbi/nekobox](<https://github.com/qr243vbi/nekobox>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/nekobox-for-pc](<https://huarun.win/apps/nekobox-for-pc>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/nekobox-for-pc-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/nekobox-for-pc-v0.1-2026-09-11.md>)
 
@@ -1396,7 +1353,6 @@ Nekoray 是面向 Windows、Linux 的代理客户端；参考目录标注使用 
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/MatsuriDayo/nekoray/releases/latest](<https://github.com/MatsuriDayo/nekoray/releases/latest>)
 - 代码仓库：[https://github.com/MatsuriDayo/nekoray](<https://github.com/MatsuriDayo/nekoray>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/nekoray](<https://huarun.win/apps/nekoray>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/nekoray-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/nekoray-v0.1-2026-09-11.md>)
 
@@ -1415,7 +1371,6 @@ Netch 是面向 Windows 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/netchx/netch](<https://github.com/netchx/netch>)
 - 代码仓库：[https://github.com/netchx/netch](<https://github.com/netchx/netch>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/netch](<https://huarun.win/apps/netch>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/netch-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/netch-v0.1-2026-09-11.md>)
 
@@ -1435,7 +1390,6 @@ Nextin 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo 核心
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/nextin/id6754002454](<https://apps.apple.com/us/app/nextin/id6754002454>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/nextin](<https://huarun.win/apps/nextin>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/nextin-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/nextin-v0.1-2026-09-11.md>)
 
@@ -1477,7 +1431,6 @@ OneBox 是面向 Windows、macOS、Linux 的代理客户端；参考目录标注
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/OneOhCloud/OneBox](<https://github.com/OneOhCloud/OneBox>)
 - 代码仓库：[https://github.com/OneOhCloud/OneBox](<https://github.com/OneOhCloud/OneBox>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/onebox](<https://huarun.win/apps/onebox>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/onebox-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/onebox-v0.1-2026-09-11.md>)
 
@@ -1497,7 +1450,6 @@ OneBoxM 是面向 iOS 的代理客户端；参考目录标注使用 sing-box 核
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://www.sing-box.net/](<https://www.sing-box.net/>)；[https://apps.apple.com/us/app/oneboxm/id6759716475](<https://apps.apple.com/us/app/oneboxm/id6759716475>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/oneboxm](<https://huarun.win/apps/oneboxm>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/oneboxm-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/oneboxm-v0.1-2026-09-11.md>)
 
@@ -1516,7 +1468,6 @@ Oneok VPN 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/oneok-vpn/id6761477404](<https://apps.apple.com/us/app/oneok-vpn/id6761477404>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/oneok-vpn](<https://huarun.win/apps/oneok-vpn>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/oneok-vpn-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/oneok-vpn-v0.1-2026-09-11.md>)
 
@@ -1538,7 +1489,7 @@ Oneok VPN 是面向 iOS 的代理客户端。
 - 项目入口（核对范围见上方）：[https://github.com/OneXray/OneXray](<https://github.com/OneXray/OneXray>)；[https://onexray.com](<https://onexray.com>)
 - 代码仓库：[https://github.com/OneXray/OneXray](<https://github.com/OneXray/OneXray>)
 - 第一方核对依据：[https://raw.githubusercontent.com/OneXray/OneXray/HEAD/README.md](<https://raw.githubusercontent.com/OneXray/OneXray/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/onexray](<https://huarun.win/apps/onexray>)；[https://raw.githubusercontent.com/OneXray/OneXray/HEAD/README.md](<https://raw.githubusercontent.com/OneXray/OneXray/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/OneXray/OneXray/HEAD/README.md](<https://raw.githubusercontent.com/OneXray/OneXray/HEAD/README.md>)
 - 资料中的关联：uses_core → Xray；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/OneXray/OneXray/HEAD/README.md](<https://raw.githubusercontent.com/OneXray/OneXray/HEAD/README.md>)
 
@@ -1560,7 +1511,6 @@ OnlyNet 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/onlynet-vpn-client/id6502987522](<https://apps.apple.com/us/app/onlynet-vpn-client/id6502987522>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/onlynet](<https://huarun.win/apps/onlynet>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/onlynet-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/onlynet-v0.1-2026-09-11.md>)
 
@@ -1580,7 +1530,6 @@ OpenVXS 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/openvxs-vpn/id6757167153](<https://apps.apple.com/us/app/openvxs-vpn/id6757167153>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/openvxs](<https://huarun.win/apps/openvxs>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/openvxs-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/openvxs-v0.1-2026-09-11.md>)
 
@@ -1599,7 +1548,6 @@ Orbit X 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/orbit-x/id6762544103](<https://apps.apple.com/us/app/orbit-x/id6762544103>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/orbit-x](<https://huarun.win/apps/orbit-x>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/orbit-x-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/orbit-x-v0.1-2026-09-11.md>)
 
@@ -1643,7 +1591,6 @@ Outline 是面向 iOS 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://getoutline.org/](<https://getoutline.org/>)
 - 代码仓库：[https://github.com/Jigsaw-Code/outline-apps](<https://github.com/Jigsaw-Code/outline-apps>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/outline](<https://huarun.win/apps/outline>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/outline-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/outline-v0.1-2026-09-11.md>)
 
@@ -1663,7 +1610,6 @@ Pandora Box 是面向 Windows、macOS 的代理客户端；参考目录标注使
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/snakem982/Pandora-Box](<https://github.com/snakem982/Pandora-Box>)
 - 代码仓库：[https://github.com/snakem982/Pandora-Box](<https://github.com/snakem982/Pandora-Box>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/pandora-box](<https://huarun.win/apps/pandora-box>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/pandora-box-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/pandora-box-v0.1-2026-09-11.md>)
 
@@ -1682,7 +1628,6 @@ Pantheon 是面向 Windows 的代理客户端；参考目录标注使用 sing-bo
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。目录主链接是 GitHub，但 repositoryUrl 为空；不能将发行/资料仓库自动认定为源码仓库。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/Zephyruso/Pantheon](<https://github.com/Zephyruso/Pantheon>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/pantheon](<https://huarun.win/apps/pantheon>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/pantheon-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/pantheon-v0.1-2026-09-11.md>)
 
@@ -1702,7 +1647,6 @@ PanVell 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo 核�
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/panvell/id6780153714](<https://apps.apple.com/us/app/panvell/id6780153714>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/panvell](<https://huarun.win/apps/panvell>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/panvell-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/panvell-v0.1-2026-09-11.md>)
 
@@ -1722,7 +1666,6 @@ Pharos Pro 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/app/pharos-pro/id1456610173](<https://apps.apple.com/app/pharos-pro/id1456610173>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/pharos-pro](<https://huarun.win/apps/pharos-pro>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/pharos-pro-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/pharos-pro-v0.1-2026-09-11.md>)
 
@@ -1742,7 +1685,6 @@ Pixel-Proxy 是面向 iOS、macOS 的代理客户端；参考目录标注使用 
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://casper-vpn.com/](<https://casper-vpn.com/>)；[https://apps.apple.com/us/app/pixel-proxy/id6754511751](<https://apps.apple.com/us/app/pixel-proxy/id6754511751>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/pixel-proxy](<https://huarun.win/apps/pixel-proxy>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/pixel-proxy-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/pixel-proxy-v0.1-2026-09-11.md>)
 
@@ -1761,7 +1703,6 @@ Potatso 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://potatso.com/](<https://potatso.com/>)；[https://apps.apple.com/us/app/potatso/id1239860606](<https://apps.apple.com/us/app/potatso/id1239860606>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/potatso](<https://huarun.win/apps/potatso>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/potatso-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/potatso-v0.1-2026-09-11.md>)
 
@@ -1782,7 +1723,7 @@ Potatso 是面向 iOS 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/app/quantumult-x/id1443988620](<https://apps.apple.com/app/quantumult-x/id1443988620>)；[https://apps.apple.com/us/app/quantumult-x/id1443988620](<https://apps.apple.com/us/app/quantumult-x/id1443988620>)
 - 第一方核对依据：[https://apps.apple.com/us/app/quantumult-x/id1443988620](<https://apps.apple.com/us/app/quantumult-x/id1443988620>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/quantumult-x](<https://huarun.win/apps/quantumult-x>)；[https://apps.apple.com/us/app/quantumult-x/id1443988620](<https://apps.apple.com/us/app/quantumult-x/id1443988620>)
+- 参考来源（不等于独立核验）：[https://apps.apple.com/us/app/quantumult-x/id1443988620](<https://apps.apple.com/us/app/quantumult-x/id1443988620>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/quantumult-x-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/quantumult-x-v0.1-2026-09-11.md>)
 
@@ -1802,7 +1743,6 @@ RabbitHole 是面向 iOS、macOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629](<https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/rabbithole](<https://huarun.win/apps/rabbithole>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/rabbithole-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/rabbithole-v0.1-2026-09-11.md>)
 
@@ -1824,7 +1764,6 @@ Satelite 是面向 macOS、Windows 的代理客户端；参考目录标注使用
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/zn0wii/satelite-proxy](<https://github.com/zn0wii/satelite-proxy>)
 - 代码仓库：[https://github.com/zn0wii/satelite-proxy](<https://github.com/zn0wii/satelite-proxy>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/satelite](<https://huarun.win/apps/satelite>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/satelite-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/satelite-v0.1-2026-09-11.md>)
 
@@ -1844,7 +1783,6 @@ ShadowClash 是面向 iOS 的代理客户端；参考目录标注使用 Mihomo �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://fuzzypn.com/](<https://fuzzypn.com/>)；[https://apps.apple.com/us/app/shadowclash/id6760091330](<https://apps.apple.com/us/app/shadowclash/id6760091330>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/shadowclash](<https://huarun.win/apps/shadowclash>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/shadowclash-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/shadowclash-v0.1-2026-09-11.md>)
 
@@ -1866,7 +1804,7 @@ Apple 平台的规则代理工具，提供请求记录、域名与 IP 分流、D
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/app/shadowrocket/id932747118](<https://apps.apple.com/app/shadowrocket/id932747118>)；[https://apps.apple.com/us/app/shadowrocket/id932747118](<https://apps.apple.com/us/app/shadowrocket/id932747118>)
 - 第一方核对依据：[https://apps.apple.com/us/app/shadowrocket/id932747118](<https://apps.apple.com/us/app/shadowrocket/id932747118>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/shadowrocket](<https://huarun.win/apps/shadowrocket>)；[https://apps.apple.com/us/app/shadowrocket/id932747118](<https://apps.apple.com/us/app/shadowrocket/id932747118>)
+- 参考来源（不等于独立核验）：[https://apps.apple.com/us/app/shadowrocket/id932747118](<https://apps.apple.com/us/app/shadowrocket/id932747118>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/shadowrocket-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/shadowrocket-v0.1-2026-09-11.md>)
 
@@ -1885,7 +1823,6 @@ Shadowsocks Android 是面向 Android 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/shadowsocks/shadowsocks-android](<https://github.com/shadowsocks/shadowsocks-android>)
 - 代码仓库：[https://github.com/shadowsocks/shadowsocks-android](<https://github.com/shadowsocks/shadowsocks-android>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/shadowsocks-android](<https://huarun.win/apps/shadowsocks-android>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/shadowsocks-android-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/shadowsocks-android-v0.1-2026-09-11.md>)
 
@@ -1905,7 +1842,6 @@ Ship 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/ship-fastly-network-tool/id6736895153](<https://apps.apple.com/us/app/ship-fastly-network-tool/id6736895153>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/ship](<https://huarun.win/apps/ship>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/ship-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/ship-v0.1-2026-09-11.md>)
 
@@ -1925,7 +1861,6 @@ Sing-box for Apple 是面向 iOS、macOS 的代理客户端；参考目录标注
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/Elziy/sing-box-for-apple](<https://github.com/Elziy/sing-box-for-apple>)
 - 代码仓库：[https://github.com/Elziy/sing-box-for-apple](<https://github.com/Elziy/sing-box-for-apple>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/sing-box-for-apple](<https://huarun.win/apps/sing-box-for-apple>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/sing-box-for-apple-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/sing-box-for-apple-v0.1-2026-09-11.md>)
 
@@ -1945,7 +1880,6 @@ Sing-Box Windows 是面向 Windows、macOS 的代理客户端；参考目录标�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/xinggaoya/sing-box-windows](<https://github.com/xinggaoya/sing-box-windows>)
 - 代码仓库：[https://github.com/xinggaoya/sing-box-windows](<https://github.com/xinggaoya/sing-box-windows>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/sing-box-windows](<https://huarun.win/apps/sing-box-windows>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/sing-box-windows-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/sing-box-windows-v0.1-2026-09-11.md>)
 
@@ -1966,7 +1900,6 @@ Singboard for Mac 是面向 macOS 的代理客户端；参考目录标注使用 
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/okunvei/singboard_for_mac](<https://github.com/okunvei/singboard_for_mac>)
 - 代码仓库：[https://github.com/okunvei/singboard_for_mac](<https://github.com/okunvei/singboard_for_mac>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/singboard-for-mac](<https://huarun.win/apps/singboard-for-mac>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/singboard-for-mac-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/singboard-for-mac-v0.1-2026-09-11.md>)
 
@@ -1988,7 +1921,6 @@ SingCast 是面向 Android、Windows、macOS、Linux 的代理客户端；参考
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://mapleafgo.github.io/singcast/](<https://mapleafgo.github.io/singcast/>)
 - 代码仓库：[https://github.com/mapleafgo/singcast](<https://github.com/mapleafgo/singcast>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/singcast](<https://huarun.win/apps/singcast>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/singcast-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/singcast-v0.1-2026-09-11.md>)
 
@@ -2008,7 +1940,6 @@ Sparkle 是面向 Windows、macOS、Linux 的代理客户端；参考目录标�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/xishang0128/sparkle](<https://github.com/xishang0128/sparkle>)
 - 代码仓库：[https://github.com/xishang0128/sparkle](<https://github.com/xishang0128/sparkle>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/sparkle](<https://huarun.win/apps/sparkle>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/sparkle-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/sparkle-v0.1-2026-09-11.md>)
 
@@ -2029,7 +1960,6 @@ SSRVPN 是面向 Android、Windows、macOS 的代理客户端；参考目录标�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/Elegying/SSRVPN](<https://github.com/Elegying/SSRVPN>)
 - 代码仓库：[https://github.com/Elegying/SSRVPN](<https://github.com/Elegying/SSRVPN>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/ssrvpn](<https://huarun.win/apps/ssrvpn>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/ssrvpn-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/ssrvpn-v0.1-2026-09-11.md>)
 
@@ -2050,7 +1980,7 @@ SSRVPN 是面向 Android、Windows、macOS 的代理客户端；参考目录标�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://stash.ws/](<https://stash.ws/>)；[https://stash.ws/download](<https://stash.ws/download>)
 - 第一方核对依据：[https://stash.ws/](<https://stash.ws/>)；[https://stash.ws/download](<https://stash.ws/download>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/stash](<https://huarun.win/apps/stash>)；[https://stash.ws/](<https://stash.ws/>)；[https://stash.ws/download](<https://stash.ws/download>)
+- 参考来源（不等于独立核验）：[https://stash.ws/](<https://stash.ws/>)；[https://stash.ws/download](<https://stash.ws/download>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/stash-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/stash-v0.1-2026-09-11.md>)
 
@@ -2071,7 +2001,6 @@ Stelliberty 是面向 Windows、macOS、Linux 的代理客户端；参考目录�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/Kindness-Kismet/Stelliberty](<https://github.com/Kindness-Kismet/Stelliberty>)
 - 代码仓库：[https://github.com/Kindness-Kismet/Stelliberty](<https://github.com/Kindness-Kismet/Stelliberty>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/stelliberty](<https://huarun.win/apps/stelliberty>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/stelliberty-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/stelliberty-v0.1-2026-09-11.md>)
 
@@ -2091,7 +2020,7 @@ Stelliberty 是面向 Windows、macOS、Linux 的代理客户端；参考目录�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/app/streisand/id6450534064](<https://apps.apple.com/app/streisand/id6450534064>)；[https://apps.apple.com/us/app/streisand/id6450534064](<https://apps.apple.com/us/app/streisand/id6450534064>)
 - 第一方核对依据：[https://apps.apple.com/us/app/streisand/id6450534064](<https://apps.apple.com/us/app/streisand/id6450534064>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/streisand](<https://huarun.win/apps/streisand>)；[https://apps.apple.com/us/app/streisand/id6450534064](<https://apps.apple.com/us/app/streisand/id6450534064>)
+- 参考来源（不等于独立核验）：[https://apps.apple.com/us/app/streisand/id6450534064](<https://apps.apple.com/us/app/streisand/id6450534064>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/streisand-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/streisand-v0.1-2026-09-11.md>)
 
@@ -2110,7 +2039,6 @@ Sudodroid 是面向 Android 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/SUDOKU-ASCII/sudoku-android](<https://github.com/SUDOKU-ASCII/sudoku-android>)
 - 代码仓库：[https://github.com/SUDOKU-ASCII/sudoku-android](<https://github.com/SUDOKU-ASCII/sudoku-android>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/sudodroid](<https://huarun.win/apps/sudodroid>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/sudodroid-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/sudodroid-v0.1-2026-09-11.md>)
 
@@ -2129,7 +2057,6 @@ Sudoku Desktop 是面向 Windows、macOS、Linux 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/SUDOKU-ASCII/sudoku-desktop](<https://github.com/SUDOKU-ASCII/sudoku-desktop>)
 - 代码仓库：[https://github.com/SUDOKU-ASCII/sudoku-desktop](<https://github.com/SUDOKU-ASCII/sudoku-desktop>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/sudoku-desktop](<https://huarun.win/apps/sudoku-desktop>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/sudoku-desktop-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/sudoku-desktop-v0.1-2026-09-11.md>)
 
@@ -2148,7 +2075,7 @@ Android 网络流量处理工具，提供配置管理、内置编辑器和调试
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://getsurfboard.com/](<https://getsurfboard.com/>)
 - 第一方核对依据：[https://getsurfboard.com/](<https://getsurfboard.com/>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/surfboard](<https://huarun.win/apps/surfboard>)；[https://getsurfboard.com/](<https://getsurfboard.com/>)
+- 参考来源（不等于独立核验）：[https://getsurfboard.com/](<https://getsurfboard.com/>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/surfboard-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/surfboard-v0.1-2026-09-11.md>)
 
@@ -2168,7 +2095,7 @@ Android 网络流量处理工具，提供配置管理、内置编辑器和调试
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://nssurge.com/](<https://nssurge.com/>)；[https://apps.apple.com/app/surge-5/id1442620678](<https://apps.apple.com/app/surge-5/id1442620678>)；[https://manual.nssurge.com/](<https://manual.nssurge.com/>)
 - 第一方核对依据：[https://manual.nssurge.com/](<https://manual.nssurge.com/>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/surge](<https://huarun.win/apps/surge>)；[https://manual.nssurge.com/](<https://manual.nssurge.com/>)
+- 参考来源（不等于独立核验）：[https://manual.nssurge.com/](<https://manual.nssurge.com/>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/surge-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/surge-v0.1-2026-09-11.md>)
 
@@ -2188,7 +2115,6 @@ susi connect 是面向 iOS、macOS 的代理客户端；参考目录标注使用
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/susi-connect/id6759531907](<https://apps.apple.com/us/app/susi-connect/id6759531907>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/susi-connect](<https://huarun.win/apps/susi-connect>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/susi-connect-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/susi-connect-v0.1-2026-09-11.md>)
 
@@ -2209,7 +2135,6 @@ Swell Proxy 是面向 Windows 的代理客户端；参考目录标注使用 sing
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/yaog6700-bit/Swell-Proxy](<https://github.com/yaog6700-bit/Swell-Proxy>)
 - 代码仓库：[https://github.com/yaog6700-bit/Swell-Proxy](<https://github.com/yaog6700-bit/Swell-Proxy>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/swell-proxy](<https://huarun.win/apps/swell-proxy>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/swell-proxy-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/swell-proxy-v0.1-2026-09-11.md>)
 
@@ -2230,7 +2155,7 @@ Swell Proxy 是面向 Windows 的代理客户端；参考目录标注使用 sing
 - 项目入口（核对范围见上方）：[https://github.com/throneproj/Throne](<https://github.com/throneproj/Throne>)
 - 代码仓库：[https://github.com/throneproj/Throne](<https://github.com/throneproj/Throne>)
 - 第一方核对依据：[https://raw.githubusercontent.com/throneproj/Throne/HEAD/README.md](<https://raw.githubusercontent.com/throneproj/Throne/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/throne](<https://huarun.win/apps/throne>)；[https://raw.githubusercontent.com/throneproj/Throne/HEAD/README.md](<https://raw.githubusercontent.com/throneproj/Throne/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/throneproj/Throne/HEAD/README.md](<https://raw.githubusercontent.com/throneproj/Throne/HEAD/README.md>)
 - 资料中的关联：uses_core → sing-box；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/throneproj/Throne/HEAD/README.md](<https://raw.githubusercontent.com/throneproj/Throne/HEAD/README.md>)
 - 资料中的关联：uses_core → Xray；资料状态：primary_reviewed
@@ -2274,7 +2199,6 @@ Tunna 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/app/tunna/id6471652937](<https://apps.apple.com/app/tunna/id6471652937>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/tunna](<https://huarun.win/apps/tunna>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/tunna-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/tunna-v0.1-2026-09-11.md>)
 
@@ -2294,7 +2218,6 @@ V2Box 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://hexasoftware.dev/](<https://hexasoftware.dev/>)；[https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690](<https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/v2box](<https://huarun.win/apps/v2box>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/v2box-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/v2box-v0.1-2026-09-11.md>)
 
@@ -2314,7 +2237,6 @@ v2RAGE 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心�
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://v2rage.com/](<https://v2rage.com/>)；[https://apps.apple.com/us/app/v2rage/id6761075402](<https://apps.apple.com/us/app/v2rage/id6761075402>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/v2rage](<https://huarun.win/apps/v2rage>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/v2rage-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/v2rage-v0.1-2026-09-11.md>)
 
@@ -2336,7 +2258,7 @@ v2RAGE 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核心�
 - 项目入口（核对范围见上方）：[https://github.com/2dust/v2rayN](<https://github.com/2dust/v2rayN>)
 - 代码仓库：[https://github.com/2dust/v2rayN](<https://github.com/2dust/v2rayN>)
 - 第一方核对依据：[https://raw.githubusercontent.com/2dust/v2rayN/HEAD/README.md](<https://raw.githubusercontent.com/2dust/v2rayN/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/v2rayn](<https://huarun.win/apps/v2rayn>)；[https://raw.githubusercontent.com/2dust/v2rayN/HEAD/README.md](<https://raw.githubusercontent.com/2dust/v2rayN/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/2dust/v2rayN/HEAD/README.md](<https://raw.githubusercontent.com/2dust/v2rayN/HEAD/README.md>)
 - 资料中的关联：uses_core → Xray；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/2dust/v2rayN/HEAD/README.md](<https://raw.githubusercontent.com/2dust/v2rayN/HEAD/README.md>)
 - 资料中的关联：uses_core → sing-box；资料状态：primary_reviewed
@@ -2362,7 +2284,7 @@ Android 代理客户端，项目 README 列出 Xray 与 V2Fly 核心支持。
 - 项目入口（核对范围见上方）：[https://github.com/2dust/v2rayNG](<https://github.com/2dust/v2rayNG>)
 - 代码仓库：[https://github.com/2dust/v2rayNG](<https://github.com/2dust/v2rayNG>)
 - 第一方核对依据：[https://raw.githubusercontent.com/2dust/v2rayNG/HEAD/README.md](<https://raw.githubusercontent.com/2dust/v2rayNG/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/v2rayng](<https://huarun.win/apps/v2rayng>)；[https://raw.githubusercontent.com/2dust/v2rayNG/HEAD/README.md](<https://raw.githubusercontent.com/2dust/v2rayNG/HEAD/README.md>)
+- 参考来源（不等于独立核验）：[https://raw.githubusercontent.com/2dust/v2rayNG/HEAD/README.md](<https://raw.githubusercontent.com/2dust/v2rayNG/HEAD/README.md>)
 - 资料中的关联：uses_core → Xray；资料状态：primary_reviewed
 - 关联来源：[https://raw.githubusercontent.com/2dust/v2rayNG/HEAD/README.md](<https://raw.githubusercontent.com/2dust/v2rayNG/HEAD/README.md>)
 - 资料中的关联：uses_core → V2Fly；资料状态：primary_reviewed
@@ -2386,7 +2308,6 @@ V2rayU 是面向 macOS 的代理客户端；参考目录标注使用 Xray 核心
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/yanue/V2rayU](<https://github.com/yanue/V2rayU>)
 - 代码仓库：[https://github.com/yanue/V2rayU](<https://github.com/yanue/V2rayU>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/v2rayu](<https://huarun.win/apps/v2rayu>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/v2rayu-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/v2rayu-v0.1-2026-09-11.md>)
 
@@ -2405,7 +2326,6 @@ VoxiProxyTun 是面向 iOS、macOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/voxiproxytun/id6768408266](<https://apps.apple.com/us/app/voxiproxytun/id6768408266>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/voxiproxytun](<https://huarun.win/apps/voxiproxytun>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/voxiproxytun-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/voxiproxytun-v0.1-2026-09-11.md>)
 
@@ -2425,7 +2345,6 @@ VPNET 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://vpnet-client.com/](<https://vpnet-client.com/>)；[https://apps.apple.com/us/app/vpnet-fast-proxy-client/id6756558545](<https://apps.apple.com/us/app/vpnet-fast-proxy-client/id6756558545>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/vpnet](<https://huarun.win/apps/vpnet>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/vpnet-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/vpnet-v0.1-2026-09-11.md>)
 
@@ -2446,7 +2365,6 @@ Vproxy 是面向 Android、iOS、Windows、macOS 的代理客户端。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/5VNetwork/VX](<https://github.com/5VNetwork/VX>)
 - 代码仓库：[https://github.com/5VNetwork/VX](<https://github.com/5VNetwork/VX>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/vproxy](<https://huarun.win/apps/vproxy>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/vproxy-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/vproxy-v0.1-2026-09-11.md>)
 
@@ -2465,7 +2383,6 @@ VPSUS 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/vpsus/id6761466149](<https://apps.apple.com/us/app/vpsus/id6761466149>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/vpsus](<https://huarun.win/apps/vpsus>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/vpsus-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/vpsus-v0.1-2026-09-11.md>)
 
@@ -2486,7 +2403,6 @@ Wisp 是面向 iOS、macOS 的代理客户端；参考目录标注使用 Xray �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://getwisp.top/](<https://getwisp.top/>)；[https://apps.apple.com/us/app/wisp-vpn-vless-xray-reality/id6767654269](<https://apps.apple.com/us/app/wisp-vpn-vless-xray-reality/id6767654269>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/wisp](<https://huarun.win/apps/wisp>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/wisp-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/wisp-v0.1-2026-09-11.md>)
 
@@ -2506,7 +2422,6 @@ XRay Connect 是面向 iOS 的代理客户端；参考目录标注使用 Xray �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/xray-connect/id6746749546](<https://apps.apple.com/us/app/xray-connect/id6746749546>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/xray-connect](<https://huarun.win/apps/xray-connect>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/xray-connect-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/xray-connect-v0.1-2026-09-11.md>)
 
@@ -2526,7 +2441,6 @@ Xray GUI 是面向 Android 的代理客户端；参考目录标注使用 Xray �
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/SaeedDev94/Xray](<https://github.com/SaeedDev94/Xray>)
 - 代码仓库：[https://github.com/SaeedDev94/Xray](<https://github.com/SaeedDev94/Xray>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/xray-gui](<https://huarun.win/apps/xray-gui>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/xray-gui-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/xray-gui-v0.1-2026-09-11.md>)
 
@@ -2546,7 +2460,6 @@ XRayClient 是面向 iOS 的代理客户端；参考目录标注使用 Xray 核�
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/xrayclient/id6738344532](<https://apps.apple.com/us/app/xrayclient/id6738344532>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/xrayclient](<https://huarun.win/apps/xrayclient>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/xrayclient-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/xrayclient-v0.1-2026-09-11.md>)
 
@@ -2567,7 +2480,6 @@ XrayUI 是面向 Windows 的代理客户端；参考目录标注使用 Xray 核�
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/PhoenixNil/XrayUI-dev](<https://github.com/PhoenixNil/XrayUI-dev>)
 - 代码仓库：[https://github.com/PhoenixNil/XrayUI-dev](<https://github.com/PhoenixNil/XrayUI-dev>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/xrayui](<https://huarun.win/apps/xrayui>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/xrayui-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/xrayui-v0.1-2026-09-11.md>)
 
@@ -2586,7 +2498,6 @@ XTunnel 是面向 iOS 的代理客户端。
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/xtunnel/id6741881458](<https://apps.apple.com/us/app/xtunnel/id6741881458>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/xtunnel](<https://huarun.win/apps/xtunnel>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/xtunnel-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/xtunnel-v0.1-2026-09-11.md>)
 
@@ -2606,7 +2517,6 @@ YumeBox 是面向 Android 的代理客户端；参考目录标注使用 Mihomo �
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/YumeYucca/YumeBox](<https://github.com/YumeYucca/YumeBox>)
 - 代码仓库：[https://github.com/YumeYucca/YumeBox](<https://github.com/YumeYucca/YumeBox>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/yumebox](<https://huarun.win/apps/yumebox>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/yumebox-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/yumebox-v0.1-2026-09-11.md>)
 
@@ -2625,7 +2535,6 @@ YumeBox 是面向 Android 的代理客户端；参考目录标注使用 Mihomo �
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://apps.apple.com/us/app/%D0%B8%D0%B7%D0%B8-vpn/id6746414734](<https://apps.apple.com/us/app/%D0%B8%D0%B7%D0%B8-vpn/id6746414734>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/vpn](<https://huarun.win/apps/vpn>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/vpn-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/vpn-v0.1-2026-09-11.md>)
 
@@ -2712,7 +2621,6 @@ Rust 网络代理核心，提供规则分流、DNS、多种入站与出站协议
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/daeuniverse/dae](<https://github.com/daeuniverse/dae>)
 - 代码仓库：[https://github.com/daeuniverse/dae](<https://github.com/daeuniverse/dae>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/dae](<https://huarun.win/apps/dae>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/dae-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/dae-v0.1-2026-09-11.md>)
 
@@ -2994,7 +2902,7 @@ Telegram 官方提供的 MTProto 代理服务器实现。
 - 项目入口（核对范围见上方）：[https://github.com/SagerNet/sing-box](<https://github.com/SagerNet/sing-box>)
 - 代码仓库：[https://github.com/SagerNet/sing-box](<https://github.com/SagerNet/sing-box>)
 - 第一方核对依据：[https://raw.githubusercontent.com/SagerNet/sing-box/HEAD/README.md](<https://raw.githubusercontent.com/SagerNet/sing-box/HEAD/README.md>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/sing-box](<https://huarun.win/apps/sing-box>)；[https://github.com/SagerNet/sing-box](<https://github.com/SagerNet/sing-box>)
+- 参考来源（不等于独立核验）：[https://github.com/SagerNet/sing-box](<https://github.com/SagerNet/sing-box>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/sing-box-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/sing-box-v0.1-2026-09-11.md>)
 
@@ -4640,7 +4548,7 @@ GL.iNet 路由器的官方系统，通过 VPN 仪表盘组织连接配置、流�
 - 项目入口（核对范围见上方）：[https://github.com/immortalwrt/homeproxy](<https://github.com/immortalwrt/homeproxy>)
 - 代码仓库：[https://github.com/immortalwrt/homeproxy](<https://github.com/immortalwrt/homeproxy>)
 - 第一方核对依据：[https://github.com/immortalwrt/homeproxy](<https://github.com/immortalwrt/homeproxy>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/homeproxy](<https://huarun.win/apps/homeproxy>)；[https://github.com/immortalwrt/homeproxy](<https://github.com/immortalwrt/homeproxy>)
+- 参考来源（不等于独立核验）：[https://github.com/immortalwrt/homeproxy](<https://github.com/immortalwrt/homeproxy>)
 - 资料中的关联：uses_core → sing-box；资料状态：primary_reviewed
 - 关联来源：[https://github.com/immortalwrt/homeproxy](<https://github.com/immortalwrt/homeproxy>)
 - 资料中的关联：plugin_for → ImmortalWrt；资料状态：primary_reviewed
@@ -4795,7 +4703,7 @@ GL.iNet 路由器的官方系统，通过 VPN 仪表盘组织连接配置、流�
 - 项目入口（核对范围见上方）：[https://github.com/nikkinikki-org/OpenWrt-nikki](<https://github.com/nikkinikki-org/OpenWrt-nikki>)
 - 代码仓库：[https://github.com/nikkinikki-org/OpenWrt-nikki](<https://github.com/nikkinikki-org/OpenWrt-nikki>)
 - 第一方核对依据：[https://github.com/nikkinikki-org/OpenWrt-nikki](<https://github.com/nikkinikki-org/OpenWrt-nikki>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/nikki](<https://huarun.win/apps/nikki>)；[https://github.com/nikkinikki-org/OpenWrt-nikki](<https://github.com/nikkinikki-org/OpenWrt-nikki>)
+- 参考来源（不等于独立核验）：[https://github.com/nikkinikki-org/OpenWrt-nikki](<https://github.com/nikkinikki-org/OpenWrt-nikki>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
 - 关联来源：[https://github.com/nikkinikki-org/OpenWrt-nikki](<https://github.com/nikkinikki-org/OpenWrt-nikki>)
 
@@ -4821,7 +4729,7 @@ GL.iNet 路由器的官方系统，通过 VPN 仪表盘组织连接配置、流�
 - 项目入口（核对范围见上方）：[https://github.com/vernesong/OpenClash](<https://github.com/vernesong/OpenClash>)
 - 代码仓库：[https://github.com/vernesong/OpenClash](<https://github.com/vernesong/OpenClash>)
 - 第一方核对依据：[https://github.com/vernesong/OpenClash](<https://github.com/vernesong/OpenClash>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/openclash](<https://huarun.win/apps/openclash>)；[https://github.com/vernesong/OpenClash](<https://github.com/vernesong/OpenClash>)
+- 参考来源（不等于独立核验）：[https://github.com/vernesong/OpenClash](<https://github.com/vernesong/OpenClash>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
 - 关联来源：[https://github.com/vernesong/OpenClash](<https://github.com/vernesong/OpenClash>)
 
@@ -4847,7 +4755,7 @@ GL.iNet 路由器的官方系统，通过 VPN 仪表盘组织连接配置、流�
 - 项目入口（核对范围见上方）：[https://github.com/xiaorouji/openwrt-passwall](<https://github.com/xiaorouji/openwrt-passwall>)；[https://github.com/Openwrt-Passwall/openwrt-passwall](<https://github.com/Openwrt-Passwall/openwrt-passwall>)
 - 代码仓库：[https://github.com/Openwrt-Passwall/openwrt-passwall](<https://github.com/Openwrt-Passwall/openwrt-passwall>)
 - 第一方核对依据：[https://github.com/Openwrt-Passwall/openwrt-passwall](<https://github.com/Openwrt-Passwall/openwrt-passwall>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/passwall](<https://huarun.win/apps/passwall>)；[https://github.com/Openwrt-Passwall/openwrt-passwall](<https://github.com/Openwrt-Passwall/openwrt-passwall>)
+- 参考来源（不等于独立核验）：[https://github.com/Openwrt-Passwall/openwrt-passwall](<https://github.com/Openwrt-Passwall/openwrt-passwall>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/passwall-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/passwall-v0.1-2026-09-11.md>)
 
@@ -4924,7 +4832,7 @@ GL.iNet 路由器的官方系统，通过 VPN 仪表盘组织连接配置、流�
 - 项目入口（核对范围见上方）：[https://github.com/fw876/helloworld](<https://github.com/fw876/helloworld>)
 - 代码仓库：[https://github.com/fw876/helloworld](<https://github.com/fw876/helloworld>)
 - 第一方核对依据：[https://github.com/fw876/helloworld](<https://github.com/fw876/helloworld>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/shadowsocksr-plus](<https://huarun.win/apps/shadowsocksr-plus>)；[https://github.com/fw876/helloworld](<https://github.com/fw876/helloworld>)
+- 参考来源（不等于独立核验）：[https://github.com/fw876/helloworld](<https://github.com/fw876/helloworld>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/shadowsocksr-plus-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/shadowsocksr-plus-v0.1-2026-09-11.md>)
 
@@ -5162,7 +5070,6 @@ akashaProxy 是 Android Root 环境的代理部署与管理工具。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/akashaProxy/akashaProxy](<https://github.com/akashaProxy/akashaProxy>)
 - 代码仓库：[https://github.com/akashaProxy/akashaProxy](<https://github.com/akashaProxy/akashaProxy>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/akashaproxy](<https://huarun.win/apps/akashaproxy>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/akashaproxy-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/akashaproxy-v0.1-2026-09-11.md>)
 
@@ -5204,7 +5111,6 @@ Box for Android 是 Android Root 环境的代理部署与管理工具。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/boxproxy/box](<https://github.com/boxproxy/box>)
 - 代码仓库：[https://github.com/boxproxy/box](<https://github.com/boxproxy/box>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/box-for-android](<https://huarun.win/apps/box-for-android>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/box-for-android-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/box-for-android-v0.1-2026-09-11.md>)
 
@@ -5226,7 +5132,6 @@ Box for Root 是 Android Root 环境的代理部署与管理工具。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/taamarin/box_for_magisk](<https://github.com/taamarin/box_for_magisk>)
 - 代码仓库：[https://github.com/taamarin/box_for_magisk](<https://github.com/taamarin/box_for_magisk>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/box-for-root](<https://huarun.win/apps/box-for-root>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/box-for-root-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/box-for-root-v0.1-2026-09-11.md>)
 
@@ -5247,7 +5152,6 @@ Box4Magisk 是 Android Root 环境的代理部署与管理工具。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/CHIZI-0618/box4magisk](<https://github.com/CHIZI-0618/box4magisk>)
 - 代码仓库：[https://github.com/CHIZI-0618/box4magisk](<https://github.com/CHIZI-0618/box4magisk>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/box4magisk](<https://huarun.win/apps/box4magisk>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/box4magisk-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/box4magisk-v0.1-2026-09-11.md>)
 
@@ -5268,7 +5172,6 @@ Clash MIX 是 Android Root 环境的代理部署与管理工具。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/AXEVO/Clash-MIX](<https://github.com/AXEVO/Clash-MIX>)
 - 代码仓库：[https://github.com/AXEVO/Clash-MIX](<https://github.com/AXEVO/Clash-MIX>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-mix](<https://huarun.win/apps/clash-mix>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clash-mix-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clash-mix-v0.1-2026-09-11.md>)
 
@@ -5378,7 +5281,7 @@ Outline 服务端组件，用于部署和管理访问密钥对应的代理服务
 - 项目入口（核对范围见上方）：[https://github.com/Juewuy/ShellCrash](<https://github.com/Juewuy/ShellCrash>)；[https://github.com/juewuy/ShellCrash](<https://github.com/juewuy/ShellCrash>)
 - 代码仓库：[https://github.com/juewuy/ShellCrash](<https://github.com/juewuy/ShellCrash>)
 - 第一方核对依据：[https://github.com/juewuy/ShellCrash](<https://github.com/juewuy/ShellCrash>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/shellcrash](<https://huarun.win/apps/shellcrash>)；[https://github.com/juewuy/ShellCrash](<https://github.com/juewuy/ShellCrash>)
+- 参考来源（不等于独立核验）：[https://github.com/juewuy/ShellCrash](<https://github.com/juewuy/ShellCrash>)
 - 资料中的关联：uses_core → Mihomo；资料状态：primary_reviewed
 - 关联来源：[https://github.com/juewuy/ShellCrash](<https://github.com/juewuy/ShellCrash>)
 - 资料中的关联：uses_core → sing-box；资料状态：primary_reviewed
@@ -5403,7 +5306,6 @@ Surfing 是 Android Root 环境的代理部署与管理工具。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/GitMetaio/Surfing](<https://github.com/GitMetaio/Surfing>)
 - 代码仓库：[https://github.com/GitMetaio/Surfing](<https://github.com/GitMetaio/Surfing>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/surfing](<https://huarun.win/apps/surfing>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/surfing-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/surfing-v0.1-2026-09-11.md>)
 
@@ -5511,7 +5413,6 @@ Surfing 是 Android Root 环境的代理部署与管理工具。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/daeuniverse/daed](<https://github.com/daeuniverse/daed>)
 - 代码仓库：[https://github.com/daeuniverse/daed](<https://github.com/daeuniverse/daed>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/daed](<https://huarun.win/apps/daed>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/daed-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/daed-v0.1-2026-09-11.md>)
 
@@ -5668,7 +5569,6 @@ OpenWrt 的网页配置界面及插件接口，用于通过浏览器管理系统
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/v2rayA/v2rayA](<https://github.com/v2rayA/v2rayA>)
 - 代码仓库：[https://github.com/v2rayA/v2rayA](<https://github.com/v2rayA/v2rayA>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/v2raya](<https://huarun.win/apps/v2raya>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/v2raya-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/v2raya-v0.1-2026-09-11.md>)
 
@@ -6811,7 +6711,6 @@ Clash 系列历史 Windows 客户端资料条目；参考目录标记发行已�
 - 核对说明：仅解析参考目录公开首页，未逐一阅读项目官网或仓库，未下载、安装或测试；平台、内核和入口均为目录线索。参考目录给出的 repositoryUrl 是第三方历史源码快照，因此本条 repository 留空，原值仅保留在 source_claims。
 - 维护记录：未核验
 - 项目入口（核对范围见上方）：[https://github.com/ClashDotNetFramework/ClashDotNetFramework](<https://github.com/ClashDotNetFramework/ClashDotNetFramework>)
-- 参考来源（不等于独立核验）：[https://huarun.win/](<https://huarun.win/>)；[https://huarun.win/apps/clash-net](<https://huarun.win/apps/clash-net>)
 
 [条目原始资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/main/export/cards/clash-net-v0.1-2026-09-11.md>) · [固定版本资料](<https://github.com/JasperYubo/Fanqiang-Guide/blob/fe895e2be9ce8da0fd4f0003faab7303b3bda9bd/export/cards/clash-net-v0.1-2026-09-11.md>)
 

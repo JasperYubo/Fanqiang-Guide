@@ -12,9 +12,9 @@
     "unmonitored": 98
   },
   "freshness_ttl_hours": 48,
-  "generated_at": "2026-12-20T01:01:20Z",
+  "generated_at": "2026-12-20T12:16:24Z",
   "input_sha256": {
-    "library": "5e8cb6b6cd81c09ff386ca7b8e1352da9488aa85da48e6ee3716d3e1b638088b",
+    "library": "0c8c411b5a01ee01d9965818df9be4d9d425b8f69ba4451cfda4d980dc20771d",
     "manifest": "ef6766305964461f95363d94fb26825854664b2c8a314bbe1c200a829c02f282",
     "upstream": "9bbda46f5be1f565b1fb856d84e42803f27b748638f7ffdc1bb475cbdb2c5112"
   },
