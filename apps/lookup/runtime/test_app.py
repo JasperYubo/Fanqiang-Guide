@@ -214,6 +214,12 @@ class LookupTests(unittest.TestCase):
 
     def test_mcp_no_get_stream(self):
         self.assertEqual(self.client.get("/mcp", headers={"Accept":"text/event-stream"}).status_code, 405)
+        r = self.client.get("/mcp", headers={"Accept":"application/json"})
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertEqual(body["endpoint"], "https://fanqiang.guide/mcp")
+        self.assertEqual(body["transport"], "streamable-http")
+        self.assertTrue(body["readOnly"])
 
     def test_mcp_invalid_origin(self):
         self.assertEqual(self.rpc("ping", headers={"Origin":"https://evil.example"}).status_code, 403)

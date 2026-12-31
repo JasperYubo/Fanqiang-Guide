@@ -504,22 +504,39 @@ gsc_public_path.parent.mkdir(parents=True, exist_ok=True)
 gsc_public_path.write_bytes(GSC_VERIFICATION_SOURCE.read_bytes())
 ga4_pages = inject_ga4_into_final_html()
 
-# The site's own release archive must contain the chat entry and browser guard.
-# Keep public/ as the inherited build input; patch in temporary copies and only
+# The site's own release archive must contain the chat entry without UA-based cloaking overlays.
+# Keep public/ as the inherited build input; patch in a temporary copy and only
 # overlay changed files, so existing records are never removed by a rebuild.
 frontend = B.parent / 'worker' / 'frontend'
 with tempfile.TemporaryDirectory(prefix='site-frontend-', dir=B) as temporary:
     temporary = Path(temporary)
     intake = temporary / 'intake'
-    final = temporary / 'final'
     runpy.run_path(str(frontend / 'patch_frontend.py'))['patch'](P, intake)
-    runpy.run_path(str(frontend / 'patch_external_browser.py'))['patch'](intake, final)
-    for source in final.rglob('*'):
+    for source in intake.rglob('*'):
         if source.is_file():
-            destination = P / source.relative_to(final)
+            destination = P / source.relative_to(intake)
             if not destination.is_file() or destination.read_bytes() != source.read_bytes():
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, destination)
+for legacy_guard in (
+    'assets/external-browser-v1.0.js', 'assets/external-browser-v1.0.js.gz',
+    'assets/external-browser-v1.0.css', 'assets/external-browser-v1.0.css.gz',
+):
+    legacy_path = P / legacy_guard
+    if legacy_path.exists():
+        legacy_path.unlink()
+for html_path in P.rglob('*.html'):
+    if html_path.name == GSC_VERIFICATION_FILE:
+        continue
+    raw_html = html_path.read_text(encoding='utf-8')
+    if 'external-browser-v1.0' in raw_html:
+        cleaned = re.sub(
+            r'<link[^>]+external-browser-v1\.0\.css[^>]*>|<script[^>]+external-browser-v1\.0\.js[^>]*></script>',
+            '',
+            raw_html,
+            flags=re.I,
+        )
+        html_path.write_text(cleaned, encoding='utf-8', newline='\n')
 if 'id="chat-panel"' not in (P / 'index.html').read_text(encoding='utf-8'):
     raise RuntimeError('Site release is missing the chat entry')
 

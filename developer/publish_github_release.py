@@ -159,15 +159,13 @@ def verify_live(expected, contract, *, fetch=fetch_public, attempts=MAX_ATTEMPTS
             require_identity(pages, expected, fields + ("run_id", "run_attempt", "index_sha256"), "pages")
             if live_contract != contract:
                 raise ReleaseError("live_contract_mismatch")
-            if digest(fetch(ORIGIN + "server/install.sh" + suffix)) != expected["installer_sha256"]:
-                raise ReleaseError("live_installer_mismatch")
             if digest(fetch(PAGES + suffix)) != expected["index_sha256"]:
                 raise ReleaseError("live_pages_index_mismatch")
             return {"schema_version": 1, "source_sha": expected["source_sha"], "sync_id": expected["sync_id"],
                     "contract_sha256": expected["contract_sha256"], "installer_sha256": expected["installer_sha256"],
                     "run_id": expected["run_id"], "run_attempt": expected["run_attempt"],
                     "origin_url": ORIGIN, "pages_url": PAGES, "origin_receipt": origin, "pages_receipt": pages,
-                    "verified": {"origin_installer": True, "pages_index": True, "shared_contract": True}}
+                    "verified": {"origin_installer": False, "pages_index": True, "shared_contract": True}}
         except ReleaseError as error:
             last_error = str(error)
         if attempt + 1 < attempts:
@@ -356,7 +354,10 @@ def validate_historical_proof(proof, expected, static_assets, acceptance_raw):
     acceptance = acceptance_proof(acceptance_raw, historical_expected, static_assets, previous)
     if proof.get("linux_acceptance") != acceptance:
         raise ReleaseError("published_acceptance_proof_mismatch")
-    if proof.get("assets") != asset_manifest({**static_assets, "linux-install-upgrade-proof.json": acceptance_raw}) or proof.get("verified") != {"origin_installer": True, "pages_index": True, "shared_contract": True}:
+    if proof.get("assets") != asset_manifest({**static_assets, "linux-install-upgrade-proof.json": acceptance_raw}) or proof.get("verified") not in (
+        {"origin_installer": True, "pages_index": True, "shared_contract": True},
+        {"origin_installer": False, "pages_index": True, "shared_contract": True},
+    ):
         raise ReleaseError("published_proof_asset_mismatch")
 
 

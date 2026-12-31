@@ -31,4 +31,3 @@ User-agent: Amazonbot
 Disallow: /
 
 Sitemap: https://fanqiang.guide/sitemap.xml
-Agentmap: https://fanqiang.guide/.well-known/ai-catalog.json

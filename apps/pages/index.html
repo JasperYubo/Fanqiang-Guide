@@ -198,9 +198,9 @@
         <div class="server-details-body">
           <p>SSH 登录 全新的 Debian 12 x64 VPS 后，在服务器终端运行：</p>
           <div class="command-heading"><span>安装命令</span><button type="button" class="button button-primary" id="copy-install" hidden>复制命令</button></div>
-          <pre id="install-command" tabindex="0" role="region" aria-label="可复制的服务器安装命令"><code>curl -fsSLo huarun-install.sh https://fanqiang.guide/server/install.sh &amp;&amp; bash huarun-install.sh</code></pre>
+          <pre id="install-command" tabindex="0" role="region" aria-label="可复制的服务器安装命令"><code>curl -fsSLo huarun-install.sh https://raw.githubusercontent.com/JasperYubo/Fanqiang-Guide/main/apps/server/install.sh &amp;&amp; bash huarun-install.sh</code></pre>
           <p id="install-copy-status" class="copy-status" role="status" aria-live="polite">也可选中完整命令，手动复制。Key 只在自己的服务器终端输入。</p>
-          <p><a href="https://fanqiang.guide/server/install.sh" target="_blank" rel="noopener">查看安装脚本</a> · 完整步骤与使用说明在<a href="https://fanqiang.guide/server/" target="_blank" rel="noopener">华润主站服务器助手</a>。</p>
+          <p><a href="https://raw.githubusercontent.com/JasperYubo/Fanqiang-Guide/main/apps/server/install.sh" target="_blank" rel="noopener noreferrer">查看安装脚本</a> · 完整步骤与使用说明在<a href="https://fanqiang.guide/server/" target="_blank" rel="noopener">华润主站服务器助手</a>。</p>
           <p>安装后运行 <code>huarun chat</code> 与助手对话。内置 PicoClaw v0.3.1，使用 DeepSeek 的 <code>deepseek-flash</code> 模型。</p>
           <p>旧版用户：<a href="https://fanqiang.guide/server/#upgrade" target="_blank" rel="noopener">一次启用自动更新</a>。程序升级保留原节点、白名单和 Key；接入自有域名单独运行 <code>huarun network setup</code>，成功后重新导入连接。</p>
           <p>通知用 Telegram，在终端配置后测试收件；家宽等出口由你准备，通过 <code>huarun egress setup home</code> 保存后，可让 Agent 切换已有出口。</p>

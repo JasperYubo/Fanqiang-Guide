@@ -59,12 +59,34 @@ class Guard:
         if len(scope.get("raw_path", b"")) + len(scope.get("query_string", b"")) > MAX_PATH:
             return await error(414, "uri_too_long")
         path = scope.get("path", "")
-        if path == "/mcp" and scope["method"] in ("GET", "HEAD", "DELETE"):
-            return await error(405, "method_not_allowed", {"Allow": "POST, OPTIONS"})
+        if path == "/mcp" and scope["method"] == "DELETE":
+            return await error(405, "method_not_allowed", {"Allow": "GET, HEAD, POST, OPTIONS"})
+        if path == "/mcp" and scope["method"] in ("GET", "HEAD"):
+            accept = ",".join(v.decode("latin1").lower() for k, v in headers if k == b"accept")
+            if "text/event-stream" in accept and "application/json" not in accept and "text/html" not in accept and "*/*" not in accept:
+                return await error(405, "method_not_allowed", {"Allow": "GET, HEAD, POST, OPTIONS"})
+            card = server_card()
+            discovery = {
+                "name": card["serverInfo"]["name"],
+                "version": card["serverInfo"]["version"],
+                "protocolVersion": "2025-11-25",
+                "transport": "streamable-http",
+                "endpoint": ORIGIN + "/mcp",
+                "serverCard": ORIGIN + "/.well-known/mcp/server-card.json",
+                "docs": ORIGIN + "/ai/",
+                "readOnly": True,
+                "authentication": "none",
+                "tools": [tool["name"] for tool in card.get("tools", [])],
+            }
+            resp_headers = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Vary": "Accept, Origin"}
+            if origins:
+                resp_headers["Access-Control-Allow-Origin"] = origins[0]
+            await JSONResponse(discovery, status_code=200, headers=resp_headers)(scope, receive, send)
+            return
         if self.active >= 8:
             return await error(503, "busy", {"Retry-After": "1"})
         if scope["method"] == "OPTIONS":
-            methods = "POST, OPTIONS" if path == "/mcp" else "GET, HEAD, OPTIONS"
+            methods = "GET, HEAD, POST, OPTIONS" if path == "/mcp" else "GET, HEAD, OPTIONS"
             await JSONResponse({}, headers={"Access-Control-Allow-Origin": origins[0] if origins else ORIGIN,
                 "Vary": "Origin", "Access-Control-Allow-Methods": methods,
                 "Access-Control-Allow-Headers": "Content-Type, Accept, MCP-Protocol-Version",

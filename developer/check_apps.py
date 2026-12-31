@@ -52,8 +52,8 @@ def validate_generated_answers(source: Path, public: Path) -> dict:
                 failures.append(relative + "article_metadata_mismatch")
             if any(s["@type"] == "FAQPage" for s in graph) or not any(s["@type"] == "BreadcrumbList" for s in graph):
                 failures.append(relative + "structured_data_mismatch")
-            if raw.count('/assets/external-browser-v1.0.js') != 1 or raw.count('googletagmanager.com/gtag/js?id=G-V0RLGGS7FB') != 1:
-                failures.append(relative + "template_guard_or_analytics_missing")
+            if 'external-browser' in raw or raw.count('googletagmanager.com/gtag/js?id=G-V0RLGGS7FB') != 1:
+                failures.append(relative + "template_guard_or_analytics_invalid")
             for source_item in entry["sources"]:
                 if html.escape(source_item["url"], quote=True) not in raw or source_item["url"] not in markdown:
                     failures.append(relative + "approved_source_missing")

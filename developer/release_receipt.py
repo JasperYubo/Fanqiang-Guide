@@ -86,8 +86,8 @@ def write_receipt(surface: str, public: Path, receipt: dict, *, run_id=None, run
     receipt = {**receipt, "installer_sha256": installer_digest()}
     if surface == "origin":
         verify_origin_build(public, expected)
-        if hashlib.sha256((public / "server/install.sh").read_bytes()).hexdigest() != receipt["installer_sha256"]:
-            raise ValueError("Origin installer differs from the requested source")
+        if (public / "server/install.sh").exists():
+            raise ValueError("Origin must not host executable installer directly at server/install.sh")
         target = public / "data/site-release.json"
     elif surface == "pages":
         if not re.fullmatch(r"[1-9][0-9]*", str(run_id)) or not re.fullmatch(r"[1-9][0-9]*", str(run_attempt)):

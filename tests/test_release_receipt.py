@@ -91,7 +91,6 @@ class ReleaseReceiptTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, patch.object(receipt, "verify_checkout"), patch.object(receipt, "verify_origin_build"):
             public = Path(directory)
             (public / "server").mkdir()
-            (public / "server/install.sh").write_bytes((ROOT / "apps/server/install.sh").read_bytes())
             first = receipt.write_receipt("origin", public, self.identity)
             path = public / "data/site-release.json"
             first_raw = path.read_bytes()
@@ -102,7 +101,7 @@ class ReleaseReceiptTests(unittest.TestCase):
             self.assertEqual(path.with_suffix(".json.gz").read_bytes(), first_gzip)
             self.assertEqual(gzip.decompress(first_gzip), first_raw)
             (public / "server/install.sh").write_text("old installer")
-            with self.assertRaisesRegex(ValueError, "Origin installer differs"):
+            with self.assertRaisesRegex(ValueError, "must not host executable installer"):
                 receipt.write_receipt("origin", public, self.identity)
 
     def test_origin_build_must_match_inputs_contract_and_actual_files(self):

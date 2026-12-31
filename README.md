@@ -73,7 +73,7 @@
 2. **一键安装服务与助手**：SSH 登录全新的 **Debian 12 x64** VPS（80 / 443 端口可用），执行官方安装脚本：
 
 ```bash
-curl -fsSL https://fanqiang.guide/server/install.sh -o /tmp/huarun-install.sh && bash /tmp/huarun-install.sh
+curl -fsSLo huarun-install.sh https://raw.githubusercontent.com/JasperYubo/Fanqiang-Guide/main/apps/server/install.sh && bash huarun-install.sh
 ```
 
 3. **导入客户端并交给 AI 维护**：终端输出 VMess 连接信息后直接导入手机或电脑。后续遇到断连、证书或白名单问题，SSH 运行 `huarun chat` 用中文对话。内置 **PicoClaw** 助手每轮先查华润 MCP 文档与排障工程书，资料不足再调 DeepSeek 搜索，修复后自动复查服务与入站连通状态。

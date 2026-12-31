@@ -37,7 +37,7 @@ ssh root@203.0.113.10
 在刚连上的服务器里执行：
 
 ```bash
-curl -fsSLo huarun-install.sh https://fanqiang.guide/server/install.sh && bash huarun-install.sh
+curl -fsSLo huarun-install.sh https://raw.githubusercontent.com/JasperYubo/Fanqiang-Guide/main/apps/server/install.sh && bash huarun-install.sh
 ```
 
 如果系统提示找不到 `curl`，先安装下载工具，再执行上面的命令：
@@ -151,7 +151,7 @@ huarun egress use home
 旧版 1.0 / 1.1 没有自动更新程序，需要你 SSH 登录原来的 VPS，执行一次下面的命令；新安装已经默认开启，无需重复执行：
 
 ```bash
-curl -fsSLo huarun-install.sh https://fanqiang.guide/server/install.sh && bash huarun-install.sh --upgrade-assistant
+curl -fsSLo huarun-install.sh https://raw.githubusercontent.com/JasperYubo/Fanqiang-Guide/main/apps/server/install.sh && bash huarun-install.sh --upgrade-assistant
 ```
 
 这会更新内置助手和 `huarun` 管理命令，并启用 VPS 本机定时更新。保留原节点配置、连接信息、白名单、DeepSeek Key 和聊天记忆，不重装网络，也不重启 Xray 或 Nginx。
@@ -214,7 +214,7 @@ huarun fix
 - 安装提示：setup_server
 - 工程书资源：fanqiang://books/server
 - [服务器助手工程书](https://fanqiang.guide/ai/books/fanqiang-server-v1.4.1.ilang.md)
-- [安装脚本](https://fanqiang.guide/server/install.sh)
+- [安装脚本](https://github.com/JasperYubo/Fanqiang-Guide/blob/main/apps/server/install.sh)
 
 搜索和对话均使用你自己的 DeepSeek API Key，按官方实际用量计费。
 

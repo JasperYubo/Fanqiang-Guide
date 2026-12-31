@@ -73,12 +73,9 @@ class ServerPageTests(unittest.TestCase):
         (self.public / "ai/index.md").write_text("# AI entry\n")
         (self.public / "llms.txt").write_text("# Existing discovery\n")
 
-    def test_installer_is_exact_and_gzip_matches(self):
+    def test_installer_is_not_hosted_on_origin_and_markdown_matches(self):
         self.build()
-        for relative, expected in (("server/install.sh", self.installer),):
-            path = self.public / relative
-            self.assertEqual(path.read_bytes(), expected)
-            self.assertEqual(gzip.decompress(path.with_name(path.name + ".gz").read_bytes()), expected)
+        self.assertFalse((self.public / "server/install.sh").exists())
         self.assertTrue((self.public / CSS_PATH.lstrip("/")).is_file())
         markdown = (self.public / "server/index.md").read_text(encoding="utf-8")
         self.assertIn(INSTALL_COMMAND, markdown)

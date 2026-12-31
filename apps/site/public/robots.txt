@@ -1,33 +1,66 @@
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /agent-auth/
 
 User-agent: Google-Extended
-Content-Signal: search=yes, ai-input=yes, ai-train=no
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /agent-auth/
 
 User-agent: GPTBot
-Disallow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
+
+User-agent: OAI-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
+
+User-agent: ChatGPT-User
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
 
 User-agent: ClaudeBot
-Disallow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
+
+User-agent: Claude-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
+
+User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
 
 User-agent: Applebot-Extended
-Disallow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
 
 User-agent: Bytespider
-Disallow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
 
 User-agent: CCBot
-Disallow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
 
 User-agent: meta-externalagent
-Disallow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
 
 User-agent: Amazonbot
-Disallow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /agent-auth/
 
 Sitemap: https://fanqiang.guide/sitemap.xml
-Agentmap: https://fanqiang.guide/.well-known/ai-catalog.json

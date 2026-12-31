@@ -55,11 +55,11 @@ def build_server_page(public: Path, page, server_source: Path) -> None:
 ''' + code("ssh root@203.0.113.10") + r'''
 <!--/email_off-->
 <p>按提示完成 SSH 登录。看到服务器终端后，下面的安装命令都在这台 VPS 上运行。若你的服务器使用其他 SSH 端口，请按服务商提供的连接方式登录。</p><p class="server-note">本页不会连接你的服务器；SSH 密码、私钥和 {{PROVIDER}} Key 都在你自己的终端中使用。</p></div></section>
-<section class="server-step" id="install" aria-labelledby="install-title"><div class="server-step-number" aria-hidden="true">03</div><div><p class="eyebrow">安装服务器助手</p><h2 id="install-title">复制命令，跟着终端完成安装。</h2><p>确认已经以 root 登录{{OS_LABEL}}。命令从华润主站下载安装脚本，然后启动交互安装。</p>
+<section class="server-step" id="install" aria-labelledby="install-title"><div class="server-step-number" aria-hidden="true">03</div><div><p class="eyebrow">安装服务器助手</p><h2 id="install-title">复制命令，跟着终端完成安装。</h2><p>确认已经以 root 登录{{OS_LABEL}}。命令从 GitHub 官方仓库下载安装脚本，然后启动交互安装。</p>
 ''' + code(INSTALL_COMMAND) + r'''
 <ol class="server-checklist"><li>输入你的 {{PROVIDER}} API Key，安装器会先验证是否可用。</li><li>隐藏输入 Cloudflare 的 Full account and zone access 账户令牌，输入固定域名，自动识别并验证 Account ID 与 Zone ID。</li><li>安装器通过 DNS-01 配置有效 TLS、证书续期和动态 IP 同步。</li><li>等待安装完成，保存终端输出的 VMess 连接信息。</li></ol><p>安装内容包括固定域名、TLS、动态 IP 维护、代理服务，以及内置 {{RUNTIME}} AI 助手。当前安装版本为 {{RUNTIME}} v{{RUNTIME_VERSION}}，默认使用 {{PROVIDER}} 的 <code>{{MODEL}}</code> 模型。</p><details class="server-details"><summary>终端提示找不到 curl？</summary><p>先安装 curl 和证书，再重新执行上面的安装命令：</p>
 ''' + code("apt-get update && apt-get install -y curl ca-certificates") + r'''
-</details><p class="server-note">如果安装中途报错，先保留错误信息，检查提示对应的端口、域名或 Key。已有业务或旧配置的服务器，请先备份并确认兼容性。</p><a class="text-link" href="/server/install.sh">查看安装脚本 →</a></div></section>
+</details><p class="server-note">如果安装中途报错，先保留错误信息，检查提示对应的端口、域名或 Key。已有业务或旧配置的服务器，请先备份并确认兼容性。</p><a class="text-link" href="https://github.com/JasperYubo/Fanqiang-Guide/blob/main/apps/server/install.sh" target="_blank" rel="noopener noreferrer">在 GitHub 查看安装脚本 ↗</a></div></section>
 <section class="server-step" id="client" aria-labelledby="client-title"><div class="server-step-number" aria-hidden="true">04</div><div><p class="eyebrow">导入手机或电脑</p><h2 id="client-title">把连接信息，带到你的设备上。</h2><p>安装结束后复制 VMess 链接，在设备上的客户端选择“从剪贴板导入”或对应的导入功能。之后可随时在服务器查看：</p>
 ''' + code("huarun info") + r'''
 <div class="server-client-grid"><a href="/guides/client-downloads.html"><strong>Windows</strong><span>v2rayN · 查看下载入口 →</span></a><a href="/guides/client-downloads.html"><strong>Android</strong><span>v2rayNG · 查看下载入口 →</span></a><a href="/guides/shadowrocket-platforms.html"><strong>iPhone / iPad</strong><span>Shadowrocket · 查看使用指南 →</span></a><a href="/guides/client-downloads.html"><strong>macOS / Linux</strong><span>选择支持 VMess 的客户端 →</span></a></div><p>导入后启动客户端，实际打开要访问的网站验证。服务器服务正常与手机、电脑实际连通，需要分别检查。</p><p class="server-note">默认使用域名白名单：进入此通道的非白名单目标会被阻止。若要增加目标域名，可以在下一步让 AI 帮你检查和添加。</p></div></section>
@@ -120,7 +120,10 @@ def build_server_page(public: Path, page, server_source: Path) -> None:
     if re.search(r"\{\{[A-Z_]+\}\}", markdown):
         raise ValueError("Unexpanded server Markdown fact")
     write(public, "server/index.md", markdown)
-    write(public, "server/install.sh", (server_source / "install.sh").read_bytes())
+    retired_installer = public / "server/install.sh"
+    for candidate in (retired_installer, retired_installer.with_name("install.sh.gz")):
+        if candidate.exists():
+            candidate.unlink()
     write(public, "data/product-contract.json", json.dumps(public_contract(), ensure_ascii=False, indent=2) + "\n")
     asset = Path(__file__).resolve().parent / "content" / Path(CSS_PATH).name
     write(public, CSS_PATH.lstrip("/"), asset.read_bytes())

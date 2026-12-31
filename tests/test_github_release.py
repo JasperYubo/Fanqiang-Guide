@@ -83,7 +83,6 @@ class ReleaseTests(unittest.TestCase):
             r.ORIGIN + "data/site-release.json": r.encoded(origin),
             r.PAGES + "deployment.json": r.encoded(self.expected),
             r.ORIGIN + "data/product-contract.json": r.encoded(self.contract),
-            r.ORIGIN + "server/install.sh": self.installer,
             r.PAGES: self.index,
         }
         self.proof = r.verify_live(self.expected, self.contract, fetch=self.fetch, attempts=1)
@@ -195,7 +194,7 @@ class ReleaseTests(unittest.TestCase):
                 self.public[r.PAGES + "deployment.json"] = original
 
     def test_live_installer_index_and_contract_bytes_are_verified(self):
-        for url, raw, reason in [(r.ORIGIN + "server/install.sh", b'old', "installer"), (r.PAGES, b'old', "index"),
+        for url, raw, reason in [(r.PAGES, b'old', "index"),
                                  (r.ORIGIN + "data/product-contract.json", b'{}', "contract")]:
             with self.subTest(url=url):
                 original = self.public[url]
@@ -215,7 +214,7 @@ class ReleaseTests(unittest.TestCase):
         proof = r.verify_live(self.expected, self.contract, fetch=fetch, attempts=2, sleep=sleeps.append)
         self.assertEqual(proof["run_id"], "12345")
         self.assertEqual(sleeps, [5])
-        self.assertEqual(len(seen), 6)
+        self.assertEqual(len(seen), 5)
 
     def test_failed_public_verification_stops_after_limit(self):
         attempts = []

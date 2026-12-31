@@ -20,7 +20,7 @@ def main():
             archive.extractall(dest,filter='data')
     public=dest/'public'
     home=(public/'index.html').read_text()
-    for marker in ('id="chat-panel"','/assets/chat-v1.2.js','/assets/external-browser-v1.0.js','G-V0RLGGS7FB'):
+    for marker in ('id="chat-panel"','/assets/chat-v1.2.js','G-V0RLGGS7FB'):
         if marker not in home:raise ValueError('missing_static_contract')
     for p in dest.rglob('*'):p.chmod(0o755 if p.is_dir() else 0o644)
     next_link=LINK.with_name('current.cases-next')

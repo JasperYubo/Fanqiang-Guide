@@ -21,14 +21,17 @@ def verify_final_site(site: Path) -> None:
     for marker in (
         'id="guide-query-form"', 'id="chat-ask"', 'id="chat-panel"',
         'id="chat-flow-stage"', 'id="chat-artifact"',
-        'src="/assets/chat-v1.2.js"',
-        'src="/assets/external-browser-v1.0.js"', 'id="server-home"',
+        'src="/assets/chat-v1.2.js"', 'id="server-home"',
     ):
         if home.count(marker) != 1:
-            raise RuntimeError(f"Final site is missing its chat UI or browser guard: {marker}")
+            raise RuntimeError(f"Final site is missing its chat UI or server entry: {marker}")
+    if "external-browser" in home:
+        raise RuntimeError("Final site must not include UA-based external-browser overlays.")
+    for retired in ("assets/external-browser-v1.0.js", "assets/external-browser-v1.0.css", "server/install.sh"):
+        if (site / retired).exists():
+            raise RuntimeError(f"Retired asset must not be published on origin: {retired}")
     for relative in ("index.html", "sitemap.xml", "assets/chat-v1.2.js", "assets/chat-v1.2.css",
-                     "assets/external-browser-v1.0.js", "assets/external-browser-v1.0.css",
-                     "server/index.html", "server/index.md", "server/install.sh",
+                     "server/index.html", "server/index.md",
                      "assets/server-assistant-v1.0-2026-11-13.css"):
         file = site / relative
         if not file.is_file() or gzip.decompress(file.with_name(file.name + ".gz").read_bytes()) != file.read_bytes():
@@ -36,12 +39,10 @@ def verify_final_site(site: Path) -> None:
 
     server = (site / "server/index.html").read_text(encoding="utf-8")
     for marker in ('href="https://fanqiang.guide/server/"',
-                   'https://fanqiang.guide/server/install.sh', 'data-copy-code',
-                   'get_server_setup', 'setup_server', 'fanqiang://books/server'):
+                   'https://raw.githubusercontent.com/JasperYubo/Fanqiang-Guide/main/apps/server/install.sh',
+                   'data-copy-code', 'get_server_setup', 'setup_server', 'fanqiang://books/server'):
         if marker not in server:
             raise RuntimeError(f"Server installation page is incomplete: {marker}")
-    if (site / "server/install.sh").read_bytes() != (ROOT / "apps/server/install.sh").read_bytes():
-        raise RuntimeError("Published installer differs from the reviewed server installer.")
 
 def run(script: Path, *args: object) -> None:
     env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")

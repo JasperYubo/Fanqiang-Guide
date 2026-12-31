@@ -634,6 +634,56 @@ def finalize_seo_surface(public: Path, guides: list[dict]) -> None:
     sm_path.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n")
 
 
+def bundle_page_stylesheets(public: Path) -> dict:
+    """Merge sequential local /assets/*.css tags per HTML page into one hashed bundle."""
+    link_re = re.compile(r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\'](/assets/[^"\'?#]+\.css)(?:\?[^"\']*)?["\'])[^>]*>', re.I)
+    bundle_cache: dict[tuple[str, ...], str] = {}
+    bundled_pages = 0
+    for target in sorted(public.rglob("*.html")):
+        if target.name.startswith("google") and target.name.endswith(".html"):
+            continue
+        raw = target.read_text(encoding="utf-8")
+        matches = list(link_re.finditer(raw))
+        if len(matches) < 2:
+            continue
+        ordered_paths: list[str] = []
+        valid_matches = []
+        for m in matches:
+            rel = m.group(1).lstrip("/")
+            css_file = public / rel
+            if not css_file.is_file():
+                continue
+            valid_matches.append(m)
+            if rel not in ordered_paths:
+                ordered_paths.append(rel)
+        if len(valid_matches) < 2 or not ordered_paths:
+            continue
+        key = tuple(ordered_paths)
+        bundle_href = bundle_cache.get(key)
+        if bundle_href is None:
+            parts = []
+            for rel in ordered_paths:
+                parts.append((public / rel).read_text(encoding="utf-8").strip())
+            combined = ("\n".join(parts) + "\n").encode("utf-8")
+            digest = hashlib.sha256(combined).hexdigest()[:12]
+            bundle_rel = f"assets/bundle-{digest}.css"
+            (public / bundle_rel).write_bytes(combined)
+            (public / (bundle_rel + ".gz")).write_bytes(gzip.compress(combined, compresslevel=9, mtime=0))
+            bundle_href = "/" + bundle_rel
+            bundle_cache[key] = bundle_href
+        out = []
+        cursor = 0
+        for idx, m in enumerate(valid_matches):
+            out.append(raw[cursor:m.start()])
+            if idx == 0:
+                out.append(f'<link rel="stylesheet" href="{bundle_href}">')
+            cursor = m.end()
+        out.append(raw[cursor:])
+        target.write_text("".join(out), encoding="utf-8", newline="\n")
+        bundled_pages += 1
+    return {"bundles": len(bundle_cache), "pages": bundled_pages}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
@@ -650,13 +700,6 @@ def main():
     from server_assistant import build_server_page, add_server_discovery
     build_server_page(directory / "public", base["page"], directory.parent / "server")
     base["inject_ga4_into_final_html"]()
-    guard = runpy.run_path(str(directory.parent / "worker/frontend/patch_external_browser.py"))["INJECTION"]
-    for target in [*(directory / "public/answers").rglob("*.html"),
-                   *(directory / "public/research").rglob("*.html"),
-                   *(directory / "public/server").rglob("*.html")]:
-        content = target.read_text(encoding="utf-8")
-        if "external-browser-v1.0.js" not in content:
-            write(directory / "public", target.relative_to(directory / "public").as_posix(), content.replace("<head>", "<head>" + guard, 1))
     from reader_layout import apply_reader_layout
     apply_reader_layout(directory / "public", base["header"](), base["footer"]())
     add_server_discovery(directory / "public")
@@ -664,12 +707,13 @@ def main():
     from guide_research_links import add_ai_method_reports, load_report_index
     add_ai_method_reports(directory / "public", load_report_index(directory.parents[1] / "research/publications.json"))
     finalize_seo_surface(directory / "public", base["guides"])
+    bundle_page_stylesheets(directory / "public")
     manifest = {}
     for target in sorted((directory / "public").rglob("*")):
         if target.is_file() and target.suffix != ".gz":
             relative = target.relative_to(directory / "public").as_posix()
             manifest[relative] = hashlib.sha256(target.read_bytes()).hexdigest()
-            if target.suffix in (".html", ".md", ".json", ".txt", ".xml") or target.with_name(target.name + ".gz").exists():
+            if target.suffix in (".html", ".md", ".json", ".txt", ".xml", ".css") or target.with_name(target.name + ".gz").exists():
                 target.with_name(target.name + ".gz").write_bytes(gzip.compress(target.read_bytes(), mtime=0))
     (directory / "release-manifest-v1.4-2026-09-13.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False))
