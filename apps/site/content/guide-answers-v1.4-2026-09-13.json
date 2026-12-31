@@ -972,14 +972,19 @@
     },
     {
       "slug": "asus-merlin",
-      "title": "华硕梅林路由器翻墙与科学上网：AX86U、AX58U 固件及插件",
+      "title": "Asuswrt-Merlin 华硕梅林路由器指南：固件分支、fancyss 与 MerlinClash 选型",
       "short_title": "华硕梅林路由器翻墙：固件与插件",
-      "summary": "先确认完整型号与硬件修订，再区分原版 Merlin、GNUton 构建和带软件中心的改版环境。固件支持与 fancyss、MerlinClash 插件适配是两次不同的核对。",
+      "summary": "围绕 Asuswrt-Merlin 原版、GNUton 扩展分支与 KoolCenter 官改/梅改环境，按完整型号修订（V1、V2、PRO）核对 58 款支持状态、软件中心前提，以及 fancyss（full/lite）与 MerlinClash 平台包选型。",
       "keywords": [
+        "asuswrt-merlin",
+        "asuswrt merlin",
+        "merlin asus",
         "梅林固件下载",
         "梅林固件",
+        "梅林clash",
         "merlinclash",
         "fancyss",
+        "gnuton",
         "ax86u pro 梅林",
         "ax58u 梅林",
         "ac68u 梅林",
@@ -1026,7 +1031,39 @@
               "label": "MerlinClash 项目说明",
               "url": "https://github.com/rts600/MerlinClash/blob/main/README.md"
             }
-          ]
+          ],
+          "table": {
+            "columns": [
+              "固件分支",
+              "维护仓库与定位",
+              "典型覆盖机型示例",
+              "软件中心与插件前提",
+              "刷前核对重点"
+            ],
+            "rows": [
+              [
+                "Asuswrt-Merlin 原版",
+                "RMerl/asuswrt-merlin.ng，主线稳定与脚本生态",
+                "RT-AX86U / PRO、RT-AX88U / PRO、GT-AX6000、RT-BE88U、RT-AX58U V1",
+                "不含国内软件中心，需核对 KoolCenter 梅改适配或改用 Entware/amtm",
+                "核对官方 Supported Devices 表，确认型号未被列入 No longer supported"
+              ],
+              [
+                "GNUton 官方扩展分支",
+                "gnuton/asuswrt-merlin.ng，补充原版未覆盖机型",
+                "RT-AX58U V2、TUF-AX3000 V1/V2、RT-AX82U V1/V2、DSL-AX82U、GT-BE98",
+                "同样以原版体系为主，插件环境需分别确认目标设备是否带软件中心",
+                "核对 V1/V2 硬件修订与 3004/3006 分支，勿与原版镜像混刷"
+              ],
+              [
+                "KoolCenter 官改 / 梅改",
+                "带 KoolCenter 软件中心的华硕改版环境",
+                "覆盖多款 hnd / hnd_v8 / mtk / qca 机型（以官方发布目录为准）",
+                "内置软件中心，是安装 fancyss 与 MerlinClash 离线包的前提环境",
+                "核对固件版本与对应平台架构（armv7l / aarch64）及闪存剩余空间"
+              ]
+            ]
+          }
         },
         {
           "heading": "AX58U V1、V2 与 AC68U 的实际区别",
@@ -1072,7 +1109,46 @@
               "label": "Asuswrt-Merlin 官方支持设备表",
               "url": "https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices"
             }
-          ]
+          ],
+          "table": {
+            "columns": [
+              "包型 / 插件",
+              "固件 ABI 与内核系列",
+              "代表机型或定位",
+              "协议与功能差异",
+              "选包与避坑要点"
+            ],
+            "rows": [
+              [
+                "fancyss hnd / hnd_v8",
+                "armv7l 或 aarch64 · Linux 4.1 / 4.19",
+                "RT-AX86U / PRO、GT-AX6000、RT-AX88U 等主流博通 HND 机型",
+                "full 含 naiveproxy、tuic；lite 涵盖 ss/ssr/vmess/vless/trojan/hysteria2/xray-json",
+                "64 位列表机型优先核对 hnd_v8，闪存紧张再考虑 lite 版"
+              ],
+              [
+                "fancyss mtk / qca / ipq",
+                "mtk/ipq64 为 aarch64（5.4）；qca/ipq32 为 armv7l（4.4/5.4）",
+                "TX-AX6000、TUF-AX4200Q、RT-AX57_Go、ZenWiFi_BD4、TUF_6500",
+                "同属 fancyss 3.x 体系，按平台单独编译离线包",
+                "qca 虽为多核处理器但固件用户态为 32 位，切勿只看 CPU 位数盲选"
+              ],
+              [
+                "fancyss arm",
+                "armv7l · Linux 2.6",
+                "老款 BCM4708 架构机型（如 R6300V2 等历史设备）",
+                "老内核与小闪存限制多，通常优先核对 lite 版体积",
+                "确认机型仍受目标改版固件支持，升级前先备份 JFFS 与配置"
+              ],
+              [
+                "MerlinClash（MCNext / MCLite）",
+                "按官方项目说明区分机型平台与内存档位",
+                "偏好 Clash / Mihomo 规则组分流体系的官改或梅改用户",
+                "以 Mihomo 内核与 Clash 订阅规则管理为核心，MCNext 与 MCLite 分档",
+                "与 fancyss 维护来源完全独立，不要混装或套用另一插件的机型表"
+              ]
+            ]
+          }
         }
       ],
       "faq": [
@@ -1139,6 +1215,44 @@
               "url": "https://github.com/rts600/MerlinClash/blob/main/README.md"
             }
           ]
+        },
+        {
+          "question": "Asuswrt-Merlin 原版和 GNUton 分支有什么区别，RT-AX58U V2 该选哪个？",
+          "answer": "Asuswrt-Merlin 原版由 RMerl 维护，列表明确写明支持 RT-AX58U V1 与 RT-AX3000 V1；GNUton 是官方认可的扩展分支，用来覆盖原版未包含的机型，其中明确列出了 RT-AX58U V2、TUF-AX3000 V2 与 RT-AX82U V2。选购或刷机前应先看机身铭牌确认 V1 还是 V2，再按对应分支核对固件。",
+          "sources": [
+            {
+              "label": "Asuswrt-Merlin 官方支持设备表",
+              "url": "https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices"
+            },
+            {
+              "label": "GNUton 构建与支持设备",
+              "url": "https://github.com/gnuton/asuswrt-merlin.ng"
+            }
+          ]
+        },
+        {
+          "question": "fancyss 的 full 和 lite 版怎么选，hnd 与 hnd_v8 平台包有什么区别？",
+          "answer": "根据 fancyss 官方 README，full 与 lite 共同涵盖 shadowsocks、ssr、vmess、vless、trojan、hysteria2 与 xray-json，而 full 版额外包含 naiveproxy 与 tuic，体积更大。平台包方面，hnd_v8 面向列表中的 64 位 aarch64 机型，hnd 对应 32 位用户态环境；闪存充裕且需全协议选 full，小闪存或仅用常见协议选 lite。",
+          "sources": [
+            {
+              "label": "fancyss 固件环境与平台包说明",
+              "url": "https://github.com/hq450/fancyss"
+            }
+          ]
+        },
+        {
+          "question": "华硕梅林安装 MerlinClash（MCNext / MCLite）与 fancyss 该怎么对比选择？",
+          "answer": "两者均依赖带软件中心的华硕官改或梅改固件，但核心工作流不同：fancyss 偏向单节点与多内核（Xray/sing-box 等）直观表单管理，并清晰划分 7 类平台离线包；MerlinClash 基于 Mihomo（Clash Meta）内核，适合长期维护 Clash YAML 订阅与复杂规则组分流的用户。实际选择前只需二选一，避免在同一路由器并存冲突。",
+          "sources": [
+            {
+              "label": "fancyss 固件环境与平台包说明",
+              "url": "https://github.com/hq450/fancyss"
+            },
+            {
+              "label": "MerlinClash 项目说明",
+              "url": "https://github.com/rts600/MerlinClash/blob/main/README.md"
+            }
+          ]
         }
       ],
       "engineering": {
@@ -1178,7 +1292,8 @@
             "url": "https://github.com/rts600/MerlinClash/blob/main/README.md"
           }
         ]
-      }
+      },
+      "updated_at": "2026-12-31"
     },
     {
       "slug": "v2rayn-guide",

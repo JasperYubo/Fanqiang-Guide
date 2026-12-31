@@ -47,6 +47,8 @@ class Page(HTMLParser):
                 self.assets.append(d["href"])
         if tag == "a":
             self.anchors.append(d.get("href", ""))
+            self._a_href = d.get("href", "")
+            self._a_buf = []
         if tag in ("img", "script") and "src" in d:
             self.assets.append(d["src"])
         if tag in ("title", "h1") or (tag == "script" and d.get("type") == "application/ld+json"):
@@ -56,8 +58,15 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.current:
             self.buffer.append(data)
+        if getattr(self, "_a_href", None) is not None:
+            self._a_buf.append(data)
 
     def handle_endtag(self, tag):
+        if tag == "a" and getattr(self, "_a_href", None) is not None:
+            if not hasattr(self, "anchor_texts"):
+                self.anchor_texts = []
+            self.anchor_texts.append((self._a_href, " ".join("".join(self._a_buf).split())))
+            self._a_href, self._a_buf = None, []
         if self.current == tag:
             value = "".join(self.buffer).strip()
             if tag == "title":
@@ -164,7 +173,7 @@ def validate_one_html(html_file: Path) -> dict:
     require(set(data.get("relatedLink", [])) <= resolved_anchors, f"{rel}: Structured relatedLink missing from page anchors")
     require(data.get("image", {}).get("url") == image, f"{rel}: Structured image differs from share image")
     require(any(x.get("rel") == "sitemap" for x in p.links), f"{rel}: Missing rel=sitemap link")
-    return {"rel": rel, "canonical": expected_can, "title": p.title, "description": desc, "links": len(p.anchors), "share_image": dimensions, "favicon": [iw, ih], "jsonld": data["@type"]}
+    return {"rel": rel, "canonical": expected_can, "title": p.title, "description": desc, "links": len(p.anchors), "anchor_texts": getattr(p, "anchor_texts", []), "share_image": dimensions, "favicon": [iw, ih], "jsonld": data["@type"]}
 
 
 def main():
@@ -176,14 +185,18 @@ def main():
     require("noindex" in p404.meta.get("robots", "").lower() and len(p404.headings) == 1, "404.html must carry noindex and one H1")
     llms_file = PUBLIC / "llms.txt"
     require(llms_file.is_file() and llms_file.read_text(encoding="utf-8").startswith("# Fanqiang Guide"), "Missing or invalid Pages llms.txt")
+    require(not (PUBLIC / "guides").exists(), "GitHub Pages must not duplicate main-site /guides/ pages")
     html_files = [f for f in sorted(PUBLIC.rglob("*.html")) if f.relative_to(PUBLIC).as_posix() != "404.html"]
-    require(len(html_files) >= 40, f"Expected full multi-page Pages hub, found {len(html_files)} HTML files")
+    require(10 <= len(html_files) <= 20, f"Expected focused zero-duplication Pages hub (10..20 pages), found {len(html_files)} HTML files")
 
     results = [validate_one_html(f) for f in html_files]
     titles = [r["title"] for r in results]
     descs = [r["description"] for r in results]
     require(len(titles) == len(set(titles)), f"Duplicate <title> across Pages hub: {[k for k, v in Counter(titles).items() if v > 1]}")
     require(len(descs) == len(set(descs)), f"Duplicate <meta description> across Pages hub: {[k for k, v in Counter(descs).items() if v > 1]}")
+    main_anchors = Counter(txt for r in results for href, txt in r.get("anchor_texts", []) if href.startswith("https://fanqiang.guide") and txt)
+    spammed = [(k, v) for k, v in main_anchors.items() if v > 15]
+    require(not spammed, f"Over-repeated anchor text to fanqiang.guide: {spammed}")
 
     sitemap = ET.parse(PUBLIC / "sitemap.xml").getroot()
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}

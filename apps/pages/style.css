@@ -224,4 +224,5 @@ h1 span{color:#225ed8;background:linear-gradient(100deg,#0072df 10%,#5152d6 65%,
 #field-guides details{border-bottom:1px solid #e2e2e7;padding:18px 0}
 #field-guides summary{cursor:pointer;font-size:18px;font-weight:600}
 #field-guides details p,#field-guides details li{font-size:14.5px;line-height:1.8;color:#424245;margin-top:10px}
+.sub-card .related-links{justify-content:flex-start;margin-top:12px;gap:10px 22px}
 @media(max-width:960px){.sub-layout{grid-template-columns:1fr}.sub-aside{position:static}.kv-grid,.topic-directory-grid,.leak-grid,.catalog-cards{grid-template-columns:1fr}}

@@ -55,7 +55,9 @@ def book_cards(books: list[dict]) -> str:
 
 def field_guide_cards(product):
     """Keep all source links and checks readable in the standalone Pages entry."""
-    escape = html.escape
+    def clean(val):
+        return str(val).replace("「", "“").replace("」", "”").replace("！", "。").replace("——", "，")
+    escape = lambda val, quote=False: html.escape(clean(val), quote=quote)
     def ext_attr(u):
         if not u.startswith(("https://", "http://")) or u.startswith(product["pages_url"]):
             return ""
@@ -71,17 +73,16 @@ def field_guide_cards(product):
             parts = ["<h3>" + escape(section["heading"]) + "</h3>"]
             parts.extend("<p>" + escape(p) + "</p>" for p in section["paragraphs"])
             if "table" in section:
-                parts.append(provider().render_checklist(section["table"]))
+                parts.append(clean(provider().render_checklist(section["table"])))
             if section.get("bullets"):
                 parts.append("<ul>" + "".join("<li>" + escape(b) + "</li>" for b in section["bullets"]) + "</ul>")
             parts.append("<p>" + " · ".join('<a href="' + escape(s["url"], quote=True) + '"' + ext_attr(s["url"]) + '>' +
                          escape(s["label"]) + '</a>' for s in section["sources"]) + "</p>")
             sections.extend(parts)
         url = product["site_url"] + "guides/" + guide["slug"] + ".html"
-        local_url = "./guides/" + guide["slug"] + ".html"
         cards.append('<details id="' + escape(guide["slug"]) + '"><summary>' + escape(guide["short_title"]) +
                      '</summary><p>' + escape(guide["summary"]) + '</p>' + "".join(sections) +
-                     '<p><a href="' + escape(local_url, quote=True) + '">打开本站独立速查页 →</a> · <a href="' + escape(url, quote=True) + '">打开华润主站完整版 ↗</a></p></details>')
+                     '<p><a href="' + escape(url, quote=True) + '">阅读《' + escape(guide["short_title"]) + '》完整指南 ↗</a></p></details>')
     return "\n".join(cards)
 
 
@@ -203,8 +204,13 @@ def main():
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
     expected = render(TEMPLATE.read_text(encoding="utf-8"))
-    data_files = {"field-guides.json": ROOT / "apps/lookup/runtime/field-guides.json",
-                  "library.json": ROOT / "apps/site/public/data/library.json"}
+    data_files = {
+        "field-guides.json": ROOT / "apps/lookup/runtime/field-guides.json",
+        "library.json": ROOT / "apps/site/public/data/library.json",
+        "merlin-models.json": ROOT / "apps/site/public/data/merlin-models.json",
+        "router-compatibility.json": ROOT / "data/router-compatibility.json",
+        "source-freshness.json": ROOT / "data/source-freshness.json",
+    }
     for name, source in data_files.items():
         target = OUTPUT.parent / "data" / name
         if args.write:

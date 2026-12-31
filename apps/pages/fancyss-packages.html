@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0RLGGS7FB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V0RLGGS7FB');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fancyss 路由器架构映射、7 平台 ABI 与离线包哈希表（56 款）｜Fanqiang Guide</title>
+  <meta name="description" content="基于上游发布清单整理 56 款华硕与官改路由器对应的 fancyss 3.5.30 平台包（arm、hnd、hnd_v8、qca、mtk、ipq32、ipq64）、full/lite 协议边界与 14 个离线包 SHA-256。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="google-site-verification" content="0LlX6dbNInuEYaZql-iJcaSGNzM01ff6TfBkJbING8c">
+  <link rel="canonical" href="https://jasperyubo.github.io/Fanqiang-Guide/fancyss-packages.html">
+  <link rel="icon" type="image/png" sizes="96x96" href="./favicon.png">
+  <link rel="stylesheet" href="./style.css?v=d31ae03cd3e4">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml">
+  <script src="./script.js?v=f14a0f444372" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fanqiang Guide">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="fancyss 路由器架构映射、7 平台 ABI 与离线包哈希表（56 款）｜Fanqiang Guide">
+  <meta property="og:description" content="基于上游发布清单整理 56 款华硕与官改路由器对应的 fancyss 3.5.30 平台包（arm、hnd、hnd_v8、qca、mtk、ipq32、ipq64）、full/lite 协议边界与 14 个离线包 SHA-256。">
+  <meta property="og:url" content="https://jasperyubo.github.io/Fanqiang-Guide/fancyss-packages.html">
+  <meta property="og:image" content="https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fanqiang Guide 华润开源工具目录、梅林与 fancyss 硬件兼容矩阵、每日活性监控与 Zenodo DOI 开放数据">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fancyss 路由器架构映射、7 平台 ABI 与离线包哈希表（56 款）｜Fanqiang Guide">
+  <meta name="twitter:description" content="基于上游发布清单整理 56 款华硕与官改路由器对应的 fancyss 3.5.30 平台包（arm、hnd、hnd_v8、qca、mtk、ipq32、ipq64）、full/lite 协议边界与 14 个离线包 SHA-256。">
+  <meta name="twitter:image" content="https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png">
+  <meta name="twitter:image:alt" content="Fanqiang Guide 华润开源工具目录、梅林与 fancyss 硬件兼容矩阵、每日活性监控与 Zenodo DOI 开放数据">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://jasperyubo.github.io/Fanqiang-Guide/fancyss-packages.html#webpage",
+  "url": "https://jasperyubo.github.io/Fanqiang-Guide/fancyss-packages.html",
+  "name": "fancyss 路由器架构映射、7 平台 ABI 与离线包哈希表（56 款）｜Fanqiang Guide",
+  "description": "基于上游发布清单整理 56 款华硕与官改路由器对应的 fancyss 3.5.30 平台包（arm、hnd、hnd_v8、qca、mtk、ipq32、ipq64）、full/lite 协议边界与 14 个离线包 SHA-256。",
+  "inLanguage": "zh-CN",
+  "relatedLink": [
+    "https://fanqiang.guide/guides/asus-merlin.html",
+    "https://fanqiang.guide/answers/entity/fancyss/",
+    "https://fanqiang.guide/research/router-package-matching/"
+  ],
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png",
+    "width": 1200,
+    "height": 630
+  },
+  "mainEntity": {
+    "@type": "Dataset",
+    "name": "fancyss 3.5.30 Router Architecture and Package Hash Matrix (56 Models)",
+    "description": "基于上游发布清单整理 56 款华硕与官改路由器对应的 fancyss 3.5.30 平台包（arm、hnd、hnd_v8、qca、mtk、ipq32、ipq64）、full/lite 协议边界与 14 个离线包 SHA-256。",
+    "url": "https://jasperyubo.github.io/Fanqiang-Guide/fancyss-packages.html",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://jasperyubo.github.io/Fanqiang-Guide/data/router-compatibility.json"
+      }
+    ]
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Fanqiang Guide 开放数据与兼容矩阵首页">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M11 25V11h15M11 18h11" fill="none" stroke="white" stroke-width="3" stroke-linecap="square"/></svg>
+        <span>Fanqiang Guide<small>开放数据与硬件兼容库</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="./merlin-routers.html">梅林型号表</a>
+        <a href="./fancyss-packages.html">fancyss 包型</a>
+        <a href="./tools-catalog.html">314 工具库</a>
+        <a href="./client-releases.html">客户端发行</a>
+        <a href="./source-freshness.html">活性监控</a>
+        <a href="./research-dois.html">11 项 DOI</a>
+        <a class="main-site-link" href="https://fanqiang.guide/" target="_blank" rel="noopener">访问主站指南 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="sub-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="面包屑">
+          <a href="./">开放数据门户</a><span aria-hidden="true">/</span><span>fancyss 56 款路由器架构与离线包矩阵</span>
+        </nav>
+        <p class="eyebrow">FANCYSS 3.5.30 PACKAGE MATRIX · CHECKED 2026-11-03</p>
+        <h1>fancyss 路由器架构映射、7 大平台包与 SHA-256 核对矩阵（56 款）</h1>
+        <p class="sub-lead">逐行对应上游 fancyss 发布表与安装脚本校验逻辑，区分 arm、hnd、hnd_v8、qca、mtk、ipq32 与 ipq64 架构边界。共同支持协议：shadowsocks、ssr、vmess、vless、trojan、hysteria2、xray-json；仅 full 版包含：naiveproxy、tuic。</p>
+        <div class="sub-actions">
+          <a class="button button-primary" href="./data/router-compatibility.json">下载完整兼容证据 JSON</a>
+          <a class="button button-soft" href="./merlin-routers.html">查 58 款梅林与 GNUton 支持表 →</a>
+          <a class="button button-soft" href="./router-firmware-matrix.html">查 90 条固件分支归档 →</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap" style="padding-block:40px 88px;display:flex;flex-direction:column;gap:28px">
+      <div class="sub-card">
+        <h2 style="font-size:18px;margin-bottom:10px">配套选型教程与官方问答入口</h2>
+        <div class="related-links">
+          <a href="https://fanqiang.guide/guides/asus-merlin.html" target="_blank" rel="noopener">Asuswrt-Merlin 华硕梅林固件与 fancyss 选型全教程 ↗</a>
+          <a href="https://fanqiang.guide/answers/entity/fancyss/" target="_blank" rel="noopener">fancyss 安装前提与常见问题（4 条核对）↗</a>
+          <a href="https://fanqiang.guide/answers/entity/merlinclash/" target="_blank" rel="noopener">MerlinClash（MCNext / MCLite）说明与边界 ↗</a>
+          <a href="https://fanqiang.guide/research/router-package-matching/" target="_blank" rel="noopener">基于来源约束的梅林插件包匹配方法（DOI 论文）↗</a>
+        </div>
+      </div>
+
+      <section class="sub-card" id="platform-abi">
+        <h2>01 / 7 大平台包 ABI 与内核系列对照</h2>
+        <p>选择 fancyss 离线安装包时不能只看 CPU 位数，需同时核对固件实际用户态 ABI 与 Linux 内核主版本（例如 qca 虽为多核硬件但固件使用 32 位 armv7l 用户态）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">平台包代号</th><th scope="col">固件 ABI 架构</th><th scope="col">Linux 内核系列</th><th scope="col">选包核对边界</th></tr></thead>
+            <tbody><tr><td><strong>arm</strong></td><td>armv7l</td><td>Linux 2.6</td><td>按设备 README 与安装脚本双重校验</td></tr><tr><td><strong>hnd</strong></td><td>armv7l / aarch64</td><td>Linux 4.1 / 4.19</td><td>The installer permits 32-bit hnd on aarch64 with a warning; the model README prefers hnd_v8 for its listed 64-bit models.</td></tr><tr><td><strong>hnd_v8</strong></td><td>aarch64</td><td>Linux 4.1 / 4.19</td><td>按设备 README 与安装脚本双重校验</td></tr><tr><td><strong>qca</strong></td><td>armv7l</td><td>Linux 4.4</td><td>README documents the actual 32-bit firmware ABI; CPU bitness is not sufficient.</td></tr><tr><td><strong>mtk</strong></td><td>aarch64</td><td>Linux 5.4</td><td>安装脚本明确列机型：TX-AX6000、TUF-AX4200Q、RT-AX57_Go、GS7、ZenWiFi_BT8P、GS7_Air、GS-BE7200X</td></tr><tr><td><strong>ipq32</strong></td><td>armv7l</td><td>Linux 5.4</td><td>安装脚本明确列机型：ZenWiFi_BD4</td></tr><tr><td><strong>ipq64</strong></td><td>aarch64</td><td>Linux 5.4</td><td>安装脚本明确列机型：TUF_6500</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sub-card" id="model-matrix">
+        <h2>02 / 56 款路由器型号与 fancyss 平台包实时检索</h2>
+        <div class="filter-bar" data-pages-filter role="search" aria-label="检索 fancyss 适配机型">
+          <input type="search" data-q placeholder="输入型号或芯片，例如 RT-AX86U、GT-AX6000、TUF-AX3000、TX-AX6000、BCM4908..." aria-label="搜索机型或芯片">
+          <select data-col="platform" aria-label="按平台包筛选"><option value="">全部 7 类平台包</option><option value="arm">arm</option><option value="hnd">hnd</option><option value="hnd_v8">hnd_v8</option><option value="ipq32">ipq32</option><option value="ipq64">ipq64</option><option value="mtk">mtk</option><option value="qca">qca</option></select>
+        </div>
+        <p id="filter-count" style="font-size:14px;font-weight:600;margin-bottom:16px" role="status" aria-live="polite">当前匹配 56 / 56 条记录</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">路由器型号与固件环境</th><th scope="col">主控芯片</th><th scope="col">架构与内核</th><th scope="col">对应平台包</th><th scope="col">上游依据</th></tr></thead>
+            <tbody><tr data-filter-item data-platform="arm" data-search="R6300V2 BCM4708 arm armv7 KoolCenter 梅改"><td><strong>R6300V2</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4708</td><td>armv7 · Linux 2.6.36.4</td><td><span class="cat-badge">arm</span></td><td>README 第 31 行</td></tr><tr data-filter-item data-platform="arm" data-search="RT-AC68U BCM4708 arm armv7 KoolCenter 梅改"><td><strong>RT-AC68U</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4708</td><td>armv7 · Linux 2.6.36.4</td><td><span class="cat-badge">arm</span></td><td>README 第 32 行</td></tr><tr data-filter-item data-platform="arm" data-search="RT-AC88U BCM4709 arm armv7 KoolCenter 梅改"><td><strong>RT-AC88U</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4709</td><td>armv7 · Linux 2.6.36.4</td><td><span class="cat-badge">arm</span></td><td>README 第 33 行</td></tr><tr data-filter-item data-platform="arm" data-search="RT-AC3100 BCM4709 arm armv7 KoolCenter 梅改"><td><strong>RT-AC3100</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4709</td><td>armv7 · Linux 2.6.36.4</td><td><span class="cat-badge">arm</span></td><td>README 第 34 行</td></tr><tr data-filter-item data-platform="arm" data-search="RT-AC5300 BCM4709 arm armv7 KoolCenter 梅改"><td><strong>RT-AC5300</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4709</td><td>armv7 · Linux 2.6.36.4</td><td><span class="cat-badge">arm</span></td><td>README 第 35 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AC86U BCM4906 hnd_v8 armv8 KoolCenter 梅改"><td><strong>RT-AC86U</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4906</td><td>armv8 · Linux 4.1.27</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 36 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AC86U BCM4906 hnd_v8 armv8 KoolCenter 官改"><td><strong>RT-AC86U</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4906</td><td>armv8 · Linux 4.1.27</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 37 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-AC2900 BCM4906 hnd_v8 armv8 KoolCenter 梅改"><td><strong>GT-AC2900</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4906</td><td>armv8 · Linux 4.1.27</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 38 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-AC2900 BCM4906 hnd_v8 armv8 KoolCenter 官改"><td><strong>GT-AC2900</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4906</td><td>armv8 · Linux 4.1.27</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 39 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-AC5300 BCM4908 hnd_v8 armv8 KoolCenter 官改"><td><strong>GT-AC5300</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4908</td><td>armv8 · Linux 4.1.27</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 40 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AX88U BCM4908 hnd_v8 armv8 KoolCenter 梅改"><td><strong>RT-AX88U</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4908</td><td>armv8 · Linux 4.1.51</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 41 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AX88U BCM4908 hnd_v8 armv8 KoolCenter 官改"><td><strong>RT-AX88U</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4908</td><td>armv8 · Linux 4.1.51</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 42 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RAX80 BCM4908 hnd_v8 armv8 KoolCenter 梅改"><td><strong>RAX80</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4908</td><td>armv8 · Linux 4.1.51</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 43 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-AX11000 BCM4908 hnd_v8 armv8 KoolCenter 官改"><td><strong>GT-AX11000</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4908</td><td>armv8 · Linux 4.1.51</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 44 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-AX11000 BCM4908 hnd_v8 armv8 KoolCenter 梅改"><td><strong>GT-AX11000</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4908</td><td>armv8 · Linux 4.1.51</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 45 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AX92U BCM4906 hnd_v8 armv8 KoolCenter 官改"><td><strong>RT-AX92U</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4906</td><td>armv8 · Linux 4.1.51</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 46 行</td></tr><tr data-filter-item data-platform="hnd" data-search="TUF-AX3000 BCM6750 hnd armv7 KoolCenter 官改"><td><strong>TUF-AX3000</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM6750</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 47 行</td></tr><tr data-filter-item data-platform="hnd" data-search="TUF-AX5400 BCM6750 hnd armv7 KoolCenter 梅改"><td><strong>TUF-AX5400</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM6750</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 48 行</td></tr><tr data-filter-item data-platform="hnd" data-search="TUF-AX5400 BCM6750 hnd armv7 KoolCenter 官改"><td><strong>TUF-AX5400</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM6750</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 49 行</td></tr><tr data-filter-item data-platform="hnd" data-search="RT-AX58U BCM6750 hnd armv7 KoolCenter 梅改"><td><strong>RT-AX58U</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM6750</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 50 行</td></tr><tr data-filter-item data-platform="hnd" data-search="RAX50 BCM6750 hnd armv7 KoolCenter 梅改"><td><strong>RAX50</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM6750</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 51 行</td></tr><tr data-filter-item data-platform="hnd" data-search="RT-AX82U BCM6750 hnd armv7 KoolCenter 官改"><td><strong>RT-AX82U</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM6750</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 52 行</td></tr><tr data-filter-item data-platform="hnd" data-search="RT-AX82U BCM6750 hnd armv7 KoolCenter 梅改"><td><strong>RT-AX82U</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM6750</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 53 行</td></tr><tr data-filter-item data-platform="hnd" data-search="ZenWiFi_XT8 BCM6755 hnd armv7 KoolCenter 官改"><td><strong>ZenWiFi_XT8</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM6755</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 54 行</td></tr><tr data-filter-item data-platform="hnd" data-search="ZenWiFi_XT8 BCM6755 hnd armv7 KoolCenter 梅改"><td><strong>ZenWiFi_XT8</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM6755</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 55 行</td></tr><tr data-filter-item data-platform="hnd" data-search="ZenWiFi_XD4 BCM6755 hnd armv7 KoolCenter 官改"><td><strong>ZenWiFi_XD4</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM6755</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 56 行</td></tr><tr data-filter-item data-platform="hnd" data-search="RT-AX56U_V2 BCM6755 hnd armv7 KoolCenter 官改"><td><strong>RT-AX56U_V2</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM6755</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 57 行</td></tr><tr data-filter-item data-platform="hnd" data-search="RT-AX1800 BCM6755 hnd armv7 KoolCenter 梅改"><td><strong>RT-AX1800</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM6755</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 58 行</td></tr><tr data-filter-item data-platform="hnd" data-search="RT-AX56U BCM6755 hnd armv7 KoolCenter 梅改"><td><strong>RT-AX56U</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM6755</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 59 行</td></tr><tr data-filter-item data-platform="hnd" data-search="RAX70 BCM6755 hnd armv7 KoolCenter 梅改"><td><strong>RAX70</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM6755</td><td>armv7 · Linux 4.1.52</td><td><span class="cat-badge">hnd</span></td><td>README 第 60 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AX68U BCM4906 hnd_v8 armv8 KoolCenter 官改"><td><strong>RT-AX68U</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4906</td><td>armv8 · Linux 4.1.52</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 61 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AX68U BCM4906 hnd_v8 armv8 KoolCenter 梅改"><td><strong>RT-AX68U</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4906</td><td>armv8 · Linux 4.1.52</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 62 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AX86U BCM4908 hnd_v8 armv8 KoolCenter 官改"><td><strong>RT-AX86U</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4908</td><td>armv8 · Linux 4.1.52</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 63 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AX86U BCM4908 hnd_v8 armv8 KoolCenter 梅改"><td><strong>RT-AX86U</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4908</td><td>armv8 · Linux 4.1.52</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 64 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-AXE11000 BCM4908 hnd_v8 armv8 KoolCenter 梅改"><td><strong>GT-AXE11000</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4908</td><td>armv8 · Linux 4.1.52</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 65 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-AX6000 BCM4912 hnd_v8 armv8 KoolCenter 官改"><td><strong>GT-AX6000</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4912</td><td>armv8 · Linux 4.19.183</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 66 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-AX6000 BCM4912 hnd_v8 armv8 KoolCenter 梅改"><td><strong>GT-AX6000</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4912</td><td>armv8 · Linux 4.19.183</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 67 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="ZenWiFi_Pro_XT12 BCM4912 hnd_v8 armv8 KoolCenter 官改"><td><strong>ZenWiFi_Pro_XT12</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4912</td><td>armv8 · Linux 4.19.183</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 68 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="ZenWiFi_Pro_XT12 BCM4912 hnd_v8 armv8 KoolCenter 梅改"><td><strong>ZenWiFi_Pro_XT12</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4912</td><td>armv8 · Linux 4.19.183</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 69 行</td></tr><tr data-filter-item data-platform="hnd" data-search="TUF-AX3000_V2 BCM6756 hnd armv7 KoolCenter 官改"><td><strong>TUF-AX3000_V2</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM6756</td><td>armv7 · Linux 4.19.183</td><td><span class="cat-badge">hnd</span></td><td>README 第 70 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AX86U PRO BCM4912 hnd_v8 armv8 KoolCenter 官改"><td><strong>RT-AX86U PRO</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4912</td><td>armv8 · Linux 4.19.183</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 71 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-AX86U PRO BCM4912 hnd_v8 armv8 KoolCenter 梅改"><td><strong>RT-AX86U PRO</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4912</td><td>armv8 · Linux 4.19.183</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 72 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-AX11000 PRO BCM4912 hnd_v8 armv8 KoolCenter 官改"><td><strong>GT-AX11000 PRO</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4912</td><td>armv8 · Linux 4.19.183</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 73 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-AX11000 PRO BCM4912 hnd_v8 armv8 KoolCenter 梅改"><td><strong>GT-AX11000 PRO</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4912</td><td>armv8 · Linux 4.19.183</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 74 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-BE86U BCM4916 hnd_v8 armv8 KoolCenter 官改"><td><strong>RT-BE86U</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4916</td><td>armv8 · Linux 4.19.275</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 75 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-BE88U BCM4916 hnd_v8 armv8 KoolCenter 官改"><td><strong>RT-BE88U</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4916</td><td>armv8 · Linux 4.19.275</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 76 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-BE96 BCM4916 hnd_v8 armv8 KoolCenter 官改"><td><strong>GT-BE96</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>BCM4916</td><td>armv8 · Linux 4.19.275</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 77 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="RT-BE96U BCM4916 hnd_v8 armv8 KoolCenter 梅改"><td><strong>RT-BE96U</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4916</td><td>armv8 · Linux 4.19.275</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 78 行</td></tr><tr data-filter-item data-platform="hnd_v8" data-search="GT-BE98_PRO BCM4916 hnd_v8 armv8 KoolCenter 梅改"><td><strong>GT-BE98_PRO</strong><br><small style="color:#6e6e73">KoolCenter 梅改</small></td><td>BCM4916</td><td>armv8 · Linux 4.19.275</td><td><span class="cat-badge">hnd_v8</span></td><td>README 第 79 行</td></tr><tr data-filter-item data-platform="qca" data-search="RT-AX89X ipq8074/a qca armv7 KoolCenter 官改"><td><strong>RT-AX89X</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>ipq8074/a</td><td>armv7 · Linux 4.4.60</td><td><span class="cat-badge">qca</span></td><td>README 第 80 行</td></tr><tr data-filter-item data-platform="ipq32" data-search="ZenWiFi_BD4 IPQ5322 ipq32 armv7 KoolCenter 官改"><td><strong>ZenWiFi_BD4</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>IPQ5322</td><td>armv7 · Linux 5.4.213</td><td><span class="cat-badge">ipq32</span></td><td>README 第 81 行</td></tr><tr data-filter-item data-platform="ipq64" data-search="TUF-BE6500 IPQ5322 ipq64 armv8 KoolCenter 官改"><td><strong>TUF-BE6500</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>IPQ5322</td><td>armv8 · Linux 5.4.213</td><td><span class="cat-badge">ipq64</span></td><td>README 第 82 行</td></tr><tr data-filter-item data-platform="mtk" data-search="TX-AX6000 MT7986A mtk armv8 KoolCenter 官改"><td><strong>TX-AX6000</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>MT7986A</td><td>armv8 · Linux 5.4.182</td><td><span class="cat-badge">mtk</span></td><td>README 第 83 行</td></tr><tr data-filter-item data-platform="mtk" data-search="TUF-AX4200Q MT7986A mtk armv8 KoolCenter 官改"><td><strong>TUF-AX4200Q</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>MT7986A</td><td>armv8 · Linux 5.4.182</td><td><span class="cat-badge">mtk</span></td><td>README 第 84 行</td></tr><tr data-filter-item data-platform="mtk" data-search="GS7 MT7988D mtk armv8 KoolCenter 官改"><td><strong>GS7</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>MT7988D</td><td>armv8 · Linux 5.4.281</td><td><span class="cat-badge">mtk</span></td><td>README 第 85 行</td></tr><tr data-filter-item data-platform="mtk" data-search="ZenWiFi_BT8P MT7988D mtk armv8 KoolCenter 官改"><td><strong>ZenWiFi_BT8P</strong><br><small style="color:#6e6e73">KoolCenter 官改</small></td><td>MT7988D</td><td>armv8 · Linux 5.4.281</td><td><span class="cat-badge">mtk</span></td><td>README 第 86 行</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sub-card" id="offline-hashes">
+        <h2>03 / 14 个离线包（full / lite）文件大小与 SHA-256 核对</h2>
+        <p>所有下载链接均锚定上游固定提交 <code>b19e82cb6a05</code>，安装前请先用 <code>sha256sum</code> 校验本地压缩包。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">离线包文件名</th><th scope="col">平台 / 变体</th><th scope="col">文件大小</th><th scope="col">SHA-256 前缀</th><th scope="col">上游原包链接</th></tr></thead>
+            <tbody><tr><td><strong>fancyss_arm_full.tar.gz</strong></td><td>arm / full</td><td>18.00 MB</td><td><code>3376136c1ceaaf83...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_arm_full.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_arm_lite.tar.gz</strong></td><td>arm / lite</td><td>13.24 MB</td><td><code>f57f52f38a6973b1...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_arm_lite.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_hnd_full.tar.gz</strong></td><td>hnd / full</td><td>17.36 MB</td><td><code>1c012c3418105107...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_hnd_full.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_hnd_lite.tar.gz</strong></td><td>hnd / lite</td><td>12.63 MB</td><td><code>c1a6857b20baca92...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_hnd_lite.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_hnd_v8_full.tar.gz</strong></td><td>hnd_v8 / full</td><td>19.01 MB</td><td><code>c47ae0ee74f9e1b1...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_hnd_v8_full.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_hnd_v8_lite.tar.gz</strong></td><td>hnd_v8 / lite</td><td>13.90 MB</td><td><code>9e6979724b8a7fc5...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_hnd_v8_lite.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_qca_full.tar.gz</strong></td><td>qca / full</td><td>20.09 MB</td><td><code>02e5534145e43b44...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_qca_full.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_qca_lite.tar.gz</strong></td><td>qca / lite</td><td>15.40 MB</td><td><code>d94658e6a92a1a0a...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_qca_lite.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_mtk_full.tar.gz</strong></td><td>mtk / full</td><td>18.84 MB</td><td><code>eeb1d4e4a2f57d34...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_mtk_full.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_mtk_lite.tar.gz</strong></td><td>mtk / lite</td><td>13.77 MB</td><td><code>4c4ebdbd74492c98...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_mtk_lite.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_ipq32_full.tar.gz</strong></td><td>ipq32 / full</td><td>17.64 MB</td><td><code>399c512195bec82d...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_ipq32_full.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_ipq32_lite.tar.gz</strong></td><td>ipq32 / lite</td><td>12.94 MB</td><td><code>1b83724d0812ec7c...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_ipq32_lite.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_ipq64_full.tar.gz</strong></td><td>ipq64 / full</td><td>17.44 MB</td><td><code>4ff73f57b34595b2...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_ipq64_full.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr><tr><td><strong>fancyss_ipq64_lite.tar.gz</strong></td><td>ipq64 / lite</td><td>12.36 MB</td><td><code>0ffc2e6775ef10cb...</code></td><td><a href="https://raw.githubusercontent.com/hq450/fancyss/b19e82cb6a05e08990a96905353921819d44d134/packages/fancyss_ipq64_lite.tar.gz" target="_blank" rel="noopener noreferrer">上游固定提交原包 ↗</a></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>Fanqiang Guide 开放数据与速查门户</strong><p>GitHub Pages 托管独立开放数据集、硬件兼容表与浏览器自检工具，不重复主站教程正文。</p></div>
+      <nav aria-label="页脚导航">
+        <a href="./">门户首页</a>
+        <a href="./merlin-routers.html">58 款梅林型号</a>
+        <a href="./fancyss-packages.html">fancyss 矩阵</a>
+        <a href="./router-firmware-matrix.html">90 条固件分支</a>
+        <a href="./tools-catalog.html">314 工具库</a>
+        <a href="./ip-leak-check.html">IP 泄露自检</a>
+        <a href="./sitemap.xml">站点地图</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

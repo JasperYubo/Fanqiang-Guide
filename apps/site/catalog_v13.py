@@ -266,9 +266,9 @@ def render_library(data, category_data):
 
 def render_models(data):
     items = data["items"]
-    title = "华硕梅林固件支持型号对照表"
-    description = f'查找 {len(items)} 条完整型号记录，区分来源列为支持、来源明确不支持与仅来源记录。请逐字核对型号中的 V1、V2、PRO 等标识；固件支持、插件兼容与实际刷机结果分别判断。'
-    html, markdown = intro(title, description, data.get("source", {}), data.get("updated_at"), [("梅林固件选择指南", "/guides/asus-merlin.html"), ("代理工具与开源项目资料库", "/guides/library.html"), ("Markdown 型号表", "/guides/merlin-models.md"), ("数据集 DOI: 10.5281/zenodo.24876806", "https://doi.org/10.5281/zenodo.24876806")])
+    title = f"Asuswrt-Merlin 与 GNUton 华硕梅林支持型号对照表（{len(items)} 款）"
+    description = f'查找 {len(items)} 条华硕路由器完整型号记录，区分 Asuswrt-Merlin 原版、GNUton 扩展分支、来源列为支持与明确不支持；请逐字核对 V1、V2、PRO 标识。'
+    html, markdown = intro(title, description, data.get("source", {}), data.get("updated_at"), [("Asuswrt-Merlin 与 fancyss 选型指南", "/guides/asus-merlin.html"), ("Asuswrt-Merlin 常见问题", "/answers/entity/asuswrt-merlin/"), ("fancyss 插件问答", "/answers/entity/fancyss/"), ("代理工具与开源项目资料库", "/guides/library.html"), ("Markdown 型号表", "/guides/merlin-models.md"), ("数据集 DOI: 10.5281/zenodo.24876806", "https://doi.org/10.5281/zenodo.24876806")])
     count = Counter(item.get("support_claim", "source_only") for item in items)
     tested = sum(item.get("tested") is True for item in items)
     note = f'本页来源列为支持 {count["current_listed"]} 条，明确不支持 {count["explicitly_unsupported"]} 条，其他来源记录 {len(items) - count["current_listed"] - count["explicitly_unsupported"]} 条；已实测记录 {tested} 条。支持结论限定于每行固件分支与所列来源，不代表插件已经兼容。'
@@ -406,7 +406,7 @@ def build_catalog(P: Path, page_renderer) -> dict:
         title, description, body, markdown = rendered[:4]
         path = f"/guides/{slug}.html"
         markdown_path = f"/guides/{slug}.md"
-        page = page_renderer(title, description, path, f'<main id="main" class="wrap guide-main catalog-main">{body}</main>', schemas(title, description, path, count), markdown_path)
+        page = page_renderer(title + " | Fanqiang Guide", description, path, f'<main id="main" class="wrap guide-main catalog-main">{body}</main>', schemas(title, description, path, count), markdown_path)
         if "</head>" not in page:
             raise ValueError("page_renderer must return complete HTML with a head element")
         assets = '<link rel="stylesheet" href="/assets/catalog-v1.3.css"><script defer src="/assets/catalog-v1.3.js"></script>'

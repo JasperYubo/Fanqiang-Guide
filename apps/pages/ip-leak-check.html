@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0RLGGS7FB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V0RLGGS7FB');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浏览器本地零留存 IP 纯净度、IPv6 双栈与 WebRTC 泄露自检｜Fanqiang Guide</title>
+  <meta name="description" content="纯静态浏览器沙箱实时检测当前出口 IP 归属、ASN 机房或原生家宽属性、IPv4/IPv6 双栈旁路与 WebRTC STUN 公网候选暴露，零服务端上传并可复制脱敏 iLang 诊断。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="google-site-verification" content="0LlX6dbNInuEYaZql-iJcaSGNzM01ff6TfBkJbING8c">
+  <link rel="canonical" href="https://jasperyubo.github.io/Fanqiang-Guide/ip-leak-check.html">
+  <link rel="icon" type="image/png" sizes="96x96" href="./favicon.png">
+  <link rel="stylesheet" href="./style.css?v=d31ae03cd3e4">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml">
+  <script src="./script.js?v=f14a0f444372" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fanqiang Guide">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="浏览器本地零留存 IP 纯净度、IPv6 双栈与 WebRTC 泄露自检｜Fanqiang Guide">
+  <meta property="og:description" content="纯静态浏览器沙箱实时检测当前出口 IP 归属、ASN 机房或原生家宽属性、IPv4/IPv6 双栈旁路与 WebRTC STUN 公网候选暴露，零服务端上传并可复制脱敏 iLang 诊断。">
+  <meta property="og:url" content="https://jasperyubo.github.io/Fanqiang-Guide/ip-leak-check.html">
+  <meta property="og:image" content="https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fanqiang Guide 华润开源工具目录、梅林与 fancyss 硬件兼容矩阵、每日活性监控与 Zenodo DOI 开放数据">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="浏览器本地零留存 IP 纯净度、IPv6 双栈与 WebRTC 泄露自检｜Fanqiang Guide">
+  <meta name="twitter:description" content="纯静态浏览器沙箱实时检测当前出口 IP 归属、ASN 机房或原生家宽属性、IPv4/IPv6 双栈旁路与 WebRTC STUN 公网候选暴露，零服务端上传并可复制脱敏 iLang 诊断。">
+  <meta name="twitter:image" content="https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png">
+  <meta name="twitter:image:alt" content="Fanqiang Guide 华润开源工具目录、梅林与 fancyss 硬件兼容矩阵、每日活性监控与 Zenodo DOI 开放数据">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://jasperyubo.github.io/Fanqiang-Guide/ip-leak-check.html#webpage",
+  "url": "https://jasperyubo.github.io/Fanqiang-Guide/ip-leak-check.html",
+  "name": "浏览器本地零留存 IP 纯净度、IPv6 双栈与 WebRTC 泄露自检｜Fanqiang Guide",
+  "description": "纯静态浏览器沙箱实时检测当前出口 IP 归属、ASN 机房或原生家宽属性、IPv4/IPv6 双栈旁路与 WebRTC STUN 公网候选暴露，零服务端上传并可复制脱敏 iLang 诊断。",
+  "inLanguage": "zh-CN",
+  "relatedLink": [
+    "https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html",
+    "https://fanqiang.guide/diagnostics/",
+    "https://fanqiang.guide/research/client-leak-purity-measurement/"
+  ],
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png",
+    "width": 1200,
+    "height": 630
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Fanqiang Guide 开放数据与兼容矩阵首页">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M11 25V11h15M11 18h11" fill="none" stroke="white" stroke-width="3" stroke-linecap="square"/></svg>
+        <span>Fanqiang Guide<small>开放数据与硬件兼容库</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="./merlin-routers.html">梅林型号表</a>
+        <a href="./fancyss-packages.html">fancyss 包型</a>
+        <a href="./tools-catalog.html">314 工具库</a>
+        <a href="./client-releases.html">客户端发行</a>
+        <a href="./source-freshness.html">活性监控</a>
+        <a href="./research-dois.html">11 项 DOI</a>
+        <a class="main-site-link" href="https://fanqiang.guide/" target="_blank" rel="noopener">访问主站指南 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="sub-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="面包屑">
+          <a href="./">开放数据门户</a><span aria-hidden="true">/</span><span>IP 纯净度与 WebRTC 实时自检</span>
+        </nav>
+        <p class="eyebrow">ZERO-RETENTION BROWSER DIAGNOSTIC · DOI 10.5281/zenodo.24876798</p>
+        <h1>浏览器本地零留存 IP 纯净度、双栈与 WebRTC 泄露自检</h1>
+        <p class="sub-lead">全部探测在当前浏览器标签页内直接完成，无任何后端存储或日志上报；检测后可一键复制脱敏版 iLang 诊断结果交给自己的 AI 排查客户端分流与 TUN 设置。</p>
+      </div>
+    </section>
+    <section class="wrap" style="padding-block:40px 88px;display:flex;flex-direction:column;gap:28px">
+      <section class="leak-box" id="pages-leak-checker" aria-labelledby="pages-leak-h2">
+        <h2 id="pages-leak-h2">立即运行三项本地检测</h2>
+        <p>依次检查境外出口国家与 ASN 属性（识别原生宽带段或数据中心机房段）、IPv4/IPv6 双栈出口是否一致，以及 WebRTC STUN 是否暴露代理之外的真实公网地址。</p>
+        <div class="sub-actions">
+          <button type="button" class="button button-primary" id="pages-leak-run">开始本机实时自检</button>
+          <button type="button" class="button button-soft" id="pages-leak-copy" hidden>复制脱敏 iLang 诊断给 AI</button>
+        </div>
+        <p id="pages-leak-status" style="margin-top:14px;font-size:13.5px;color:#424245" role="status" aria-live="polite">未启动探测；点击上方按钮后约 3 秒返回完整三项结果。</p>
+        <div class="leak-grid" id="pages-leak-grid"></div>
+      </section>
+
+      <section class="sub-card">
+        <h2>检测后如何定位与修复</h2>
+        <p>若检测结果显示出口落入高密机房段、香港节点导致 AI 平台受限，或出现 IPv6 直连抢跑与 WebRTC UDP 旁路，可按以下文档继续核对：</p>
+        <div class="related-links" style="margin-top:12px">
+          <a href="https://fanqiang.guide/guides/ip-purity-dns-webrtc-check.html" target="_blank" rel="noopener">阅读 IP 纯净度与 WebRTC 修复完整教程 ↗</a>
+          <a href="https://fanqiang.guide/diagnostics/" target="_blank" rel="noopener">打开主站本地网络分层诊断工具 ↗</a>
+          <a href="https://fanqiang.guide/research/client-leak-purity-measurement/" target="_blank" rel="noopener">查阅泄露测量规范全文（Zenodo DOI）↗</a>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>Fanqiang Guide 开放数据与速查门户</strong><p>GitHub Pages 托管独立开放数据集、硬件兼容表与浏览器自检工具，不重复主站教程正文。</p></div>
+      <nav aria-label="页脚导航">
+        <a href="./">门户首页</a>
+        <a href="./merlin-routers.html">58 款梅林型号</a>
+        <a href="./fancyss-packages.html">fancyss 矩阵</a>
+        <a href="./router-firmware-matrix.html">90 条固件分支</a>
+        <a href="./tools-catalog.html">314 工具库</a>
+        <a href="./ip-leak-check.html">IP 泄露自检</a>
+        <a href="./sitemap.xml">站点地图</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

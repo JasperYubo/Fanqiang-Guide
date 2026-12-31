@@ -354,28 +354,185 @@ def update_discovery_markdown(public, relative, key, content):
 
 
 GUIDE_ENTITIES = {
-    "client-downloads": ("v2rayn", "v2rayng", "shadowrocket", "clash-verge-rev", "hiddify"),
+    "client-downloads": ("v2rayn", "v2rayng", "shadowrocket", "clash-verge-rev", "hiddify", "shadowsocks-android", "flclash", "karing"),
     "ladder-vpn-proxy": ("network-access", "vpn", "proxy"),
     "airport-subscription-nodes": ("subscription", "proxy"),
     "free-nodes": ("subscription",),
     "subscription-conversion": ("subconverter", "sub-store", "subscription"),
     "shadowrocket-platforms": ("shadowrocket",),
     "shadowrocket-qr": ("shadowrocket",),
-    "router-guide": ("router", "openwrt", "asuswrt-merlin"),
+    "router-guide": ("router", "openwrt", "asuswrt", "asuswrt-merlin", "fancyss", "merlinclash"),
     "openwrt-tools": ("openwrt", "openclash", "passwall", "passwall2"),
-    "asus-merlin": ("asuswrt-merlin", "asuswrt-merlin-gnuton", "fancyss"),
+    "asus-merlin": ("asuswrt", "asuswrt-merlin", "asuswrt-merlin-gnuton", "koolcenter-merlin-mod", "koolcenter-asuswrt-mod", "fancyss", "merlinclash", "amtm", "entware"),
     "v2rayn-guide": ("v2rayn",),
     "proxy-cores": ("mihomo", "xray-core", "sing-box", "v2ray-core"),
     "clash-projects": ("clash", "clash-verge-rev", "clash-meta"),
-    "merlin-models": ("asuswrt-merlin", "asuswrt-merlin-gnuton"),
+    "merlin-models": ("asuswrt", "asuswrt-merlin", "asuswrt-merlin-gnuton"),
     "ip-purity-dns-webrtc-check": ("sing-box", "mihomo", "clash-verge-rev"),
     "ios-clients-comparison": ("shadowrocket", "surge", "loon", "stash", "quantumult-x"),
     "us-apple-id-shadowrocket": ("shadowrocket",),
     "flclash-karing-singbox-clients": ("flclash", "karing", "sing-box"),
-    "clash-for-android-alternatives": ("v2rayng", "flclash", "hiddify"),
+    "clash-for-android-alternatives": ("v2rayng", "flclash", "hiddify", "shadowsocks-android"),
     "proxy-no-internet-fix": ("clash-verge-rev", "v2rayn"),
+    "vps-3xui-reality-vs-assistant": ("hiddify-manager", "3x-ui", "xray-core"),
     "openwrt-nikki-openclash-passwall": ("openwrt", "openclash", "passwall2"),
 }
+
+ENTITY_KIND_LABELS = {
+    "client": "代理客户端",
+    "core": "代理核心",
+    "protocol": "传输协议",
+    "transport": "传输层方案",
+    "firmware": "路由器固件",
+    "router_plugin": "路由器插件",
+    "panel": "服务端管理面板",
+    "deployment": "服务端部署工具",
+    "rules": "分流规则集",
+    "dns": "DNS 分流工具",
+    "vpn": "VPN 工具",
+    "mesh": "异地组网工具",
+    "subscription": "订阅转换与管理工具",
+    "package_ecosystem": "路由器软件包生态",
+    "diagnostic": "网络诊断工具",
+    "concept": "网络概念",
+}
+
+ENTITY_VERIFY_LABELS = {
+    "primary_reviewed": "一手官方资料已核对",
+    "reference_only": "公开目录参考线索",
+    "historical_reference": "历史归档记录",
+}
+
+ENTITY_SIBLING_GROUPS = (
+    ("asuswrt", "asuswrt-merlin", "asuswrt-merlin-gnuton", "koolcenter-merlin-mod", "fancyss", "merlinclash", "amtm", "entware"),
+    ("openwrt", "openclash", "passwall", "passwall2", "mihomo", "sing-box"),
+    ("shadowsocks-android", "v2rayng", "hiddify", "flclash", "clash-meta-for-android", "nekobox-for-android"),
+    ("hiddify-manager", "hiddify", "3x-ui", "xray-core", "sing-box"),
+    ("v2rayn", "clash-verge-rev", "flclash", "karing", "mihomo", "xray-core"),
+    ("shadowrocket", "stash", "loon", "surge", "quantumult-x"),
+)
+
+
+def _entity_enrichment(entity, display_name, items, context_lookup, categories, names):
+    """Build official project profile, related guides and sibling entity links for /answers/entity/<entity>/."""
+    if not context_lookup:
+        return "", "", None, None
+    esc = html.escape
+    lib_by_id, guides_by_slug = context_lookup
+    lib_item = lib_by_id.get(entity)
+    profile_html = ""
+    profile_md = ""
+    rich_title = None
+    rich_desc = None
+    about_schema = None
+
+    if lib_item:
+        name = str(lib_item.get("name") or display_name).strip()
+        summary = str(lib_item.get("summary") or "").strip()
+        kind_label = ENTITY_KIND_LABELS.get(lib_item.get("kind", ""), "开源网络项目")
+        plats = [str(p) for p in (lib_item.get("platforms") or []) if str(p)]
+        aliases = [str(a) for a in (lib_item.get("aliases") or []) if str(a) and str(a).lower() != name.lower()]
+        ver = lib_item.get("verification") or {}
+        v_label = ENTITY_VERIFY_LABELS.get(ver.get("status", ""), "公开资料记录")
+        v_date = str(ver.get("checked_at") or "")
+        v_notes = str(ver.get("notes") or "").strip()
+        urls = []
+        if lib_item.get("repository"):
+            urls.append(("官方代码仓库", str(lib_item["repository"])))
+        for u in (lib_item.get("official_urls") or []):
+            su = str(u)
+            if su and all(su != existing for _, existing in urls):
+                urls.append(("官方说明入口", su))
+
+        meta_rows = [f"<li><strong>项目分类：</strong>{esc(kind_label)}</li>"]
+        meta_md = [f"- 项目分类：{mdtext(kind_label)}"]
+        if plats:
+            meta_rows.append(f"<li><strong>适用平台：</strong>{esc('、'.join(plats))}</li>")
+            meta_md.append(f"- 适用平台：{mdtext('、'.join(plats))}")
+        if aliases:
+            meta_rows.append(f"<li><strong>常见别名：</strong>{esc('、'.join(aliases))}</li>")
+            meta_md.append(f"- 常见别名：{mdtext('、'.join(aliases))}")
+        date_tail = f"（核对日期：{v_date}）" if v_date else ""
+        meta_rows.append(f"<li><strong>核验状态：</strong>{esc(v_label + date_tail)}</li>")
+        meta_md.append(f"- 核验状态：{mdtext(v_label + date_tail)}")
+        if urls:
+            link_html = " · ".join(f'<a href="{esc(u, quote=True)}">{esc(lbl)} ↗</a>' for lbl, u in urls)
+            link_md = " · ".join(f"[{mdtext(lbl)}]({u})" for lbl, u in urls)
+            meta_rows.append(f"<li><strong>第一方官方入口：</strong>{link_html}</li>")
+            meta_md.append(f"- 第一方官方入口：{link_md}")
+
+        notes_html = f'<p class="guide-meta">核验范围说明：{esc(v_notes)}</p>' if v_notes else ""
+        notes_md = f"\n核验范围说明：{mdtext(v_notes)}\n" if v_notes else ""
+        profile_html = (
+            f'<section class="entity-profile" id="entity-profile">'
+            f'<h2>{esc(name)} 官方资料与项目定位</h2>'
+            + (f"<p>{esc(summary)}</p>" if summary else "")
+            + "<ul>" + "".join(meta_rows) + "</ul>"
+            + notes_html
+            + "</section>"
+        )
+        profile_md = (
+            f"\n## {mdtext(name)} 官方资料与项目定位\n\n"
+            + (f"{mdtext(summary)}\n\n" if summary else "")
+            + "\n".join(meta_md) + "\n" + notes_md
+        )
+        rich_title = f"{name} 官方资料、核对要点与常见问题 | Fanqiang Guide"
+        if summary:
+            base_desc = f"{name}（{kind_label}）：{summary.rstrip('。')}。整理 {len(items)} 条已核对问答与官方第一方仓库入口。"
+            rich_desc = base_desc if len(base_desc) <= 165 else base_desc[:162].rstrip("，、；。 ") + "。"
+        same_as = [u for _, u in urls]
+        schema_type = "SoftwareApplication" if lib_item.get("kind") in {"client", "core", "panel", "router_plugin", "vpn", "dns", "mesh", "deployment", "subscription"} else "Thing"
+        about_schema = {"@type": schema_type, "name": name}
+        if summary:
+            about_schema["description"] = summary
+        if same_as:
+            about_schema["sameAs"] = same_as[0] if len(same_as) == 1 else same_as
+        if schema_type == "SoftwareApplication" and plats:
+            about_schema["operatingSystem"] = ", ".join(plats)
+
+    guide_links_html, guide_links_md = [], []
+    for slug, ents in GUIDE_ENTITIES.items():
+        if entity in ents:
+            if slug == "merlin-models":
+                guide_links_html.append('<li><a href="/guides/merlin-models.html">Asuswrt-Merlin 与 GNUton 华硕梅林支持型号对照表（58 款）</a></li>')
+                guide_links_md.append(f"- [Asuswrt-Merlin 与 GNUton 华硕梅林支持型号对照表（58 款）]({SITE}/guides/merlin-models.html)")
+            else:
+                g = guides_by_slug.get(slug)
+                if g:
+                    gt = str(g.get("title") or g.get("short_title") or slug).strip()
+                    guide_links_html.append(f'<li><a href="/guides/{esc(slug, quote=True)}.html">{esc(gt)}</a></li>')
+                    guide_links_md.append(f"- [{mdtext(gt)}]({SITE}/guides/{slug}.html)")
+    if entity == "hiddify-manager":
+        guide_links_html.append('<li><a href="/server/">Debian 12 自有 VPS 自愈服务器助手与部署对比</a></li>')
+        guide_links_md.append(f"- [Debian 12 自有 VPS 自愈服务器助手与部署对比]({SITE}/server/)")
+
+    sibling_html, sibling_md = [], []
+    seen_sibs = {entity}
+    for group in ENTITY_SIBLING_GROUPS:
+        if entity in group:
+            for sib in group:
+                if sib not in seen_sibs and sib in categories:
+                    seen_sibs.add(sib)
+                    sibling_html.append(f'<li><a href="/answers/entity/{esc(sib, quote=True)}/">{esc(names[sib])}常见问题</a>（{len(categories[sib])}）</li>')
+                    sibling_md.append(f"- [{mdtext(names[sib])}常见问题]({SITE}/answers/entity/{sib}/)（{len(categories[sib])}）")
+
+    related_html = ""
+    related_md = ""
+    if guide_links_html or sibling_html:
+        parts_h = ['<section class="entity-related" id="entity-related"><h2>延伸教程与关联工具</h2>']
+        parts_m = ["\n## 延伸教程与关联工具\n"]
+        if guide_links_html:
+            parts_h.append("<h3>相关专题指南</h3><ul>" + "".join(guide_links_html) + "</ul>")
+            parts_m.append("\n".join(guide_links_md))
+        if sibling_html:
+            parts_h.append("<h3>同生态工具常见问题</h3><ul>" + "".join(sibling_html) + "</ul>")
+            parts_m.append("\n".join(sibling_md))
+        parts_h.append('<p>需要让自己的 AI 按设备条件继续核对与配置？<a href="/ai/#device-setup">接入公共知识 MCP 或获取工程书</a>。</p></section>')
+        parts_m.append(f"\n[接入公共知识 MCP 或获取工程书]({SITE}/ai/#device-setup)")
+        related_html = "".join(parts_h)
+        related_md = "\n\n".join(parts_m) + "\n"
+
+    return profile_html, related_html, (profile_md, related_md), (rich_title, rich_desc, about_schema)
 
 
 def guide_answers(entries, entities):
@@ -508,10 +665,25 @@ def build_faq_pages(public, source, page):
         heading = names[entity] + "常见问题"
         items = sorted(categories[entity], key=lambda e: (e["intent"], title(e), e["faq_id"]))
         cards = "".join(category_answer(entry) for entry in items)
-        body = f'<main id="main" class="wrap guide-main"><nav class="breadcrumbs"><a href="/answers/">常见问题</a></nav><h1>{html.escape(heading)}</h1><p class="guide-summary">直接阅读相关问题的审核答案，沿每条来源核对资料；问题标题链接到独立答案。</p><div class="guide-body">{cards}</div></main>'
-        entity_desc = f"{heading}与官方参考资料：整理 {len(items)} 条已核对问答，涵盖安装下载、适用平台、配置要点与一手出处。"
-        write(public, path.strip("/") + "/index.html", structured_html(page(heading + " | Fanqiang Guide", entity_desc, path, body, [{"@type": "CollectionPage", "name": heading, "url": SITE + path}], path + "index.md")))
-        write(public, path.strip("/") + "/index.md", "# " + mdtext(heading) + "\n\n" + "\n\n".join(category_markdown(entry) for entry in items) + "\n\n[全部常见问题](" + SITE + "/answers/)")
+        prof_h, rel_h, md_pair, meta_tup = _entity_enrichment(entity, names[entity], items, context_lookup, categories, names)
+        page_title = (meta_tup[0] if meta_tup and meta_tup[0] else heading + " | Fanqiang Guide")
+        entity_desc = (meta_tup[1] if meta_tup and meta_tup[1] else f"{heading}与官方参考资料：整理 {len(items)} 条已核对问答，涵盖安装下载、适用平台、配置要点与一手出处。")
+        col_schema = {"@type": "CollectionPage", "name": heading, "description": entity_desc, "url": SITE + path, "inLanguage": "zh-CN"}
+        if meta_tup and meta_tup[2]:
+            col_schema["about"] = meta_tup[2]
+        bc_schema = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "翻墙指南", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "常见问题", "item": SITE + "/answers/"},
+                {"@type": "ListItem", "position": 3, "name": heading, "item": SITE + path},
+            ],
+        }
+        body = f'<main id="main" class="wrap guide-main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">翻墙指南</a><span>/</span><a href="/answers/">常见问题</a><span>/</span><span>{html.escape(heading)}</span></nav><h1>{html.escape(heading)}</h1><p class="guide-summary">直接阅读相关问题的审核答案，沿每条来源核对资料；问题标题链接到独立答案。</p><div class="guide-body">{prof_h}{cards}{rel_h}</div></main>'
+        write(public, path.strip("/") + "/index.html", structured_html(page(page_title, entity_desc, path, body, [col_schema, bc_schema], path + "index.md")))
+        md_prof = md_pair[0] if md_pair else ""
+        md_rel = md_pair[1] if md_pair else ""
+        write(public, path.strip("/") + "/index.md", "# " + mdtext(heading) + "\n" + md_prof + "\n" + "\n\n".join(category_markdown(entry) for entry in items) + "\n" + md_rel + "\n[全部常见问题](" + SITE + "/answers/)")
         dates[SITE + path] = max(e["checked_at_utc"] for e in items)
     links = "<ul>" + "".join(f'<li><a href="/answers/entity/{entity}/">{html.escape(names[entity])}</a>（{len(categories[entity])}）</li>' for entity in sorted(categories, key=lambda e: names[e].casefold())) + "</ul>"
     heading = "常见问题与官方参考"
@@ -601,7 +773,7 @@ def finalize_seo_surface(public: Path, guides: list[dict]) -> None:
         SITE + "/guides/index.html": "2026-12-16",
         SITE + "/guides/about.html": "2026-12-16",
         SITE + "/guides/library.html": "2026-12-02",
-        SITE + "/guides/merlin-models.html": "2026-12-02",
+        SITE + "/guides/merlin-models.html": "2026-12-31",
         SITE + "/diagnostics/": "2026-11-03",
     }
     for g in guides:

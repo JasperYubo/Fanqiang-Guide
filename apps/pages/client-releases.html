@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0RLGGS7FB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V0RLGGS7FB');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>主流开源代理客户端官方发行包、ABI 与架构核对表｜Fanqiang Guide</title>
+  <meta name="description" content="按 Windows、macOS、Linux、Android、iOS 核对 v2rayN、Clash Verge Rev、v2rayNG、Hiddify、Shadowsocks Android 与 Hiddify Manager 官方 Release 包型与 CPU 架构。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="google-site-verification" content="0LlX6dbNInuEYaZql-iJcaSGNzM01ff6TfBkJbING8c">
+  <link rel="canonical" href="https://jasperyubo.github.io/Fanqiang-Guide/client-releases.html">
+  <link rel="icon" type="image/png" sizes="96x96" href="./favicon.png">
+  <link rel="stylesheet" href="./style.css?v=d31ae03cd3e4">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml">
+  <script src="./script.js?v=f14a0f444372" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fanqiang Guide">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="主流开源代理客户端官方发行包、ABI 与架构核对表｜Fanqiang Guide">
+  <meta property="og:description" content="按 Windows、macOS、Linux、Android、iOS 核对 v2rayN、Clash Verge Rev、v2rayNG、Hiddify、Shadowsocks Android 与 Hiddify Manager 官方 Release 包型与 CPU 架构。">
+  <meta property="og:url" content="https://jasperyubo.github.io/Fanqiang-Guide/client-releases.html">
+  <meta property="og:image" content="https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fanqiang Guide 华润开源工具目录、梅林与 fancyss 硬件兼容矩阵、每日活性监控与 Zenodo DOI 开放数据">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="主流开源代理客户端官方发行包、ABI 与架构核对表｜Fanqiang Guide">
+  <meta name="twitter:description" content="按 Windows、macOS、Linux、Android、iOS 核对 v2rayN、Clash Verge Rev、v2rayNG、Hiddify、Shadowsocks Android 与 Hiddify Manager 官方 Release 包型与 CPU 架构。">
+  <meta name="twitter:image" content="https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png">
+  <meta name="twitter:image:alt" content="Fanqiang Guide 华润开源工具目录、梅林与 fancyss 硬件兼容矩阵、每日活性监控与 Zenodo DOI 开放数据">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://jasperyubo.github.io/Fanqiang-Guide/client-releases.html#webpage",
+  "url": "https://jasperyubo.github.io/Fanqiang-Guide/client-releases.html",
+  "name": "主流开源代理客户端官方发行包、ABI 与架构核对表｜Fanqiang Guide",
+  "description": "按 Windows、macOS、Linux、Android、iOS 核对 v2rayN、Clash Verge Rev、v2rayNG、Hiddify、Shadowsocks Android 与 Hiddify Manager 官方 Release 包型与 CPU 架构。",
+  "inLanguage": "zh-CN",
+  "relatedLink": [
+    "https://fanqiang.guide/answers/entity/shadowsocks-android/",
+    "https://fanqiang.guide/answers/entity/hiddify-manager/",
+    "https://fanqiang.guide/guides/client-downloads.html"
+  ],
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://jasperyubo.github.io/Fanqiang-Guide/social-card-v1.0.png",
+    "width": 1200,
+    "height": 630
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Fanqiang Guide 开放数据与兼容矩阵首页">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M11 25V11h15M11 18h11" fill="none" stroke="white" stroke-width="3" stroke-linecap="square"/></svg>
+        <span>Fanqiang Guide<small>开放数据与硬件兼容库</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="./merlin-routers.html">梅林型号表</a>
+        <a href="./fancyss-packages.html">fancyss 包型</a>
+        <a href="./tools-catalog.html">314 工具库</a>
+        <a href="./client-releases.html">客户端发行</a>
+        <a href="./source-freshness.html">活性监控</a>
+        <a href="./research-dois.html">11 项 DOI</a>
+        <a class="main-site-link" href="https://fanqiang.guide/" target="_blank" rel="noopener">访问主站指南 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="sub-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="面包屑">
+          <a href="./">开放数据门户</a><span aria-hidden="true">/</span><span>客户端官方发行包与架构核对表</span>
+        </nav>
+        <p class="eyebrow">OFFICIAL RELEASE ARTIFACT MATRIX · 13 VERIFIED ENTRIES</p>
+        <h1>主流开源代理客户端官方发行包与 CPU 架构核对表</h1>
+        <p class="sub-lead">对照各项目第一方 GitHub Releases 与官方应用商店条目，直接核对 Windows x64/ARM64、macOS Intel/Apple Silicon 与 Android ABI 附件命名，避开第三方捆绑站。</p>
+        <div class="sub-actions">
+          <a class="button button-primary" href="./tools-catalog.html">检索全部 314 条开源工具库 →</a>
+          <a class="button button-soft" href="./source-freshness.html">核对上游仓库更新活性 →</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap" style="padding-block:40px 88px">
+      <div class="sub-card" style="margin-bottom:28px">
+        <h2 style="font-size:18px;margin-bottom:10px">对应客户端实操教程与实体问答</h2>
+        <div class="related-links">
+          <a href="https://fanqiang.guide/answers/entity/shadowsocks-android/" target="_blank" rel="noopener">Shadowsocks Android 官方资料与常见问题 ↗</a>
+          <a href="https://fanqiang.guide/answers/entity/hiddify-manager/" target="_blank" rel="noopener">Hiddify Manager 自建面板核对与问答 ↗</a>
+          <a href="https://fanqiang.guide/guides/client-downloads.html" target="_blank" rel="noopener">全平台客户端下载防假站指南 ↗</a>
+          <a href="https://fanqiang.guide/guides/v2rayn-guide.html" target="_blank" rel="noopener">v2rayN 版本、内核与订阅配置 ↗</a>
+          <a href="https://fanqiang.guide/guides/clash-for-android-alternatives.html" target="_blank" rel="noopener">安卓五大正规活跃替代方案 ↗</a>
+          <a href="https://fanqiang.guide/guides/vps-3xui-reality-vs-assistant.html" target="_blank" rel="noopener">VPS 自建面板与自愈方案对比 ↗</a>
+        </div>
+      </div>
+      <div class="filter-bar" data-pages-filter role="search" aria-label="按平台或客户端筛选">
+        <input type="search" data-q placeholder="输入客户端或架构，例如 Shadowsocks、Hiddify、v2rayN、arm64-v8a、Apple Silicon..." aria-label="搜索客户端或架构">
+        <select data-col="platform" aria-label="按系统平台筛选"><option value="">全部系统平台</option><option value="Android">Android</option><option value="Linux">Linux</option><option value="Linux VPS / Docker">Linux VPS / Docker</option><option value="Windows">Windows</option><option value="Windows / macOS / Linux / Android">Windows / macOS / Linux / Android</option><option value="iPhone / iPad">iPhone / iPad</option><option value="macOS">macOS</option></select>
+      </div>
+      <p id="filter-count" style="font-size:14px;font-weight:600;margin-bottom:18px" role="status" aria-live="polite">当前匹配 13 / 13 条记录</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">客户端与平台</th><th scope="col">适用架构 / ABI</th><th scope="col">官方包型核对要点</th><th scope="col">第一方下载入口</th></tr></thead>
+          <tbody><tr data-filter-item data-platform="Windows" data-search="Windows v2rayN x64、ARM64 在附件中按 windows-64 或 windows-arm64 区分；ZIP 为便携包，带 desktop 的附件使用另一套桌面界面。"><td><strong>v2rayN</strong><br><small style="color:#6e6e73">Windows</small></td><td>x64、ARM64</td><td>在附件中按 windows-64 或 windows-arm64 区分；ZIP 为便携包，带 desktop 的附件使用另一套桌面界面。</td><td><a href="https://github.com/2dust/v2rayN/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-12</small></td></tr><tr data-filter-item data-platform="macOS" data-search="macOS v2rayN Intel x64、Apple Silicon ARM64 按 macos-64 或 macos-arm64 选择；发布附件提供 DMG 与 ZIP，下载前同时核对系统版本要求。"><td><strong>v2rayN</strong><br><small style="color:#6e6e73">macOS</small></td><td>Intel x64、Apple Silicon ARM64</td><td>按 macos-64 或 macos-arm64 选择；发布附件提供 DMG 与 ZIP，下载前同时核对系统版本要求。</td><td><a href="https://github.com/2dust/v2rayN/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-12</small></td></tr><tr data-filter-item data-platform="Linux" data-search="Linux v2rayN 常见组合：x64、ARM64 按 linux-64 或 linux-arm64 匹配架构；Debian/Ubuntu 查看 DEB，Fedora/Red Hat 查看 RPM，也有 ZIP。其他架构以正式附件为准。"><td><strong>v2rayN</strong><br><small style="color:#6e6e73">Linux</small></td><td>常见组合：x64、ARM64</td><td>按 linux-64 或 linux-arm64 匹配架构；Debian/Ubuntu 查看 DEB，Fedora/Red Hat 查看 RPM，也有 ZIP。其他架构以正式附件为准。</td><td><a href="https://github.com/2dust/v2rayN/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-12</small></td></tr><tr data-filter-item data-platform="Windows" data-search="Windows Clash Verge Rev x64、ARM64 已核对正式附件中的 x64-setup.exe 与 arm64-setup.exe；同时提供 fixed_webview2 包型，按发布说明选择。"><td><strong>Clash Verge Rev</strong><br><small style="color:#6e6e73">Windows</small></td><td>x64、ARM64</td><td>已核对正式附件中的 x64-setup.exe 与 arm64-setup.exe；同时提供 fixed_webview2 包型，按发布说明选择。</td><td><a href="https://github.com/clash-verge-rev/clash-verge-rev/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-12</small></td></tr><tr data-filter-item data-platform="macOS" data-search="macOS Clash Verge Rev Intel x64、Apple Silicon ARM64 DMG 附件用 x64 区分 Intel，aarch64 区分 Apple Silicon；同时核对该版本的 macOS 要求。"><td><strong>Clash Verge Rev</strong><br><small style="color:#6e6e73">macOS</small></td><td>Intel x64、Apple Silicon ARM64</td><td>DMG 附件用 x64 区分 Intel，aarch64 区分 Apple Silicon；同时核对该版本的 macOS 要求。</td><td><a href="https://github.com/clash-verge-rev/clash-verge-rev/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-12</small></td></tr><tr data-filter-item data-platform="Linux" data-search="Linux Clash Verge Rev x64、ARM64、ARMHF DEB 用 amd64、arm64、armhf 标记，RPM 用 x86_64、aarch64、armhfp 标记；包格式和架构都要匹配发行版。"><td><strong>Clash Verge Rev</strong><br><small style="color:#6e6e73">Linux</small></td><td>x64、ARM64、ARMHF</td><td>DEB 用 amd64、arm64、armhf 标记，RPM 用 x86_64、aarch64、armhfp 标记；包格式和架构都要匹配发行版。</td><td><a href="https://github.com/clash-verge-rev/clash-verge-rev/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-12</small></td></tr><tr data-filter-item data-platform="Android" data-search="Android v2rayNG arm64-v8a、armeabi-v7a、x86、x86_64 APK 文件名标明设备 ABI；按系统支持的 ABI 选择。发布页中的 .sig 是签名附件，应用安装包后缀为 .apk。"><td><strong>v2rayNG</strong><br><small style="color:#6e6e73">Android</small></td><td>arm64-v8a、armeabi-v7a、x86、x86_64</td><td>APK 文件名标明设备 ABI；按系统支持的 ABI 选择。发布页中的 .sig 是签名附件，应用安装包后缀为 .apk。</td><td><a href="https://github.com/2dust/v2rayNG/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-12</small></td></tr><tr data-filter-item data-platform="Android" data-search="Android Hiddify ARM64、ARMv7、x86_64；另有 universal 包 正式发布列出 Android-arm64、Android-arm7、Android-x86_64 与 Android-universal APK；按设备及发布说明选择。"><td><strong>Hiddify</strong><br><small style="color:#6e6e73">Android</small></td><td>ARM64、ARMv7、x86_64；另有 universal 包</td><td>正式发布列出 Android-arm64、Android-arm7、Android-x86_64 与 Android-universal APK；按设备及发布说明选择。</td><td><a href="https://github.com/hiddify/hiddify-app/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-12</small></td></tr><tr data-filter-item data-platform="iPhone / iPad" data-search="iPhone / iPad Hiddify 按 App Store 设备兼容性选择 官方项目 README 指向此 App Store 应用；核对商店的设备、系统及地区条件。"><td><strong>Hiddify</strong><br><small style="color:#6e6e73">iPhone / iPad</small></td><td>按 App Store 设备兼容性选择</td><td>官方项目 README 指向此 App Store 应用；核对商店的设备、系统及地区条件。</td><td><a href="https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-12</small></td></tr><tr data-filter-item data-platform="iPhone / iPad" data-search="iPhone / iPad Shadowrocket 按 App Store 设备兼容性选择 开发者的 Apple 商店应用，应用 ID 为 932747118；查看商店兼容性列表确认设备系统要求。"><td><strong>Shadowrocket</strong><br><small style="color:#6e6e73">iPhone / iPad</small></td><td>按 App Store 设备兼容性选择</td><td>开发者的 Apple 商店应用，应用 ID 为 932747118；查看商店兼容性列表确认设备系统要求。</td><td><a href="https://apps.apple.com/us/app/shadowrocket/id932747118" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-12</small></td></tr><tr data-filter-item data-platform="Android" data-search="Android Shadowsocks Android arm64-v8a、armeabi-v7a、x86_64（APK） Shadowsocks 官方 Android 客户端仓库（GitHub ID 7190986），支持插件架构扩展；下载前核对发布页签名与 ABI。"><td><strong>Shadowsocks Android</strong><br><small style="color:#6e6e73">Android</small></td><td>arm64-v8a、armeabi-v7a、x86_64（APK）</td><td>Shadowsocks 官方 Android 客户端仓库（GitHub ID 7190986），支持插件架构扩展；下载前核对发布页签名与 ABI。</td><td><a href="https://github.com/shadowsocks/shadowsocks-android/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-12-01</small></td></tr><tr data-filter-item data-platform="Linux VPS / Docker" data-search="Linux VPS / Docker Hiddify Manager x86_64、ARM64（Ubuntu / Debian） 多协议自托管服务端管理面板，支持用户与订阅集中管理；部署前按官方 README 核对端口、域名与证书要求。"><td><strong>Hiddify Manager</strong><br><small style="color:#6e6e73">Linux VPS / Docker</small></td><td>x86_64、ARM64（Ubuntu / Debian）</td><td>多协议自托管服务端管理面板，支持用户与订阅集中管理；部署前按官方 README 核对端口、域名与证书要求。</td><td><a href="https://github.com/hiddify/hiddify-manager/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-09-11</small></td></tr><tr data-filter-item data-platform="Windows / macOS / Linux / Android" data-search="Windows / macOS / Linux / Android FlClash x64、ARM64、arm64-v8a 基于 ClashMeta（Mihomo）核心的 Flutter 跨平台客户端，按操作系统与 CPU 架构选择对应发布附件。"><td><strong>FlClash</strong><br><small style="color:#6e6e73">Windows / macOS / Linux / Android</small></td><td>x64、ARM64、arm64-v8a</td><td>基于 ClashMeta（Mihomo）核心的 Flutter 跨平台客户端，按操作系统与 CPU 架构选择对应发布附件。</td><td><a href="https://github.com/chen08209/FlClash/releases/latest" target="_blank" rel="noopener noreferrer">官方发布入口 ↗</a><br><small>核对 2026-12-01</small></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>Fanqiang Guide 开放数据与速查门户</strong><p>GitHub Pages 托管独立开放数据集、硬件兼容表与浏览器自检工具，不重复主站教程正文。</p></div>
+      <nav aria-label="页脚导航">
+        <a href="./">门户首页</a>
+        <a href="./merlin-routers.html">58 款梅林型号</a>
+        <a href="./fancyss-packages.html">fancyss 矩阵</a>
+        <a href="./router-firmware-matrix.html">90 条固件分支</a>
+        <a href="./tools-catalog.html">314 工具库</a>
+        <a href="./ip-leak-check.html">IP 泄露自检</a>
+        <a href="./sitemap.xml">站点地图</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
