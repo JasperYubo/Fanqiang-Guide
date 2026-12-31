@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_run": {
-    "checked_at": "2026-12-31T02:46:03Z",
+    "checked_at": "2026-12-31T20:37:55Z",
     "feed_count": 4,
     "ok_count": 3,
     "error_count": 1
@@ -11,7 +11,7 @@
       "source_id": "free-nodes",
       "url": "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub",
       "format": "base64_uri",
-      "checked_at": "2026-12-31T02:46:03Z",
+      "checked_at": "2026-12-31T20:37:55Z",
       "status": "error",
       "error_code": "invalid_base64",
       "last_success_at": "2026-12-30T02:44:08Z",
@@ -33,61 +33,61 @@
       "source_id": "monosans",
       "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/all.txt",
       "format": "plain_uri",
-      "checked_at": "2026-12-31T02:46:03Z",
+      "checked_at": "2026-12-31T20:37:55Z",
       "status": "ok",
       "error_code": null,
-      "last_success_at": "2026-12-31T02:46:03Z",
-      "content_changed_at": "2026-12-31T02:46:03Z",
-      "sha256": "e724525e6f2856afe069c632e5ab6c81eb9d52b37d81c1984d305c123a144da1",
-      "byte_count": 46806,
-      "valid_count": 1701,
-      "unique_count": 1701,
+      "last_success_at": "2026-12-31T20:37:55Z",
+      "content_changed_at": "2026-12-31T20:37:55Z",
+      "sha256": "17cfa6da6f80b46fd031f461c24e69ae64959fda0e79e222e471336a166e2f5f",
+      "byte_count": 44225,
+      "valid_count": 1615,
+      "unique_count": 1615,
       "duplicate_count": 0,
       "rejected_count": 0,
       "protocol_counts": {
-        "http": 899,
-        "socks4": 554,
-        "socks5": 248
+        "http": 935,
+        "socks4": 425,
+        "socks5": 255
       }
     },
     "pawdroid-sub": {
       "source_id": "pawdroid",
       "url": "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
       "format": "base64_uri",
-      "checked_at": "2026-12-31T02:46:03Z",
+      "checked_at": "2026-12-31T20:37:55Z",
       "status": "ok",
       "error_code": null,
-      "last_success_at": "2026-12-31T02:46:03Z",
-      "content_changed_at": "2026-12-31T02:46:03Z",
-      "sha256": "7749ffe12c7e5a30e2b2bb6164a881171a817f8797380b484e91ebe10dddc881",
-      "byte_count": 4752,
-      "valid_count": 12,
-      "unique_count": 12,
+      "last_success_at": "2026-12-31T20:37:55Z",
+      "content_changed_at": "2026-12-31T20:37:55Z",
+      "sha256": "64a61ae922bb8406d2abeb263f5c7fd2c1d2d3eaafc4abbfc74c09ea6c7a14ba",
+      "byte_count": 3112,
+      "valid_count": 9,
+      "unique_count": 9,
       "duplicate_count": 0,
       "rejected_count": 0,
       "protocol_counts": {
         "ss": 1,
-        "vless": 8,
-        "vmess": 3
+        "vless": 8
       }
     },
     "v2ray-aggregator-eternity": {
       "source_id": "v2ray-aggregator",
       "url": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity",
       "format": "base64_uri",
-      "checked_at": "2026-12-31T02:46:03Z",
+      "checked_at": "2026-12-31T20:37:55Z",
       "status": "ok",
       "error_code": null,
-      "last_success_at": "2026-12-31T02:46:03Z",
-      "content_changed_at": "2026-12-31T02:46:03Z",
-      "sha256": "461cb12dddd2538fbda56adfa25c3c590437b7089efb5f46e8a3816e0c513eca",
-      "byte_count": 38544,
+      "last_success_at": "2026-12-31T20:37:55Z",
+      "content_changed_at": "2026-12-31T20:37:55Z",
+      "sha256": "9a342af9a0086129ee6b1a6c2a0c619d197fcad11054927b5e97787cc24bd0a3",
+      "byte_count": 39448,
       "valid_count": 200,
       "unique_count": 200,
       "duplicate_count": 0,
       "rejected_count": 0,
       "protocol_counts": {
-        "ss": 200
+        "ss": 198,
+        "vmess": 2
       }
     }
   }
