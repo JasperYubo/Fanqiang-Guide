@@ -252,6 +252,15 @@ def shell(
         <a href="./sitemap.xml">站点地图</a>
       </nav>
     </div>
+    <div class="wrap footer-controls">
+      <span>MIT Open Data &amp; Hardware Matrix</span>
+      <span class="theme-pills" role="group" aria-label="切换浅色或深色主题">
+        <button type="button" data-pages-theme="light" aria-pressed="false">浅色</button>
+        <button type="button" data-pages-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" data-pages-theme="system" aria-pressed="true">跟随系统</button>
+      </span>
+      <button type="button" class="back-top-btn" data-back-top>返回顶部 ↑</button>
+    </div>
   </footer>
 </body>
 </html>

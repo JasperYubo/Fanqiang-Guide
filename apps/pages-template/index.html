@@ -137,33 +137,24 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Fanqiang Guide · 翻墙指南</p>
-          <h1>翻墙软件、科学上网与路由器<br><span>长期工具库与 AI 自动配置</span></h1>
-          <p class="hero-description">按设备查找翻墙与科学上网工具，核对官方来源。把 iLang 工程书交给自己的 AI，继续配置与排错。</p>
+          <p class="eyebrow">Fanqiang Guide · 开放数据与硬件兼容门户</p>
+          <h1>开源翻墙工具目录与路由器兼容矩阵<br><span>一手来源核验，零重复数据索引</span></h1>
+          <p class="hero-description">实时检索 {{CATALOG_COUNT}} 条开源代理项目、58 款华硕梅林型号与 fancyss 56 款架构包型，核对上游每日活性并直接交给自己的 AI 执行配置。</p>
+          <form class="hero-search" action="./tools-catalog.html" method="get" role="search" aria-label="检索开源代理工具">
+            <input type="search" name="q" placeholder="搜索工具、内核或路由器型号，如 Shadowsocks、Hiddify、v2rayN、RT-AX86U..." aria-label="搜索工具关键词">
+            <button class="button button-primary" type="submit">检索 314 工具库</button>
+          </form>
           <div class="hero-actions">
-            <a class="button button-white" href="{{SITE_URL}}ai/#device-setup">进入主站，配置设备 <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="#devices">先找适合的工具 <span aria-hidden="true">↓</span></a>
-          </div>
-
-          <div class="device-scene" aria-hidden="true">
-            <div class="scene-glow"></div>
-            <div class="laptop">
-              <div class="laptop-lid"><div class="laptop-screen">
-                <div class="screen-top"><span class="mini-brand">F</span><span>Fanqiang Guide</span><span class="screen-menu">工具 · 工程书 · 来源</span></div>
-                <div class="screen-main"><span class="screen-eyebrow">从你的设备开始</span><strong>把复杂的配置，<br>交给自己的 AI。</strong><div class="screen-tiles"><span><i>01</i>查资料</span><span><i>02</i>读工程书</span><span><i>03</i>做验证</span></div></div>
-              </div></div>
-              <div class="laptop-base"></div>
-            </div>
-            <div class="phone"><div class="phone-camera"></div><div class="phone-screen"><span class="phone-symbol">F</span><span class="phone-caption">你的设备。<br>你的 AI。</span><div class="phone-line"></div><div class="phone-line short"></div><span class="phone-chip">连接知识 MCP</span></div><div class="phone-home"></div></div>
-            <div class="router"><div class="router-top"></div><div class="router-front"><span>GUIDE</span><i></i></div></div>
+            <a class="button button-soft" href="./merlin-routers.html">58 款华硕梅林型号表 →</a>
+            <a class="button button-soft" href="./fancyss-packages.html">fancyss 56 款架构包型 →</a>
+            <a class="button button-soft" href="{{SITE_URL}}ai/#device-setup">主站 AI 自动配置 ↗</a>
           </div>
           <dl class="project-facts">
-            <div><dt>工具与知识记录</dt><dd>{{CATALOG_COUNT}}<span> 条</span></dd></div>
+            <div><dt>开源代理生态目录</dt><dd>{{CATALOG_COUNT}}<span> 条</span></dd></div>
             <div><dt>配置工程书</dt><dd>{{BOOK_COUNT}}<span> 本</span></dd></div>
             <div><dt>Zenodo DOI 成果</dt><dd>11<span> 项</span></dd></div>
           </dl>
         </div>
-
       </div>
     </section>
 
@@ -340,8 +331,17 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div><strong>Fanqiang Guide</strong><p>项目入口由 GitHub Pages 托管。</p></div>
+      <div><strong>Fanqiang Guide</strong><p>GitHub Pages 独立开放数据与硬件兼容门户。</p></div>
       <nav aria-label="页脚导航"><a href="https://github.com/JasperYubo/Fanqiang-Guide">源码与资料</a><a href="https://github.com/JasperYubo/Fanqiang-Guide/issues">反馈问题</a><a href="{{SITE_URL}}">华润主站</a><a href="{{SERVER_ENTRY_URL}}">服务器助手</a><a href="{{SITE_URL}}ai/">MCP 与工程书</a><a href="./sitemap.xml">站点地图</a></nav>
+    </div>
+    <div class="wrap footer-controls">
+      <span>MIT Open Data &amp; Knowledge Index</span>
+      <span class="theme-pills" role="group" aria-label="切换浅色或深色主题">
+        <button type="button" data-pages-theme="light" aria-pressed="false">浅色</button>
+        <button type="button" data-pages-theme="dark" aria-pressed="false">深色</button>
+        <button type="button" data-pages-theme="system" aria-pressed="true">跟随系统</button>
+      </span>
+      <button type="button" class="back-top-btn" data-back-top>返回顶部 ↑</button>
     </div>
   </footer>
 </body>

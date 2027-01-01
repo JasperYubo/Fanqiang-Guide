@@ -77,6 +77,8 @@
   const items = Array.from(document.querySelectorAll("[data-filter-item]"));
   const counter = document.getElementById("filter-count");
   const norm = v => String(v || "").normalize("NFKC").toLowerCase().trim();
+  const qParam = new URLSearchParams(window.location.search).get("q");
+  if (input && qParam && !input.value) input.value = qParam;
   function update() {
     const terms = norm(input ? input.value : "").split(/\s+/).filter(Boolean);
     let visible = 0;
@@ -201,4 +203,37 @@
     ].join("\n");
     try { await navigator.clipboard.writeText(block); copyBtn.textContent = "已复制脱敏 iLang 诊断请求"; } catch (_) {}
   });
+})();
+
+(() => {
+  // Auto-hide sticky header on scroll down, reveal on scroll up
+  let lastY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) < 10) return;
+    document.documentElement.toggleAttribute("data-nav-hidden", y > lastY && y > 140);
+    lastY = y;
+  }, { passive: true });
+
+  // Light / Dark / System theme toggle + Back to top
+  const themeBtns = Array.from(document.querySelectorAll("[data-pages-theme]"));
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  const applyTheme = () => {
+    const mode = localStorage.getItem("fg_pages_theme") || "system";
+    const dark = mode === "dark" || (mode === "system" && mq.matches);
+    document.documentElement.classList.toggle("dark", dark);
+    for (const b of themeBtns) b.setAttribute("aria-pressed", String(b.dataset.pagesTheme === mode));
+  };
+  for (const b of themeBtns) {
+    b.addEventListener("click", () => {
+      if (b.dataset.pagesTheme === "system") localStorage.removeItem("fg_pages_theme");
+      else localStorage.setItem("fg_pages_theme", b.dataset.pagesTheme || "light");
+      applyTheme();
+    });
+  }
+  if (mq.addEventListener) mq.addEventListener("change", applyTheme);
+  applyTheme();
+
+  const topBtn = document.querySelector("[data-back-top]");
+  if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 })();
